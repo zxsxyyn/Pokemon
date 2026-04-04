@@ -10,7 +10,8 @@ find_package(SDL3_ttf REQUIRED PATHS ${CMAKE_SOURCE_DIR}/thirdparty/SDL)
 find_package(jsoncpp REQUIRED PATHS ${CMAKE_SOURCE_DIR}/thirdparty/jsoncpp)
 find_package(spdlog REQUIRED PATHS ${CMAKE_SOURCE_DIR}/thirdparty/spdlog)
 
-add_executable(pokemon_demo main.cpp)
+file(GLOB_RECURSE SOURCES engine/*.cpp main.cpp engine/*.h)
+add_executable(pokemon_demo ${SOURCES})
 
 target_link_libraries(pokemon_demo PRIVATE
     SDL3::SDL3
