@@ -1,9 +1,9 @@
 #include <SDL3/SDL.h>
 #include <SDL3/SDL_events.h>
 #include <SDL3/SDL_init.h>
-#include <memory>
 #include <spdlog/spdlog.h>
 #include "GameClock.h"
+#include "../resource/ResourceManager.h"
 #include "GameApp.h"
 
 GameApp::GameApp() = default;
@@ -14,6 +14,14 @@ GameApp::~GameApp()
 }
 
 bool GameApp::init()
+{
+    if(!initSDL()) return false;
+    if(!initResourceManager()) return false;
+    if(!initGameClock()) return false;
+    return true;
+}
+
+bool GameApp::initSDL()
 {
     if(!SDL_Init(SDL_INIT_VIDEO | SDL_INIT_AUDIO))
     {
@@ -38,9 +46,26 @@ bool GameApp::init()
         return false;
     }
 
+    return true;
+}
+
+bool GameApp::initResourceManager()
+{
+    try{
+        m_resource_manager = std::make_unique<ResourceManager>(m_renderer);
+    }
+    catch(const std::exception& e)
+    {
+        spdlog::error("Failed to initialize ResourceManager: {}", e.what());
+        return false;
+    }
+    return true;
+}
+
+bool GameApp::initGameClock()
+{
     m_game_clock = std::make_unique<GameClock>();
     m_game_clock->setTargetFPS(120);
-
     return true;
 }
 
@@ -64,6 +89,8 @@ void GameApp::run()
 void GameApp::cleanup()
 {
     m_is_running = false;
+    m_resource_manager.reset();
+    m_game_clock.reset();
     if(m_renderer)
     {
         SDL_DestroyRenderer(m_renderer);

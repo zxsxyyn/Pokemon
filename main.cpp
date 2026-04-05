@@ -1,5 +1,4 @@
-#include "engine/GameApp.h"
-#include "engine/GameClock.h"
+#include "src/engine/core/GameApp.h"
 #include <iostream>
 #define SDL_MAIN_HANDLED
 #include <SDL3/SDL.h>
