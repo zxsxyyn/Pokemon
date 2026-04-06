@@ -87,6 +87,21 @@ void Renderer::drawUISprite(const Spirit& spirit, const glm::vec2& screen_positi
     SDL_RenderTexture(m_renderer, texture, nullptr, &dst_rect);
 }
 
+void Renderer::present()
+{
+    SDL_RenderPresent(m_renderer);
+}
+
+void Renderer::clearScreen()
+{
+    SDL_RenderClear(m_renderer);
+}
+
+void Renderer::setDrawColor(Uint8 r, Uint8 g, Uint8 b, Uint8 a)
+{
+    SDL_SetRenderDrawColor(m_renderer, r, g, b, a);
+}
+
 SDL_FRect Renderer::getSpiritSourceRect(const Spirit& spirit)
 {
     if (spirit.src_rect.has_value())

@@ -1,0 +1,71 @@
+{
+    "activeFile": "weibaizhen_room2_floor1.tmj",
+    "expandedProjectPaths": [
+        "."
+    ],
+    "fileStates": {
+        "InSide.tsj": {
+            "scaleInDock": 2,
+            "scaleInEditor": 1.5
+        },
+        "OutSide.tsj": {
+            "scaleInDock": 3,
+            "scaleInEditor": 1.5
+        },
+        "weibaizhen_room2_floor1.tmj": {
+            "expandedObjectLayers": [
+                3
+            ],
+            "scale": 4,
+            "selectedLayer": 1,
+            "viewCenter": {
+                "x": 92.75,
+                "y": 60.875
+            }
+        },
+        "weibaizhen_room2_floor2.tmj": {
+            "scale": 4.505078125,
+            "selectedLayer": 0,
+            "viewCenter": {
+                "x": 110.98586664354461,
+                "y": 34.072661059568205
+            }
+        },
+        "weibaizhen_world.tmj": {
+            "expandedObjectLayers": [
+                3
+            ],
+            "scale": 1.5,
+            "selectedLayer": 2,
+            "viewCenter": {
+                "x": 274.6666666666667,
+                "y": 207.66666666666666
+            }
+        }
+    },
+    "last.imagePath": "D:/Toos/Tiled/test/pokemon_demo",
+    "map.height": 8,
+    "map.lastUsedFormat": "json",
+    "map.tileHeight": 16,
+    "map.tileWidth": 16,
+    "map.width": 8,
+    "openFiles": [
+        "weibaizhen_world.tmj",
+        "OutSide.tsj",
+        "weibaizhen_room2_floor1.tmj"
+    ],
+    "project": "pokemon_demo.tiled-project",
+    "property.type": "TileType",
+    "recentFiles": [
+        "weibaizhen_world.tmj",
+        "OutSide.tsj",
+        "weibaizhen_room2_floor1.tmj",
+        "InSide.tsj",
+        "weibaizhen_room2_floor2.tmj"
+    ],
+    "tileset.lastUsedFormat": "json",
+    "tileset.tileSize": {
+        "height": 16,
+        "width": 16
+    }
+}

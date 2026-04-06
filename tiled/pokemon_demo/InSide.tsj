@@ -1,0 +1,25 @@
+{ "columns":192,
+ "image":"Game Boy Advance - Pokemon Emerald - Miscellaneous - Interior Tilesets.png",
+ "imageheight":1024,
+ "imagewidth":3072,
+ "margin":0,
+ "name":"InSide",
+ "spacing":0,
+ "tilecount":12288,
+ "tiledversion":"1.12.1",
+ "tileheight":16,
+ "tiles":[
+        {
+         "id":0,
+         "properties":[
+                {
+                 "name":"TileType",
+                 "propertytype":"TileType",
+                 "type":"string",
+                 "value":"Solid"
+                }]
+        }],
+ "tilewidth":16,
+ "type":"tileset",
+ "version":"1.10"
+}
