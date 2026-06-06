@@ -1,5 +1,5 @@
 #include "Renderer.h"
-#include "Spirit.h"
+#include "Sprite.h"
 #include "Camera.h"
 #include "../resource/ResourceManager.h"
 #include <SDL3/SDL_rect.h>
@@ -11,17 +11,17 @@ Renderer::Renderer(SDL_Renderer* renderer, ResourceManager* resource_manager)
 {
 }
 
-void Renderer::drawSpirit(const Spirit& spirit, const glm::vec2& world_position,
+void Renderer::drawSpirit(const Sprite& Sprite, const glm::vec2& world_position,
     const glm::vec2& scale, double angle)
 {
-    SDL_Texture* texture = m_resourceManager->getTexture(spirit.texture_id);
+    SDL_Texture* texture = m_resourceManager->getTexture(Sprite.texture_id);
     if (!texture) {
-        spdlog::error("Failed to load texture with ID: {}", spirit.texture_id);
+        spdlog::error("Failed to load texture with ID: {}", Sprite.texture_id);
         return;
     }
 
     // 获取纹理尺寸
-    SDL_FRect src_rect = getSpiritSourceRect(spirit);
+    SDL_FRect src_rect = getSpiritSourceRect(Sprite);
 
     // 计算目标矩形
     SDL_FRect dst_rect;
@@ -31,21 +31,21 @@ void Renderer::drawSpirit(const Spirit& spirit, const glm::vec2& world_position,
     dst_rect.y = world_position.y;
 
     // 绘制纹理
-    SDL_RenderTextureRotated(m_renderer, texture, nullptr, &dst_rect, angle, nullptr,
-        spirit.is_horizontal_flip ? SDL_FLIP_HORIZONTAL : SDL_FLIP_NONE);
+    SDL_RenderTextureRotated(m_renderer, texture, &src_rect, &dst_rect, angle, nullptr,
+        Sprite.is_horizontal_flip ? SDL_FLIP_HORIZONTAL : SDL_FLIP_NONE);
 }
 
-void Renderer::drawSpiritInView(const Spirit& spirit, const Camera& camera,
+void Renderer::drawSpiritInView(const Sprite& Sprite, const Camera& camera,
     const glm::vec2& world_position, const glm::vec2& scale, double angle)
 {
-    SDL_Texture* texture = m_resourceManager->getTexture(spirit.texture_id);
+    SDL_Texture* texture = m_resourceManager->getTexture(Sprite.texture_id);
     if (!texture) {
-        spdlog::error("Failed to load texture with ID: {}", spirit.texture_id);
+        spdlog::error("Failed to load texture with ID: {}", Sprite.texture_id);
         return;
     }
 
     // 获取纹理尺寸
-    SDL_FRect src_rect = getSpiritSourceRect(spirit);
+    SDL_FRect src_rect = getSpiritSourceRect(Sprite);
 
     // 计算目标矩形
     SDL_FRect dst_rect;
@@ -61,20 +61,20 @@ void Renderer::drawSpiritInView(const Spirit& spirit, const Camera& camera,
 
     // 绘制纹理
     SDL_RenderTextureRotated(m_renderer, texture, nullptr, &dst_rect, angle, nullptr,
-        spirit.is_horizontal_flip ? SDL_FLIP_HORIZONTAL : SDL_FLIP_NONE);
+        Sprite.is_horizontal_flip ? SDL_FLIP_HORIZONTAL : SDL_FLIP_NONE);
 }
 
-void Renderer::drawUISprite(const Spirit& spirit, const glm::vec2& screen_position,
+void Renderer::drawUISprite(const Sprite& Sprite, const glm::vec2& screen_position,
     const std::optional<glm::vec2>& size)
 {
-    SDL_Texture* texture = m_resourceManager->getTexture(spirit.texture_id);
+    SDL_Texture* texture = m_resourceManager->getTexture(Sprite.texture_id);
     if (!texture) {
-        spdlog::error("Failed to load texture with ID: {}", spirit.texture_id);
+        spdlog::error("Failed to load texture with ID: {}", Sprite.texture_id);
         return;
     }
 
     // 获取纹理尺寸
-    SDL_FRect src_rect = getSpiritSourceRect(spirit);
+    SDL_FRect src_rect = getSpiritSourceRect(Sprite);
 
     // 计算目标矩形
     SDL_FRect dst_rect;
@@ -102,15 +102,15 @@ void Renderer::setDrawColor(Uint8 r, Uint8 g, Uint8 b, Uint8 a)
     SDL_SetRenderDrawColor(m_renderer, r, g, b, a);
 }
 
-SDL_FRect Renderer::getSpiritSourceRect(const Spirit& spirit)
+SDL_FRect Renderer::getSpiritSourceRect(const Sprite& Sprite)
 {
-    if (spirit.src_rect.has_value())
+    if (Sprite.src_rect.has_value())
     {
-        return spirit.src_rect.value();
+        return Sprite.src_rect.value();
     }
     else
     {
-        SDL_Texture* texture = m_resourceManager->getTexture(spirit.texture_id);
+        SDL_Texture* texture = m_resourceManager->getTexture(Sprite.texture_id);
         float tex_w, tex_h;
         SDL_GetTextureSize(texture, &tex_w, &tex_h);
         return { 0.0f, 0.0f, tex_w, tex_h };

@@ -7,49 +7,56 @@
 struct SDL_Renderer;
 struct SDL_FRect;
 
-class Spirit;
+class Sprite;
 class Camera;
 class ResourceManager;
 
 class Renderer
 {
 public:
-    Renderer(SDL_Renderer* renderer, ResourceManager* resource_manager);
-    Renderer(Renderer&&) = delete;
+    Renderer(SDL_Renderer *renderer, ResourceManager *resource_manager);
+    Renderer(Renderer &&) = delete;
 
     /*
      *  绘制精灵 不计算是否在屏幕内 由调用者保证
      *  world_position: 精灵中心点在世界坐标系中的位置
      *  scale: 精灵缩放比例
      *  angle: 精灵旋转角度（单位：度）
-    */
-    void drawSpirit(const Spirit& spirit, const glm::vec2& world_position,
-        const glm::vec2& scale = { 1.0f, 1.0f }, double angle = 0.0);
+     */
+    void drawSpirit(
+        const Sprite    &Sprite,
+        const glm::vec2 &world_position,
+        const glm::vec2 &scale = { 1.0f, 1.0f },
+        double           angle = 0.0);
 
     /*
-        *  绘制精灵 计算是否在屏幕内
-        *  world_position: 精灵中心点在世界坐标系中的位置
-        *  scale: 精灵缩放比例
-        *  angle: 精灵旋转角度（单位：度）
-        *  注意：调用此函数会进行坐标转换和视口裁剪，性能较drawSpirit略低，建议只用于动态对象
-        *      静态背景等不频繁调用的对象建议使用drawSpirit并自行进行坐标转换和裁剪
-        *
-    */
-    void drawSpiritInView(const Spirit& spirit, const Camera& camera,
-        const glm::vec2& world_position, const glm::vec2& scale = { 1.0f, 1.0f }, double angle = 0.0);
+     *  绘制精灵 计算是否在屏幕内
+     *  world_position: 精灵中心点在世界坐标系中的位置
+     *  scale: 精灵缩放比例
+     *  angle: 精灵旋转角度（单位：度）
+     *  注意：调用此函数会进行坐标转换和视口裁剪，性能较drawSpirit略低，建议只用于动态对象
+     *      静态背景等不频繁调用的对象建议使用drawSpirit并自行进行坐标转换和裁剪
+     *
+     */
+    void drawSpiritInView(
+        const Sprite    &Sprite,
+        const Camera    &camera,
+        const glm::vec2 &world_position,
+        const glm::vec2 &scale = { 1.0f, 1.0f },
+        double           angle = 0.0);
 
-    void drawUISprite(const Spirit& spirit, const glm::vec2& screen_position,
-        const std::optional<glm::vec2>& size = std::nullopt);
+    void drawUISprite(
+        const Sprite &Sprite, const glm::vec2 &screen_position, const std::optional<glm::vec2> &size = std::nullopt);
 
-    void present();
-    void clearScreen();
-    void setDrawColor(Uint8 r,Uint8 g, Uint8 b, Uint8 a = 255);
-    SDL_Renderer* getSDLRenderer();
+    void          present();
+    void          clearScreen();
+    void          setDrawColor(Uint8 r, Uint8 g, Uint8 b, Uint8 a = 255);
+    SDL_Renderer *getSDLRenderer();
 
 private:
-    bool isSpiritInView(const Camera& camera, const SDL_FRect& sprite_rect);
-    SDL_FRect getSpiritSourceRect(const Spirit& spirit);
+    bool      isSpiritInView(const Camera &camera, const SDL_FRect &sprite_rect);
+    SDL_FRect getSpiritSourceRect(const Sprite &Sprite);
 
-    SDL_Renderer* m_renderer = nullptr;
-    ResourceManager* m_resourceManager = nullptr;
+    SDL_Renderer    *m_renderer        = nullptr;
+    ResourceManager *m_resourceManager = nullptr;
 };

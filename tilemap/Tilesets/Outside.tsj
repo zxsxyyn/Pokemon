@@ -1,0 +1,14 @@
+{ "columns":16,
+ "image":"..\/Emerald Essentials\/Tilesets\/Outside.png",
+ "imageheight":14208,
+ "imagewidth":512,
+ "margin":0,
+ "name":"Outside",
+ "spacing":0,
+ "tilecount":7104,
+ "tiledversion":"1.12.1",
+ "tileheight":32,
+ "tilewidth":32,
+ "type":"tileset",
+ "version":"1.10"
+}
