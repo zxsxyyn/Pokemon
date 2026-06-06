@@ -1,5 +1,5 @@
 #include "GameObject.h"
-#include "../component/component.h"
+#include "engine/component/component.h"
 
 GameObject::GameObject(const std::string &object_name)
     : m_name(object_name)

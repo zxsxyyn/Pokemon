@@ -1,7 +1,7 @@
 #include "Scene.h"
 
 #include <spdlog/spdlog.h>
-#include "../object/GameObject.h"
+#include "engine/object/GameObject.h"
 
 Scene::Scene(std::string const &_Name)
     : name_(_Name)

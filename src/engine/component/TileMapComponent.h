@@ -1,13 +1,13 @@
 #pragma once
 
 #include <cstdint>
-#include <optional>
 #include <tuple>
+#include <variant>
 #include <vector>
 #include "Component.h"
-#include "../render/Sprite.h"
+#include "engine/render/Sprite.h"
 #include "glm/detail/type_vec.hpp"
-#include "glm/detail/type_vec2.hpp"
+#include "engine/render/Animation.h"
 
 class Camera;
 
@@ -19,8 +19,8 @@ enum class TileType
 
 struct TileInfo
 {
-    TileType              type = TileType::NONE;  // 瓦片类型
-    std::optional<Sprite> sprite;                 // 瓦片的精灵信息
+    TileType                                        type = TileType::NONE;  // 瓦片类型
+    std::variant<std::monostate, Sprite, Animation> sprite;                 // 瓦片的精灵信息, 空 / 静态瓦片 / 动态瓦片
 };
 
 class TileType_T
@@ -48,7 +48,7 @@ public:
     TileType_T getTileInfoAt(int x, int y) const;
 
     void init() override;
-    void update(float) override {}
+    void update(float) override;
     void render() override;
     void cleanup() override;
 
@@ -64,4 +64,5 @@ private:
     glm::ivec2           mapSize__;   // 地图大小, 单位: 瓦片个数
     glm::ivec2           tileSize__;  // 瓦片大小, 单位: 像素
     std::vector<Layer_T> tileLayers__;
+    float                animationTime__ = 0.f;  // 地形动画计时器
 };

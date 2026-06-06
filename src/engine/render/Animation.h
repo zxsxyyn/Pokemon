@@ -1,0 +1,43 @@
+#pragma once
+
+#include <vector>
+#include <string>
+#include "SDL3/SDL_rect.h"
+
+struct AnimationFrame
+{
+    SDL_FRect srcRect;
+    float     duration;  // 该帧持续时间
+};
+
+class Animation
+{
+public:
+    Animation(std::string const &_Texture, std::string const &_Name, bool _Loop)
+        : texture__(_Texture)
+        , name__(_Name)
+        , loop__(_Loop)
+    {}
+    Animation(std::string const &_Texture)
+        : texture__(_Texture)
+    {}
+
+    void addFrame(const AnimationFrame &_Frame);
+
+    const AnimationFrame &getFrameBy(float _Time) const;
+
+    bool isLoop() const { return loop__; }
+
+    const std::vector<AnimationFrame> &frames() const { return frames__; }
+
+    std::string name() const { return name__; }
+
+    std::string texture() const { return texture__; }
+
+private:
+    std::string                 texture__;
+    std::string                 name__;
+    bool                        loop__ = true;
+    std::vector<AnimationFrame> frames__;
+    float                       totalDuration__ = 0.f;
+};

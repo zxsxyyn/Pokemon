@@ -1,8 +1,8 @@
 #include "RenderManager.h"
 
 #include "Renderer.h"
-#include "../core/Context.h"
-#include "../component/component.h"
+#include "engine/core/Context.h"
+#include "engine/component/component.h"
 
 void RenderManager::registerComponent(Component *component, int batch) { m_renderLayers[batch].push_back(component); }
 

@@ -15,6 +15,7 @@ add_executable(pokemon_demo ${SOURCES})
 
 target_include_directories(pokemon_demo PRIVATE
     ${CMAKE_CURRENT_SOURCE_DIR}/thirdparty/glm
+    ${CMAKE_CURRENT_SOURCE_DIR}/src
 )
 
 target_link_libraries(pokemon_demo PRIVATE

@@ -1,8 +1,8 @@
 #pragma once
 #include <memory>
 #include <string>
-#include <glm/vec2.hpp>
 #include <unordered_map>
+#include <glm/vec2.hpp>
 #include <SDL3/SDL_render.h>
 
 class TextureManager

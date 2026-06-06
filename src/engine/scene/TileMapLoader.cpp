@@ -10,9 +10,9 @@
 #include <set>
 
 #include "Scene.h"
-#include "../object/GameObject.h"
-#include "../core/Context.h"
-#include "../resource/ResourceManager.h"
+#include "engine/object/GameObject.h"
+#include "engine/core/Context.h"
+#include "engine/resource/ResourceManager.h"
 
 namespace fs = std::filesystem;
 
@@ -96,9 +96,10 @@ bool TileMapLoader::loadTileLayer(Json::Value const &_Layers, Scene &_Scene)
                 --it;
                 const Json::Value &ts      = it->second;
                 int                localId = gid - it->first;
-                TileType           type    = loadTileTypeBy(localId, ts["tiles"]);
-                Sprite             s       = loadSpriteBy(localId, ts);
-                cur.first.push_back({ type, s });
+                // TileType           type    = loadTileTypeBy(localId, ts["tiles"]);
+                // Sprite             s       = loadSpriteBy(localId, ts);
+                // cur.first.push_back({ type, s });
+                cur.first.push_back(loadTileInfoBy(localId, ts));
 
                 fs::path path(ts["sourcePath"].asString());
                 imgSource.emplace((path / ts["image"].asString()).string());
@@ -152,4 +153,49 @@ Sprite TileMapLoader::loadSpriteBy(int _Id, Json::Value const &_tileJs)
                    static_cast<float>(y),
                    static_cast<float>(m_tileWidth),
                    static_cast<float>(m_tileWidth) });
+}
+
+TileInfo TileMapLoader::loadTileInfoBy(int _Id, Json::Value const &_TileJs)
+{
+    TileInfo ret;
+    auto    &tiles     = _TileJs["tiles"];
+    fs::path path      = _TileJs["sourcePath"].asString();
+    auto     textureId = (path / _TileJs["image"].asString()).string();
+
+    for (const auto &data : tiles) {
+        if (data["id"] != _Id) continue;
+        if (data.isMember("properties")) {
+            std::string type_str = data["properties"][0]["value"].asString();
+            if (type_str == "Solid") ret.type = TileType::SOLID;
+            // 可以根据需要添加更多类型
+        }
+        if (data.isMember("animation")) {
+            Animation ani(textureId);
+            auto     &aniJs = data["animation"];
+            for (auto &frame : aniJs) {
+                ani.addFrame(
+                    AnimationFrame{ getSrcRectBy(frame["tileid"].asInt(), _TileJs),
+                                    static_cast<float>(frame["duration"].asInt()) });
+            }
+            ret.sprite.emplace<Animation>(ani);
+            return ret;
+        }
+        break;
+    }
+
+    Sprite sp(textureId, getSrcRectBy(_Id, _TileJs));
+    ret.sprite.emplace<Sprite>(std::move(sp));
+    return ret;
+}
+
+SDL_FRect TileMapLoader::getSrcRectBy(int _Id, Json::Value const &_TileJs)
+{
+    int columns = _TileJs["columns"].asInt();
+    int x       = (_Id % columns) * m_tileWidth;
+    int y       = (_Id / columns) * m_tileHeight;
+
+    return SDL_FRect{ static_cast<float>(x),
+                      static_cast<float>(y),
+                      static_cast<float>(m_tileWidth),
+                      static_cast<float>(m_tileWidth) };
 }

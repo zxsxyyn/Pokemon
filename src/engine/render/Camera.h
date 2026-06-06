@@ -1,7 +1,7 @@
 #pragma once
-#include "../utils/math.h"
-#include "glm/detail/type_vec.hpp"
 #include <optional>
+#include "engine/utils/math.h"
+#include "glm/detail/type_vec.hpp"
 
 class Camera
 {

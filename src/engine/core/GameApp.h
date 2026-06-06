@@ -8,6 +8,7 @@ class ResourceManager;
 class Renderer;
 class RenderManager;
 class Camera;
+class Scene;
 
 class GameApp
 {
@@ -18,6 +19,7 @@ public:
     GameApp(GameApp &&) = delete;
 
     bool init();
+    void setCurrentScene(std::unique_ptr<Scene> _Scene);
     void run();
     void cleanup();
 
@@ -35,4 +37,5 @@ private:
     std::unique_ptr<Renderer>        m_renderer;
     std::unique_ptr<RenderManager>   m_render_mgr;
     std::unique_ptr<Camera>          m_camera;
+    std::unique_ptr<Scene>           currentScene__;
 };

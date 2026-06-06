@@ -1,11 +1,12 @@
 #include "TileMapComponent.h"
 #include <cstdint>
 #include <tuple>
+#include <variant>
 
-#include "../core/Context.h"
-#include "../render/Renderer.h"
-#include "../render/RenderManager.h"
-#include "../render/Camera.h"
+#include "engine/core/Context.h"
+#include "engine/render/Renderer.h"
+#include "engine/render/RenderManager.h"
+#include "engine/render/Camera.h"
 
 TileType_T TileMapComponent::getTileInfoAt(int _x, int _y) const
 {
@@ -25,6 +26,8 @@ void TileMapComponent::init()
     auto &render_manager = g_ctx->getRenderManager();
     for (const auto &layer : tileLayers__) { render_manager.registerComponent(this, layer.second); }
 }
+
+void TileMapComponent::update(float _Dt) { animationTime__ += _Dt; }
 
 void TileMapComponent::render()
 {
@@ -48,10 +51,15 @@ void TileMapComponent::render()
         for (auto x = left; x < right; ++x) {
             auto  index = y * mapSize__.x + x;
             auto &tile  = ty[index];
-            if (!tile.sprite.has_value()) continue;
 
-            glm::vec2 p{ (x - left) * tileSize__.x, (y - top) * tileSize__.y };
-            renderer.drawSpirit(tile.sprite.value(), p + offset);
+            glm::vec2 pos{ (x - left) * tileSize__.x, (y - top) * tileSize__.y };
+            if (std::holds_alternative<Sprite>(tile.sprite)) {
+                renderer.drawSpirit(std::get<Sprite>(tile.sprite), pos + offset);
+            }
+            else if (std::holds_alternative<Animation>(tile.sprite)) {
+                const auto &anima = std::get<Animation>(tile.sprite);
+                renderer.drawSpirit(Sprite{ anima.texture(), anima.getFrameBy(animationTime__).srcRect }, pos + offset);
+            }
         }
     }
 }
@@ -66,11 +74,12 @@ void TileMapComponent::cleanup()
 std::tuple<int, int, int, int, glm::vec2> TileMapComponent::__getRenderRange(Camera &_camera)
 {
     auto viewPort = _camera.getViewPort();
-    auto left     = static_cast<int>(viewPort.position.x) / 16;
-    auto top      = static_cast<int>(viewPort.position.y) / 16;
+    auto left     = static_cast<int>(viewPort.position.x) / tileSize__.x;
+    auto top      = static_cast<int>(viewPort.position.y) / tileSize__.y;
+
     return { left,
-             left + static_cast<int>(viewPort.size.x / tileSize__.x),
+             left + static_cast<int>(std::ceil(viewPort.size.x / tileSize__.x)),
              top,
-             top + static_cast<int>(viewPort.size.y / tileSize__.y),
-             viewPort.position };
+             top + static_cast<int>(std::ceil(viewPort.size.y / tileSize__.y)),
+             glm::vec2{ left * tileSize__.x, top * tileSize__.y } - _camera.getPosition() };
 }

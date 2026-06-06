@@ -5,7 +5,7 @@
 #include <string>
 #include <json/json.h>
 
-#include "../component/TileMapComponent.h"
+#include "engine/component/TileMapComponent.h"
 
 class Scene;
 
@@ -36,6 +36,8 @@ private:
     bool loadTileLayer(Json::Value const &_Layers, Scene &_Scene);
     bool loadObjectLayer(Json::Value const &_Layers, Scene &_Scene);
 
-    TileType loadTileTypeBy(int _Id, Json::Value const &_TileJs);
-    Sprite   loadSpriteBy(int _Id, Json::Value const &_TileJs);
+    TileType  loadTileTypeBy(int _Id, Json::Value const &_TileJs);
+    Sprite    loadSpriteBy(int _Id, Json::Value const &_TileJs);
+    SDL_FRect getSrcRectBy(int _Id, Json::Value const &_TileJs);
+    TileInfo  loadTileInfoBy(int _Id, Json::Value const &_TileJs);
 };

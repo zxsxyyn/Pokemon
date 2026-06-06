@@ -23,7 +23,7 @@ TTF_Font *FontManager::loadFont(const std::string &file_path, int font_size)
         return m_font_cache[key].get();
     }
 
-    TTF_Font *font = TTF_OpenFont(file_path.c_str(), font_size);
+    TTF_Font *font = TTF_OpenFont(file_path.c_str(), static_cast<float>(font_size));
     if (!font) {
         spdlog::error("Failed to load font {}: {}", file_path, SDL_GetError());
         return nullptr;

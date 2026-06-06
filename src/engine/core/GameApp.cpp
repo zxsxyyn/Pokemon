@@ -3,11 +3,13 @@
 #include <SDL3/SDL_init.h>
 #include <memory>
 #include <spdlog/spdlog.h>
+#include <utility>
 #include "GameClock.h"
-#include "../resource/ResourceManager.h"
-#include "../render/Camera.h"
-#include "../render/Renderer.h"
-#include "../render/RenderManager.h"
+#include "engine/resource/ResourceManager.h"
+#include "engine/render/Camera.h"
+#include "engine/render/Renderer.h"
+#include "engine/render/RenderManager.h"
+#include "engine/scene/Scene.h"
 #include "GameApp.h"
 #include "Context.h"
 
@@ -20,6 +22,8 @@ GameApp::~GameApp()
     cleanup();
     spdlog::info("Game Normal Quit...");
 }
+
+void GameApp::setCurrentScene(std::unique_ptr<Scene> _Sc) { currentScene__ = std::move(_Sc); }
 
 bool GameApp::init()
 {
@@ -42,7 +46,7 @@ bool GameApp::initSDL()
         return false;
     }
 
-    m_window = SDL_CreateWindow("Pokemon Demo", 480, 320, SDL_WINDOW_RESIZABLE);
+    m_window = SDL_CreateWindow("Pokemon Demo", 480, 336, SDL_WINDOW_RESIZABLE);
 
     if (!m_window) {
         spdlog::error("SDL_CreateWindow failed: {}", SDL_GetError());
@@ -85,6 +89,7 @@ void GameApp::run()
         if (event.type == SDL_EVENT_QUIT) { m_is_running = false; }
         // todo:
         m_game_clock->update();
+        if (currentScene__) { currentScene__->update(static_cast<float>(m_game_clock->getDeltaTime() * 1000)); }
         m_render_mgr->render();
     }
 

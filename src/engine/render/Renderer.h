@@ -1,8 +1,8 @@
 #pragma once
 
+#include <optional>
 #include <SDL3/SDL_stdinc.h>
 #include <glm/vec2.hpp>
-#include <optional>
 
 struct SDL_Renderer;
 struct SDL_FRect;
