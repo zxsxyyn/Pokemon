@@ -5,7 +5,7 @@
 #include <spdlog/spdlog.h>
 
 TextureManager::TextureManager(SDL_Renderer *renderer)
-    : m_renderer(renderer)
+    : renderer__(renderer)
 {}
 
 TextureManager::~TextureManager() { clearTextureCache(); }
@@ -17,7 +17,7 @@ SDL_Texture *TextureManager::loadTexture(const std::string &file_path)
         return m_texture_cache[file_path].get();
     }
 
-    SDL_Texture *texture = IMG_LoadTexture(m_renderer, file_path.c_str());
+    SDL_Texture *texture = IMG_LoadTexture(renderer__, file_path.c_str());
     if (!texture) {
         spdlog::error("Failed to load texture {}: {}", file_path, SDL_GetError());
         return nullptr;

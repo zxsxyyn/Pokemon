@@ -6,7 +6,16 @@
     ],
     "fileStates": {
         "Tilesets/Flowers 1.tsj": {
-            "scaleInDock": 1
+            "scaleInDock": 1,
+            "scaleInEditor": 1
+        },
+        "Tilesets/May Walking.tsj": {
+            "scaleInDock": 1,
+            "scaleInEditor": 1
+        },
+        "Tilesets/May Walking2.tsj": {
+            "scaleInDock": 1,
+            "scaleInEditor": 1
         },
         "Tilesets/Outside.tsj": {
             "scaleInDock": 1,
@@ -18,27 +27,31 @@
         },
         "WeiBaiZhen.tmj": {
             "scale": 1.038189338235294,
-            "selectedLayer": 0,
+            "selectedLayer": 1,
             "viewCenter": {
-                "x": 705.0737019166925,
-                "y": 739.2678500287726
+                "x": 451.74804125536724,
+                "y": 519.6547297596387
             }
         }
     },
     "frame.defaultDuration": 200,
-    "last.imagePath": "D:/Toos/Tiled/test/tilemap/Emerald Essentials/Autotiles",
+    "last.imagePath": "D:/coding/pokemon_demo/tilemap/Emerald Essentials/Characters/People/May",
     "map.height": 26,
     "map.lastUsedFormat": "json",
     "map.width": 34,
     "openFiles": [
         "WeiBaiZhen.tmj",
-        "Tilesets/Outside.tsj"
+        "Tilesets/Outside.tsj",
+        "Tilesets/Flowers 1.tsj"
     ],
     "project": "pokemon.tiled-project",
     "property.type": "int",
     "recentFiles": [
-        "WeiBaiZhen.tmj",
+        "Tilesets/Flowers 1.tsj",
         "Tilesets/Outside.tsj",
+        "WeiBaiZhen.tmj",
+        "Tilesets/May Walking2.tsj",
+        "Tilesets/May Walking.tsj",
         "Tilesets/Outside.tsx"
     ],
     "tileset.lastUsedFormat": "json"

@@ -4,7 +4,7 @@
 #include "AudioManager.h"
 
 ResourceManager::ResourceManager(SDL_Renderer *renderer)
-    : m_renderer(renderer)
+    : renderer__(renderer)
 {
     m_texture_manager = std::make_unique<TextureManager>(renderer);
     m_audio_manager   = std::make_unique<AudioManager>();

@@ -43,7 +43,7 @@ public:
     void      clearFontCache();
 
 private:
-    SDL_Renderer                   *m_renderer = nullptr;
+    SDL_Renderer                   *renderer__ = nullptr;
     std::unique_ptr<TextureManager> m_texture_manager;
     std::unique_ptr<AudioManager>   m_audio_manager;
     std::unique_ptr<FontManager>    m_font_manager;

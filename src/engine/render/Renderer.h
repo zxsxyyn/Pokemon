@@ -57,6 +57,6 @@ private:
     bool      isSpiritInView(const Camera &camera, const SDL_FRect &sprite_rect);
     SDL_FRect getSpiritSourceRect(const Sprite &Sprite);
 
-    SDL_Renderer    *m_renderer        = nullptr;
+    SDL_Renderer    *renderer__        = nullptr;
     ResourceManager *m_resourceManager = nullptr;
 };

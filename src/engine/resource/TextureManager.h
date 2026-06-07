@@ -18,7 +18,7 @@ class TextureManager
     };
 
 private:
-    SDL_Renderer                                                                *m_renderer;
+    SDL_Renderer                                                                *renderer__;
     std::unordered_map<std::string, std::unique_ptr<SDL_Texture, TextureDelete>> m_texture_cache;
 
     SDL_Texture *loadTexture(const std::string &file_path);

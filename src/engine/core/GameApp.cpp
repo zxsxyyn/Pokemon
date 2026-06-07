@@ -1,10 +1,10 @@
-#include <SDL3/SDL.h>
-#include <SDL3/SDL_events.h>
-#include <SDL3/SDL_init.h>
 #include <memory>
 #include <spdlog/spdlog.h>
 #include <utility>
-#include "GameClock.h"
+#include <SDL3/SDL.h>
+#include <SDL3/SDL_events.h>
+#include <SDL3/SDL_init.h>
+
 #include "engine/resource/ResourceManager.h"
 #include "engine/render/Camera.h"
 #include "engine/render/Renderer.h"
@@ -12,6 +12,9 @@
 #include "engine/scene/Scene.h"
 #include "GameApp.h"
 #include "Context.h"
+#include "Config.h"
+#include "GameClock.h"
+#include "InputManager.h"
 
 Context *g_ctx = nullptr;  // 定义全局上下文指针
 
@@ -27,15 +30,18 @@ void GameApp::setCurrentScene(std::unique_ptr<Scene> _Sc) { currentScene__ = std
 
 bool GameApp::init()
 {
+    config__       = std::make_unique<Config>();
+    inputManager__ = std::make_unique<InputManager>(*config__.get());
+
     if (!initSDL()) return false;
     if (!initResourceManager()) return false;
     if (!initGameClock()) return false;
 
-    m_render_mgr = std::make_unique<RenderManager>();
-    m_renderer   = std::make_unique<Renderer>(m_sdl_renderer, m_resource_manager.get());
-    m_camera     = std::make_unique<Camera>();
+    renderManager__ = std::make_unique<RenderManager>();
+    renderer__      = std::make_unique<Renderer>(sdlRenderer__, resourceManager__.get());
+    camera__        = std::make_unique<Camera>();
 
-    g_ctx = new Context(m_renderer.get(), m_render_mgr.get(), m_resource_manager.get(), m_camera.get());
+    g_ctx = new Context(renderer__.get(), renderManager__.get(), resourceManager__.get(), camera__.get());
     return true;
 }
 
@@ -46,15 +52,15 @@ bool GameApp::initSDL()
         return false;
     }
 
-    m_window = SDL_CreateWindow("Pokemon Demo", 480, 336, SDL_WINDOW_RESIZABLE);
+    window__ = SDL_CreateWindow("Pokemon Demo", config__->windowWidth, config__->windowHeight, SDL_WINDOW_RESIZABLE);
 
-    if (!m_window) {
+    if (!window__) {
         spdlog::error("SDL_CreateWindow failed: {}", SDL_GetError());
         return false;
     };
 
-    m_sdl_renderer = SDL_CreateRenderer(m_window, nullptr);
-    if (!m_sdl_renderer) {
+    sdlRenderer__ = SDL_CreateRenderer(window__, nullptr);
+    if (!sdlRenderer__) {
         spdlog::error("SDL_CreateRenderer failed: {}", SDL_GetError());
         return false;
     }
@@ -65,7 +71,7 @@ bool GameApp::initSDL()
 bool GameApp::initResourceManager()
 {
     try {
-        m_resource_manager = std::make_unique<ResourceManager>(m_sdl_renderer);
+        resourceManager__ = std::make_unique<ResourceManager>(sdlRenderer__);
     }
     catch (const std::exception &e) {
         spdlog::error("Failed to initialize ResourceManager: {}", e.what());
@@ -76,21 +82,21 @@ bool GameApp::initResourceManager()
 
 bool GameApp::initGameClock()
 {
-    m_game_clock = std::make_unique<GameClock>();
-    m_game_clock->setTargetFPS(120);
+    gameClock__ = std::make_unique<GameClock>();
+    gameClock__->setTargetFPS(120);
     return true;
 }
 
 void GameApp::run()
 {
-    while (m_is_running) {
-        SDL_Event event;
-        SDL_PollEvent(&event);
-        if (event.type == SDL_EVENT_QUIT) { m_is_running = false; }
-        // todo:
-        m_game_clock->update();
-        if (currentScene__) { currentScene__->update(static_cast<float>(m_game_clock->getDeltaTime() * 1000)); }
-        m_render_mgr->render();
+    while (isRunning__) {
+        inputManager__->update();
+        if (inputManager__->isShouldQuit()) break;
+        auto input = inputManager__->description();
+        if (!input.empty()) { spdlog::info(input); }
+        gameClock__->update();
+        if (currentScene__) { currentScene__->update(static_cast<float>(gameClock__->getDeltaTime() * 1000)); }
+        renderManager__->render();
     }
 
     cleanup();
@@ -98,15 +104,17 @@ void GameApp::run()
 
 void GameApp::cleanup()
 {
-    m_is_running = false;
-    m_resource_manager.reset();
-    m_game_clock.reset();
-    if (m_sdl_renderer) {
-        SDL_DestroyRenderer(m_sdl_renderer);
+    isRunning__ = false;
+    if (currentScene__) { currentScene__->cleanup(); }
+
+    resourceManager__.reset();
+    gameClock__.reset();
+    if (sdlRenderer__) {
+        SDL_DestroyRenderer(sdlRenderer__);
         spdlog::debug("app clean renderer");
     }
-    if (m_window) {
-        SDL_DestroyWindow(m_window);
+    if (window__) {
+        SDL_DestroyWindow(window__);
         spdlog::debug("app clean window");
     }
     SDL_Quit();

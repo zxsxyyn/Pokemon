@@ -7,7 +7,7 @@
 #include <spdlog/spdlog.h>
 
 Renderer::Renderer(SDL_Renderer *renderer, ResourceManager *resource_manager)
-    : m_renderer(renderer)
+    : renderer__(renderer)
     , m_resourceManager(resource_manager)
 {}
 
@@ -31,7 +31,7 @@ void Renderer::drawSpirit(const Sprite &Sprite, const glm::vec2 &world_position,
 
     // 绘制纹理
     SDL_RenderTextureRotated(
-        m_renderer,
+        renderer__,
         texture,
         &src_rect,
         &dst_rect,
@@ -66,7 +66,7 @@ void Renderer::drawSpiritInView(
 
     // 绘制纹理
     SDL_RenderTextureRotated(
-        m_renderer,
+        renderer__,
         texture,
         nullptr,
         &dst_rect,
@@ -95,14 +95,14 @@ void Renderer::drawUISprite(
     dst_rect.y = screen_position.y;
 
     // 绘制纹理
-    SDL_RenderTexture(m_renderer, texture, nullptr, &dst_rect);
+    SDL_RenderTexture(renderer__, texture, nullptr, &dst_rect);
 }
 
-void Renderer::present() { SDL_RenderPresent(m_renderer); }
+void Renderer::present() { SDL_RenderPresent(renderer__); }
 
-void Renderer::clearScreen() { SDL_RenderClear(m_renderer); }
+void Renderer::clearScreen() { SDL_RenderClear(renderer__); }
 
-void Renderer::setDrawColor(Uint8 r, Uint8 g, Uint8 b, Uint8 a) { SDL_SetRenderDrawColor(m_renderer, r, g, b, a); }
+void Renderer::setDrawColor(Uint8 r, Uint8 g, Uint8 b, Uint8 a) { SDL_SetRenderDrawColor(renderer__, r, g, b, a); }
 
 SDL_FRect Renderer::getSpiritSourceRect(const Sprite &Sprite)
 {

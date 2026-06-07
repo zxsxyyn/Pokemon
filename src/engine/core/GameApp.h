@@ -9,6 +9,8 @@ class Renderer;
 class RenderManager;
 class Camera;
 class Scene;
+class Config;
+class InputManager;
 
 class GameApp
 {
@@ -29,13 +31,15 @@ private:
     bool initResourceManager();
     bool initRenderer();
 
-    bool                             m_is_running   = true;
-    SDL_Window                      *m_window       = nullptr;
-    SDL_Renderer                    *m_sdl_renderer = nullptr;
-    std::unique_ptr<GameClock>       m_game_clock;
-    std::unique_ptr<ResourceManager> m_resource_manager;
-    std::unique_ptr<Renderer>        m_renderer;
-    std::unique_ptr<RenderManager>   m_render_mgr;
-    std::unique_ptr<Camera>          m_camera;
+    bool                             isRunning__   = true;
+    SDL_Window                      *window__      = nullptr;
+    SDL_Renderer                    *sdlRenderer__ = nullptr;
+    std::unique_ptr<Config>          config__;
+    std::unique_ptr<GameClock>       gameClock__;
+    std::unique_ptr<InputManager>    inputManager__;
+    std::unique_ptr<ResourceManager> resourceManager__;
+    std::unique_ptr<Renderer>        renderer__;
+    std::unique_ptr<RenderManager>   renderManager__;
+    std::unique_ptr<Camera>          camera__;
     std::unique_ptr<Scene>           currentScene__;
 };
