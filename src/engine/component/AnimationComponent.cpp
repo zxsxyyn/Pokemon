@@ -1,0 +1,41 @@
+#include "AnimationComponent.h"
+#include <spdlog/spdlog.h>
+#include <string>
+#include "SpriteComponent.h"
+#include "engine/object/GameObject.h"
+#include "engine/render/Animation.h"
+
+void AnimationComponent::init()
+{
+    ownerSprite__ = owner_->getComponent<SpriteComponent>();
+    if (!ownerSprite__) { spdlog::info("{}动画获取Object组件的精灵图为空,建议调整添加顺序"); }
+}
+
+void AnimationComponent::update(float _Dt)
+{
+    if (!isPlaying__ || !current__ || !ownerSprite__) { return; }
+
+    animationTimer__ += _Dt;
+    auto &ret = current__->getFrameBy(animationTimer__);
+
+    ownerSprite__->setSourceRect(ret.srcRect);
+    if (!current__->isLoop() && animationTimer__ >= current__->totalDuration()) { isPlaying__ = false; }
+}
+
+void AnimationComponent::playAnimation(std::string const &_Ani)
+{
+    if (isPlaying__ || !ownerSprite__) return;
+
+    if (auto it = animations__.find(_Ani); it != animations__.end()) {
+        isPlaying__ = true;
+        current__   = &animations__[_Ani];
+    }
+}
+
+void AnimationComponent::addAnimation(Animation const &_Ani) { animations__.emplace(_Ani.name(), _Ani); }
+
+bool AnimationComponent::isAnimationFinished() const
+{
+    if (!current__ && current__->isLoop()) return false;
+    return animationTimer__ >= current__->totalDuration();
+}

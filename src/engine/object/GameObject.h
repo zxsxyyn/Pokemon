@@ -23,6 +23,7 @@ public:
     template <typename T, typename... Args>
     T *addComponent(Args &&...args)
     {
+        static_assert(std::is_base_of<Component, T>::value, "T must derive from Component");
         auto type_index          = std::type_index(typeid(T));
         auto component           = std::make_unique<T>(std::forward<Args>(args)...);
         auto ret                 = component.get();

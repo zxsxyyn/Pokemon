@@ -21,6 +21,7 @@ public:
     Animation(std::string const &_Texture)
         : texture__(_Texture)
     {}
+    Animation() = default;
 
     void addFrame(const AnimationFrame &_Frame);
 
@@ -31,8 +32,8 @@ public:
     const std::vector<AnimationFrame> &frames() const { return frames__; }
 
     std::string name() const { return name__; }
-
     std::string texture() const { return texture__; }
+    float       totalDuration() const { return totalDuration__; }
 
 private:
     std::string                 texture__;

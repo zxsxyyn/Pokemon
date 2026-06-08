@@ -27,14 +27,14 @@
         },
         "WeiBaiZhen.tmj": {
             "scale": 1.038189338235294,
-            "selectedLayer": 1,
+            "selectedLayer": 2,
             "viewCenter": {
-                "x": 451.74804125536724,
-                "y": 519.6547297596387
+                "x": 559.6281705103802,
+                "y": 383.84135275109566
             }
         }
     },
-    "frame.defaultDuration": 200,
+    "frame.defaultDuration": 400,
     "last.imagePath": "D:/coding/pokemon_demo/tilemap/Emerald Essentials/Characters/People/May",
     "map.height": 26,
     "map.lastUsedFormat": "json",
@@ -45,13 +45,13 @@
         "Tilesets/Flowers 1.tsj"
     ],
     "project": "pokemon.tiled-project",
-    "property.type": "int",
+    "property.type": "object",
     "recentFiles": [
         "Tilesets/Flowers 1.tsj",
         "Tilesets/Outside.tsj",
         "WeiBaiZhen.tmj",
-        "Tilesets/May Walking2.tsj",
         "Tilesets/May Walking.tsj",
+        "Tilesets/May Walking2.tsj",
         "Tilesets/Outside.tsx"
     ],
     "tileset.lastUsedFormat": "json"

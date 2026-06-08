@@ -29,7 +29,7 @@ int main(int argc, char *argv[])
     //         "Tileset.png");
     // if (!res) { spdlog::error("load texture error"); }
     TileMapLoader ld;
-    auto          scene = std::make_unique<Scene>("test");
+    auto          scene = std::make_unique<Scene>("GameScene");
     auto          sc    = scene.get();
     app.setCurrentScene(std::move(scene));
 

@@ -68,7 +68,7 @@ void Renderer::drawSpiritInView(
     SDL_RenderTextureRotated(
         renderer__,
         texture,
-        nullptr,
+        &src_rect,
         &dst_rect,
         angle,
         nullptr,

@@ -47,17 +47,6 @@
          "y":0
         }, 
         {
-         "draworder":"topdown",
-         "id":5,
-         "name":"\u5bf9\u8c61\u5c42 1",
-         "objects":[],
-         "opacity":1,
-         "type":"objectgroup",
-         "visible":true,
-         "x":0,
-         "y":0
-        }, 
-        {
          "class":"Layer",
          "data":[868, 867, 868, 867, 868, 867, 868, 867, 868, 867, 868, 867, 868, 867, 868, 867, 868, 0, 0, 867, 868, 867, 868, 867, 868, 867, 868, 867, 868, 867, 868, 867, 868, 867,
             884, 883, 884, 883, 884, 883, 884, 881, 882, 883, 884, 883, 884, 883, 884, 881, 882, 0, 0, 883, 884, 883, 884, 883, 884, 881, 882, 883, 884, 883, 884, 883, 884, 881,
@@ -98,6 +87,36 @@
          "type":"tilelayer",
          "visible":true,
          "width":34,
+         "x":0,
+         "y":0
+        }, 
+        {
+         "draworder":"topdown",
+         "id":6,
+         "name":"Object",
+         "objects":[
+                {
+                 "gid":7141,
+                 "height":64,
+                 "id":5,
+                 "name":"Yao",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"animations",
+                         "type":"string",
+                         "value":"{\"walk_up\":21,\"walk_down\":0,\"walk_left\":7,\"walk_right\":14}"
+                        }],
+                 "rotation":0,
+                 "type":"",
+                 "visible":true,
+                 "width":32,
+                 "x":544,
+                 "y":352
+                }],
+         "opacity":1,
+         "type":"objectgroup",
+         "visible":true,
          "x":0,
          "y":0
         }, 
@@ -145,8 +164,8 @@
          "x":0,
          "y":0
         }],
- "nextlayerid":6,
- "nextobjectid":5,
+ "nextlayerid":7,
+ "nextobjectid":7,
  "orientation":"orthogonal",
  "renderorder":"right-down",
  "tiledversion":"1.12.1",
@@ -159,6 +178,10 @@
         {
          "firstgid":7105,
          "source":"Tilesets\/Flowers 1.tsj"
+        }, 
+        {
+         "firstgid":7141,
+         "source":"Tilesets\/May Walking.tsj"
         }],
  "tilewidth":32,
  "type":"map",

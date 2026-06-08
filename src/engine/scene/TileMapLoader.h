@@ -4,8 +4,11 @@
 #include <json/value.h>
 #include <string>
 #include <json/json.h>
+#include <tuple>
+#include <vector>
 
 #include "engine/component/TileMapComponent.h"
+#include "engine/object/GameObject.h"
 
 class Scene;
 
@@ -36,8 +39,11 @@ private:
     bool loadTileLayer(Json::Value const &_Layers, Scene &_Scene);
     bool loadObjectLayer(Json::Value const &_Layers, Scene &_Scene);
 
-    TileType  loadTileTypeBy(int _Id, Json::Value const &_TileJs);
-    Sprite    loadSpriteBy(int _Id, Json::Value const &_TileJs);
-    SDL_FRect getSrcRectBy(int _Id, Json::Value const &_TileJs);
-    TileInfo  loadTileInfoBy(int _Id, Json::Value const &_TileJs);
+    std::tuple<Json::Value, int> getTileSetAndLocalId(int _Gid) const;
+    SDL_FRect                    getSrcRectBy(int _Id, Json::Value const &_TileJs);
+    TileInfo                     loadTileInfoBy(int _Id, Json::Value const &_TileJs);
+    void                         loadObjectTransform(Json::Value const &_Js, GameObject &_Obj);
+    void                         loadObjectSprite(int _Gid, GameObject &_Obj);
+    void                         loadObjectAnimations(std::vector<std::string> const &_Paths, GameObject &_Obj);
+    void                         loadObjectProperties(int _Gid, Json::Value const &_Properties, GameObject &_Obj);
 };
