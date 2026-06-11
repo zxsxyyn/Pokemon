@@ -1,5 +1,6 @@
 #pragma once
 #include <optional>
+#include <string>
 #include "engine/utils/math.h"
 #include "glm/detail/type_vec.hpp"
 
@@ -21,6 +22,8 @@ public:
 
     glm::vec2 wordToScreen(const glm::vec2 &world_pos) const;
     glm::vec2 screenToWorld(const glm::vec2 &screen_pos) const;
+
+    std::string desc() const;  // for debug
 
 private:
     void                clampInLimitBounds();

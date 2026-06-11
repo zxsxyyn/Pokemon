@@ -1,4 +1,6 @@
 #include "Camera.h"
+
+#include <sstream>
 #include "glm/detail/func_common.hpp"
 #include "glm/detail/type_vec.hpp"
 
@@ -55,6 +57,14 @@ void Camera::clampInLimitBounds()
         max_pos.x = std::max(min_pos.x, max_pos.x);
         max_pos.y = std::max(min_pos.y, max_pos.y);
 
-        glm::clamp(m_view_port.position, min_pos, max_pos);
+        m_view_port.position = glm::clamp(m_view_port.position, min_pos, max_pos);
     }
+}
+
+std::string Camera::desc() const
+{
+    std::stringstream ss;
+    ss << "Camera: " << m_view_port.position.x << ", " << m_view_port.position.y << ", " << m_view_port.size.x << ", "
+       << m_view_port.size.y;
+    return ss.str();
 }

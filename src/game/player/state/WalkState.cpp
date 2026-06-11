@@ -6,6 +6,7 @@
 #include "State.h"
 #include "engine/component/TransformComponent.h"
 #include "engine/core/Context.h"
+#include "engine/render/Camera.h"
 #include "game/player/component/MoveComponent.h"
 #include "IdleState.h"
 #include "TurnState.h"
@@ -42,6 +43,7 @@ std::unique_ptr<State> WalkState::handleInput()
     if (!moveComponent__->stepOver()) return nullptr;
     auto trans = player__->getOtherComponent<TransformComponent>();
     spdlog::info("player pos: {} {}", trans->position().x, trans->position().y);
+    spdlog::info(g_ctx->getCamera().desc());
     moveComponent__->setVelocity({ 0.f, 0.f });
 
     Direction direction = player__->direction();

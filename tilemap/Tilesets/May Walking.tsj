@@ -18,11 +18,11 @@
         {
          "animation":[
                 {
-                 "duration":400,
+                 "duration":300,
                  "tileid":2
                 }, 
                 {
-                 "duration":400,
+                 "duration":300,
                  "tileid":0
                 }],
          "id":0
@@ -30,11 +30,11 @@
         {
          "animation":[
                 {
-                 "duration":400,
+                 "duration":300,
                  "tileid":6
                 }, 
                 {
-                 "duration":400,
+                 "duration":300,
                  "tileid":4
                 }],
          "id":4
@@ -54,11 +54,11 @@
         {
          "animation":[
                 {
-                 "duration":400,
+                 "duration":300,
                  "tileid":9
                 }, 
                 {
-                 "duration":400,
+                 "duration":300,
                  "tileid":7
                 }],
          "id":7
@@ -66,11 +66,11 @@
         {
          "animation":[
                 {
-                 "duration":400,
+                 "duration":300,
                  "tileid":13
                 }, 
                 {
-                 "duration":400,
+                 "duration":300,
                  "tileid":11
                 }],
          "id":11
@@ -90,11 +90,11 @@
         {
          "animation":[
                 {
-                 "duration":400,
+                 "duration":300,
                  "tileid":16
                 }, 
                 {
-                 "duration":400,
+                 "duration":300,
                  "tileid":14
                 }],
          "id":14
@@ -102,11 +102,11 @@
         {
          "animation":[
                 {
-                 "duration":400,
+                 "duration":300,
                  "tileid":20
                 }, 
                 {
-                 "duration":400,
+                 "duration":300,
                  "tileid":18
                 }],
          "id":18
@@ -126,11 +126,11 @@
         {
          "animation":[
                 {
-                 "duration":400,
+                 "duration":300,
                  "tileid":23
                 }, 
                 {
-                 "duration":400,
+                 "duration":300,
                  "tileid":21
                 }],
          "id":21
@@ -138,11 +138,11 @@
         {
          "animation":[
                 {
-                 "duration":400,
+                 "duration":300,
                  "tileid":27
                 }, 
                 {
-                 "duration":400,
+                 "duration":300,
                  "tileid":25
                 }],
          "id":25

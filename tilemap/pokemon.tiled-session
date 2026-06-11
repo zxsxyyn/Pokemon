@@ -38,7 +38,7 @@
             }
         }
     },
-    "frame.defaultDuration": 400,
+    "frame.defaultDuration": 300,
     "last.imagePath": "D:/coding/pokemon_demo/tilemap/Emerald Essentials/Characters/Door Animations",
     "map.height": 26,
     "map.lastUsedFormat": "json",
