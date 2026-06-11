@@ -10,5 +10,5 @@ public:
     int windowHeight = 336;
 
     std::unordered_map<std::string, std::string> mapActionKey
-        = { { "Move Up", "W" }, { "Move Left", "A" }, { "Move Right", "D" }, { "Move Down", "S" } };
+        = { { "left", "a" }, { "right", "d" }, { "up", "w" }, { "down", "s" } };
 };

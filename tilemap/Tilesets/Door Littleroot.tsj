@@ -1,0 +1,41 @@
+{ "columns":4,
+ "grid":
+    {
+     "height":32,
+     "orientation":"orthogonal",
+     "width":32
+    },
+ "image":"..\/Emerald Essentials\/Characters\/Door Animations\/Door Littleroot.png",
+ "imageheight":256,
+ "imagewidth":128,
+ "margin":0,
+ "name":"Door Littleroot",
+ "spacing":0,
+ "tilecount":16,
+ "tiledversion":"1.12.1",
+ "tileheight":64,
+ "tiles":[
+        {
+         "animation":[
+                {
+                 "duration":400,
+                 "tileid":0
+                }, 
+                {
+                 "duration":400,
+                 "tileid":4
+                }, 
+                {
+                 "duration":400,
+                 "tileid":8
+                }, 
+                {
+                 "duration":400,
+                 "tileid":12
+                }],
+         "id":0
+        }],
+ "tilewidth":32,
+ "type":"tileset",
+ "version":"1.10"
+}

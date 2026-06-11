@@ -1,0 +1,54 @@
+#include "PlayerComponent.h"
+#include <spdlog/spdlog.h>
+#include "component/MoveComponent.h"
+#include "engine/component/TransformComponent.h"
+#include "engine/core/Context.h"
+#include "engine/render/Camera.h"
+#include "engine/object/GameObject.h"
+#include "engine/component/PhysicalComponent.h"
+#include "engine/component/AnimationComponent.h"
+#include "glm/detail/type_vec.hpp"
+#include "state/IdleState.h"
+#include "state/State.h"
+
+PlayerComponent::PlayerComponent() = default;
+
+PlayerComponent::~PlayerComponent() = default;
+
+void PlayerComponent::init()
+{
+    owner_->addComponent<MoveComponent>();
+    auto trans = owner_->getComponent<TransformComponent>();
+    state__    = std::make_unique<IdleState>(this);
+    state__->enter();
+    g_ctx->getCamera().setViewPort({ { 0.f, 0.f }, { 32.f * 15, 32.f * 10 } });
+    g_ctx->getCamera().setFocus(&trans->position(), glm::vec2{ -32.f * 7, -32.f * 4 });
+    g_ctx->getCamera().setLimitBounds({ { 0.f, 0.f }, { 32.f * 34, 32.f * 26 } });
+    trans->translate(glm::vec2{ 0.1f, 0.1f });
+}
+
+void PlayerComponent::handleInput()
+{
+    auto next = state__->handleInput();
+    if (next != nullptr) {
+        state__->exit();
+        state__ = std::move(next);
+        state__->enter();
+    }
+}
+
+void PlayerComponent::update(float _Dt)
+{
+    auto next = state__->update(_Dt);
+    if (next != nullptr) {
+        state__->exit();
+        state__ = std::move(next);
+        state__->enter();
+    }
+}
+
+void PlayerComponent::setVelocity(glm::vec2 const &_V)
+{
+    auto mv = owner_->getComponent<MoveComponent>();
+    mv->setVelocity(_V);
+}

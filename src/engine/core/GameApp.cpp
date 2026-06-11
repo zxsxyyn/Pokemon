@@ -41,7 +41,12 @@ bool GameApp::init()
     renderer__      = std::make_unique<Renderer>(sdlRenderer__, resourceManager__.get());
     camera__        = std::make_unique<Camera>();
 
-    g_ctx = new Context(renderer__.get(), renderManager__.get(), resourceManager__.get(), camera__.get());
+    g_ctx = new Context(
+        renderer__.get(),
+        renderManager__.get(),
+        resourceManager__.get(),
+        inputManager__.get(),
+        camera__.get());
     return true;
 }
 
@@ -92,8 +97,9 @@ void GameApp::run()
     while (isRunning__) {
         inputManager__->update();
         if (inputManager__->isShouldQuit()) break;
-        auto input = inputManager__->description();
-        if (!input.empty()) { spdlog::info(input); }
+
+        currentScene__->handleInput();
+        camera__->update();
         gameClock__->update();
         if (currentScene__) { currentScene__->update(static_cast<float>(gameClock__->getDeltaTime() * 1000)); }
         renderManager__->render();

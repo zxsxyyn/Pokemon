@@ -12,8 +12,10 @@ void Camera::update()
 
 void Camera::setFocus(const glm::vec2 *focus_target, const glm::vec2 &foucus_relative)
 {
-    m_focus           = focus_target;
-    m_foucus_relative = foucus_relative;
+    m_focus              = focus_target;
+    m_foucus_relative    = foucus_relative;
+    m_view_port.position = *m_focus + m_foucus_relative;
+    clampInLimitBounds();
 }
 
 void Camera::unFocus() { m_focus = nullptr; }

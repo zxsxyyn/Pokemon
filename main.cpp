@@ -13,6 +13,8 @@
 #include "src/engine/scene/TileMapLoader.h"
 #include "src/engine/scene/Scene.h"
 #include "src/engine/render/Camera.h"
+#include "src/engine/component/PhysicalComponent.h"
+#include "src/game/player/PlayerComponent.h"
 
 void unitTest_LoadMap() {}
 
@@ -20,20 +22,20 @@ int main(int argc, char *argv[])
 {
     GameApp app;
     if (!app.init()) { return false; }
-    g_ctx->getCamera().setViewPort({ { 9.f * 32, 5.f * 32 }, { 15 * 32.f, 10.6 * 32.f } });
+    // g_ctx->getCamera().setViewPort({ { 9.f * 32, 5.f * 32 }, { 15 * 32.f, 10 * 32.f } });
 
-    auto &rs_mgr = g_ctx->getResourceManager();
-    // auto  res    = rs_mgr.loadTexture(
-    //     "D:\\coding\\pokemon_demo\\tiled\\pokemon_demo\\Game Boy Advance - Pokemon Emerald - Miscellaneous - Exterior
-    //     "
-    //         "Tileset.png");
-    // if (!res) { spdlog::error("load texture error"); }
     TileMapLoader ld;
     auto          scene = std::make_unique<Scene>("GameScene");
     auto          sc    = scene.get();
     app.setCurrentScene(std::move(scene));
 
     bool ret = ld.loadMap("D:\\coding\\pokemon_demo\\tilemap\\WeiBaiZhen.tmj", *sc);
+
+    // addplayer
+    auto yao = sc->findGameObjectByName("Yao");
+    // yao->addComponent<PhysicalComponent>();
+    yao->addComponent<PlayerComponent>();
+
     if (ret) { spdlog::info("load map success"); }
     else {
         return -1;

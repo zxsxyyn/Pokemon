@@ -6,13 +6,13 @@ class GameObject;
 class Component
 {
 protected:
-    GameObject* owner_ = nullptr; // 组件所属的游戏对象
+    GameObject *owner_ = nullptr;  // 组件所属的游戏对象
 
 public:
-    Component() = default;
+    Component()          = default;
     virtual ~Component() = default;
 
-    void setOwner(GameObject* _owner) { owner_ = _owner; }
+    void setOwner(GameObject *_owner) { owner_ = _owner; }
 
     // 组件初始化
     virtual void init() {};

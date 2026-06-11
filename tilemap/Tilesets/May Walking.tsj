@@ -19,14 +19,6 @@
          "animation":[
                 {
                  "duration":400,
-                 "tileid":6
-                }, 
-                {
-                 "duration":400,
-                 "tileid":4
-                }, 
-                {
-                 "duration":400,
                  "tileid":2
                 }, 
                 {
@@ -38,22 +30,86 @@
         {
          "animation":[
                 {
+                 "duration":400,
+                 "tileid":6
+                }, 
+                {
+                 "duration":400,
+                 "tileid":4
+                }],
+         "id":4
+        }, 
+        {
+         "animation":[
+                {
+                 "duration":200,
+                 "tileid":6
+                }, 
+                {
+                 "duration":100,
+                 "tileid":4
+                }],
+         "id":6
+        }, 
+        {
+         "animation":[
+                {
+                 "duration":400,
+                 "tileid":9
+                }, 
+                {
+                 "duration":400,
+                 "tileid":7
+                }],
+         "id":7
+        }, 
+        {
+         "animation":[
+                {
+                 "duration":400,
+                 "tileid":13
+                }, 
+                {
+                 "duration":400,
+                 "tileid":11
+                }],
+         "id":11
+        }, 
+        {
+         "animation":[
+                {
                  "duration":200,
                  "tileid":13
                 }, 
                 {
-                 "duration":200,
+                 "duration":100,
                  "tileid":11
-                }, 
-                {
-                 "duration":200,
-                 "tileid":9
-                }, 
-                {
-                 "duration":200,
-                 "tileid":7
                 }],
-         "id":7
+         "id":13
+        }, 
+        {
+         "animation":[
+                {
+                 "duration":400,
+                 "tileid":16
+                }, 
+                {
+                 "duration":400,
+                 "tileid":14
+                }],
+         "id":14
+        }, 
+        {
+         "animation":[
+                {
+                 "duration":400,
+                 "tileid":20
+                }, 
+                {
+                 "duration":400,
+                 "tileid":18
+                }],
+         "id":18
         }, 
         {
          "animation":[
@@ -62,18 +118,34 @@
                  "tileid":20
                 }, 
                 {
-                 "duration":200,
+                 "duration":100,
                  "tileid":18
-                }, 
-                {
-                 "duration":200,
-                 "tileid":16
-                }, 
-                {
-                 "duration":200,
-                 "tileid":14
                 }],
-         "id":14
+         "id":20
+        }, 
+        {
+         "animation":[
+                {
+                 "duration":400,
+                 "tileid":23
+                }, 
+                {
+                 "duration":400,
+                 "tileid":21
+                }],
+         "id":21
+        }, 
+        {
+         "animation":[
+                {
+                 "duration":400,
+                 "tileid":27
+                }, 
+                {
+                 "duration":400,
+                 "tileid":25
+                }],
+         "id":25
         }, 
         {
          "animation":[
@@ -82,18 +154,10 @@
                  "tileid":27
                 }, 
                 {
-                 "duration":200,
+                 "duration":100,
                  "tileid":25
-                }, 
-                {
-                 "duration":200,
-                 "tileid":23
-                }, 
-                {
-                 "duration":200,
-                 "tileid":21
                 }],
-         "id":21
+         "id":27
         }],
  "tilewidth":32,
  "type":"tileset",

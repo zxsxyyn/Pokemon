@@ -96,7 +96,7 @@ static SDL_FRect GetSourceRectById(int _Id, Json::Value const &_TileJs)
 static Animation
 GenObjectAnimation(std::string const &_Name, std::string const &_Texture, int _Id, Json::Value const &_Ts)
 {
-    Animation ret(_Texture, _Name, true);
+    Animation ret(_Texture, _Name, false);
     for (auto &tile : _Ts["tiles"]) {
         if (tile["id"].asInt() == _Id) {
             auto &aniJs = tile["animation"];

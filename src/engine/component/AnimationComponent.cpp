@@ -24,11 +24,12 @@ void AnimationComponent::update(float _Dt)
 
 void AnimationComponent::playAnimation(std::string const &_Ani)
 {
-    if (isPlaying__ || !ownerSprite__) return;
+    if (!ownerSprite__) return;
 
     if (auto it = animations__.find(_Ani); it != animations__.end()) {
-        isPlaying__ = true;
-        current__   = &animations__[_Ani];
+        animationTimer__ = 0.f;  // 新的动画 重置计时器
+        isPlaying__      = true;
+        current__        = &animations__[_Ani];
     }
 }
 

@@ -1,4 +1,5 @@
 #include "TileMapComponent.h"
+#include <cmath>
 #include <cstdint>
 #include <tuple>
 #include <variant>
@@ -46,6 +47,9 @@ void TileMapComponent::render()
 
     if (bottom > mapSize__.y) { bottom = mapSize__.y; }
     if (right > mapSize__.x) { right = mapSize__.x; }
+    if (top < 0) { top = 0; }
+    if (left < 0) { left = 0; }
+
     const auto &ty = it->first;
     for (auto y = top; y < bottom; ++y) {
         for (auto x = left; x < right; ++x) {
@@ -53,12 +57,17 @@ void TileMapComponent::render()
             auto &tile  = ty[index];
 
             glm::vec2 pos{ (x - left) * tileSize__.x, (y - top) * tileSize__.y };
+            glm::vec2 renderPos = pos + offset;
+            // 取整到整数像素，避免 GPU 光栅化时产生子像素缝隙
+            renderPos.x = std::floor(renderPos.x);
+            renderPos.y = std::floor(renderPos.y);
+
             if (std::holds_alternative<Sprite>(tile.sprite)) {
-                renderer.drawSpirit(std::get<Sprite>(tile.sprite), pos + offset);
+                renderer.drawSpirit(std::get<Sprite>(tile.sprite), renderPos);
             }
             else if (std::holds_alternative<Animation>(tile.sprite)) {
                 const auto &anima = std::get<Animation>(tile.sprite);
-                renderer.drawSpirit(Sprite{ anima.texture(), anima.getFrameBy(animationTime__).srcRect }, pos + offset);
+                renderer.drawSpirit(Sprite{ anima.texture(), anima.getFrameBy(animationTime__).srcRect }, renderPos);
             }
         }
     }
@@ -78,8 +87,8 @@ std::tuple<int, int, int, int, glm::vec2> TileMapComponent::__getRenderRange(Cam
     auto top      = static_cast<int>(viewPort.position.y) / tileSize__.y;
 
     return { left,
-             left + static_cast<int>(std::ceil(viewPort.size.x / tileSize__.x)),
+             left + static_cast<int>(std::ceil(viewPort.size.x / tileSize__.x)) + 5,
              top,
-             top + static_cast<int>(std::ceil(viewPort.size.y / tileSize__.y)),
+             top + static_cast<int>(std::ceil(viewPort.size.y / tileSize__.y)) + 5,
              glm::vec2{ left * tileSize__.x, top * tileSize__.y } - _camera.getPosition() };
 }
