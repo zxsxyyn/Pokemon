@@ -1,10 +1,10 @@
 #pragma once
 
-#include "engine/core/InputManager.h"
 class Renderer;
 class RenderManager;
 class ResourceManager;
 class Camera;
+class InputManager;
 
 class Context
 {

@@ -10,7 +10,6 @@
 #include <spdlog/spdlog.h>
 #include <string>
 #include <string_view>
-#include <tuple>
 #include <vector>
 #include <set>
 
@@ -21,9 +20,7 @@
 #include "engine/component/TransformComponent.h"
 #include "engine/object/GameObject.h"
 #include "engine/core/Context.h"
-#include "engine/render/Animation.h"
 #include "engine/resource/ResourceManager.h"
-#include "glm/detail/type_vec.hpp"
 
 namespace fs = std::filesystem;
 

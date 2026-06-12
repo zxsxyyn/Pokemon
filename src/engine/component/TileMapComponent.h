@@ -1,13 +1,11 @@
 #pragma once
 
-#include <cstdint>
 #include <tuple>
 #include <variant>
 #include <vector>
-#include "Component.h"
 #include "engine/render/Sprite.h"
-#include "glm/detail/type_vec.hpp"
 #include "engine/render/Animation.h"
+#include "Component.h"
 
 class Camera;
 

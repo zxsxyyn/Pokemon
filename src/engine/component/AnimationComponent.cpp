@@ -1,9 +1,12 @@
 #include "AnimationComponent.h"
-#include <spdlog/spdlog.h>
+
 #include <string>
-#include "SpriteComponent.h"
+#include <spdlog/spdlog.h>
+
 #include "engine/object/GameObject.h"
 #include "engine/render/Animation.h"
+
+#include "SpriteComponent.h"
 
 void AnimationComponent::init()
 {

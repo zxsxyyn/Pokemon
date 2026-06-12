@@ -1,13 +1,13 @@
 #include "WalkState.h"
-#include <memory>
+
 #include <spdlog/spdlog.h>
-#include <string>
-#include "../PlayerComponent.h"
-#include "State.h"
-#include "engine/component/TransformComponent.h"
 #include "engine/core/Context.h"
+#include "engine/core/InputManager.h"
 #include "engine/render/Camera.h"
+#include "engine/component/TransformComponent.h"
+
 #include "game/player/component/MoveComponent.h"
+#include "../PlayerComponent.h"
 #include "IdleState.h"
 #include "TurnState.h"
 

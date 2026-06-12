@@ -1,8 +1,6 @@
 #include "Camera.h"
 
 #include <sstream>
-#include "glm/detail/func_common.hpp"
-#include "glm/detail/type_vec.hpp"
 
 void Camera::update()
 {

@@ -1,7 +1,7 @@
 #pragma once
 
-#include "Component.h"
 #include <glm/vec2.hpp>
+#include "Component.h"
 
 class TransformComponent;
 

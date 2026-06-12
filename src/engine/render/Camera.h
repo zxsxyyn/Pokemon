@@ -2,7 +2,6 @@
 #include <optional>
 #include <string>
 #include "engine/utils/math.h"
-#include "glm/detail/type_vec.hpp"
 
 class Camera
 {

@@ -1,5 +1,7 @@
 #include "IdleState.h"
+
 #include "engine/core/Context.h"
+#include "engine/core/InputManager.h"
 
 #include "TurnState.h"
 #include "WalkState.h"

@@ -1,6 +1,6 @@
 #include <memory>
-#include <spdlog/spdlog.h>
 #include <utility>
+#include <spdlog/spdlog.h>
 #include <SDL3/SDL.h>
 #include <SDL3/SDL_events.h>
 #include <SDL3/SDL_init.h>
@@ -10,6 +10,7 @@
 #include "engine/render/Renderer.h"
 #include "engine/render/RenderManager.h"
 #include "engine/scene/Scene.h"
+
 #include "GameApp.h"
 #include "Context.h"
 #include "Config.h"
