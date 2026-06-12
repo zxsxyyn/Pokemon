@@ -48,6 +48,7 @@ std::unique_ptr<State> WalkState::handleInput()
 
     Direction direction = player__->direction();
     auto     &input     = g_ctx->getInput();
+
     if (input.isActionDown("left")) {
         if (direction != Direction::LEFT) { return std::make_unique<TurnState>(player__, Direction::LEFT); }
         else {

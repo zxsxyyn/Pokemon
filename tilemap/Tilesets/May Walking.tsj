@@ -42,11 +42,11 @@
         {
          "animation":[
                 {
-                 "duration":200,
+                 "duration":120,
                  "tileid":6
                 }, 
                 {
-                 "duration":100,
+                 "duration":20,
                  "tileid":4
                 }],
          "id":6
@@ -78,11 +78,11 @@
         {
          "animation":[
                 {
-                 "duration":200,
+                 "duration":120,
                  "tileid":13
                 }, 
                 {
-                 "duration":100,
+                 "duration":200,
                  "tileid":11
                 }],
          "id":13
@@ -114,11 +114,11 @@
         {
          "animation":[
                 {
-                 "duration":200,
+                 "duration":120,
                  "tileid":20
                 }, 
                 {
-                 "duration":100,
+                 "duration":20,
                  "tileid":18
                 }],
          "id":20
@@ -150,11 +150,11 @@
         {
          "animation":[
                 {
-                 "duration":200,
+                 "duration":120,
                  "tileid":27
                 }, 
                 {
-                 "duration":100,
+                 "duration":20,
                  "tileid":25
                 }],
          "id":27
