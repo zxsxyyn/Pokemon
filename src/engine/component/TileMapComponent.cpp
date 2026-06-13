@@ -1,5 +1,6 @@
 #include "TileMapComponent.h"
 #include <cmath>
+#include <cstddef>
 #include <cstdint>
 #include <optional>
 #include <tuple>
@@ -96,4 +97,12 @@ std::tuple<int, int, int, int, glm::vec2> TileMapComponent::__getRenderRange(Cam
              top,
              top + static_cast<int>(std::ceil(viewPort.size.y / tileSize__.y)) + 5,
              glm::vec2{ left * tileSize__.x, top * tileSize__.y } - _camera.getPosition() };
+}
+
+size_t TileMapComponent::getIndexAt(glm::vec2 const &_Pos) const
+{
+    int x = static_cast<int>(_Pos.x / tileSize__.x);
+    int y = static_cast<int>(_Pos.y / tileSize__.y);
+    if (x < 0 || x >= mapSize__.x || y < 0 || y >= mapSize__.y) { return -1; }
+    return y * mapSize__.x + x;
 }

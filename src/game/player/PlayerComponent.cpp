@@ -1,16 +1,15 @@
 #include "PlayerComponent.h"
 #include <spdlog/spdlog.h>
-#include "component/MoveComponent.h"
-#include "engine/component/CollisionComponent.h"
-#include "engine/component/TransformComponent.h"
+#include "engine/component/SpriteComponent.h"
 #include "engine/core/Context.h"
 #include "engine/render/Camera.h"
 #include "engine/object/GameObject.h"
 #include "engine/component/PhysicalComponent.h"
-#include "engine/component/AnimationComponent.h"
-#include "glm/detail/type_vec.hpp"
+#include "engine/component/CollisionComponent.h"
+#include "engine/component/TransformComponent.h"
+#include "game/objects/DoorComponent.h"
 #include "state/IdleState.h"
-#include "state/State.h"
+#include "state/WalkState.h"
 
 PlayerComponent::PlayerComponent() = default;
 
@@ -18,8 +17,8 @@ PlayerComponent::~PlayerComponent() = default;
 
 void PlayerComponent::init()
 {
-    owner_->addComponent<PhysicalComponent>();
-    owner_->addComponent<CollisionComponent>(glm::vec2{ 32.f, 32.f }, glm::vec2{ 0.f, 32.f }, false);
+    // owner_->addComponent<PhysicalComponent>();
+    // owner_->addComponent<CollisionComponent>(glm::vec2{ 32.f, 32.f }, glm::vec2{ 0.f, 32.f }, false);
     auto trans = owner_->getComponent<TransformComponent>();
     state__    = std::make_unique<IdleState>(this);
     state__->enter();
@@ -56,3 +55,31 @@ void PlayerComponent::setVelocity(glm::vec2 const &_V)
 }
 
 bool PlayerComponent::stepOver() const { return owner_->getComponent<PhysicalComponent>()->stepOver(); }
+
+void PlayerComponent::__processCollision()
+{
+    auto pc = getOtherComponent<PhysicalComponent>();
+    if (pc->hasCollision()) {
+        for (auto &c : pc->collidedObjects()) {
+            if (c->tag() == Tag::DOOR) { __enterDoor(c); }
+        }
+    }
+}
+
+void PlayerComponent::__enterDoor(GameObject *_Door) { auto tc = _Door->getComponent<DoorComponent>(); }
+
+void PlayerComponent::walkFront()
+{
+    state__->exit();
+    state__ = std::make_unique<WalkState>(this);
+    state__->enter();
+}
+
+void PlayerComponent::walkStop()
+{
+    state__->exit();
+    state__ = std::make_unique<IdleState>(this);
+    state__->enter();
+}
+
+void PlayerComponent::setVisible(bool _Flag) { owner_->getComponent<SpriteComponent>()->setVisible(_Flag); }

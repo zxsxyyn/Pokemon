@@ -8,8 +8,10 @@ class IdleState : public State
 {
 public:
     using State::State;
-    void enter() override;
-    void exit() override {}
+
+    std::string name() const override { return "Idle"; }
+    void        enter() override;
+    void        exit() override {}
 
     std::unique_ptr<State> handleInput() override;
     std::unique_ptr<State> update(float _Dt) override { return nullptr; }

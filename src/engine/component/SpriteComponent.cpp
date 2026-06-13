@@ -26,7 +26,9 @@ void SpriteComponent::init()
 void SpriteComponent::render()
 {
     if (!trans__) { trans__ = owner_->getComponent<TransformComponent>(); }
-    if (trans__) { g_ctx->getRenderer().drawSpiritInView(sprite__, g_ctx->getCamera(), trans__->position()); }
+    if (trans__ && isVisible__) {
+        g_ctx->getRenderer().drawSpiritInView(sprite__, g_ctx->getCamera(), trans__->position());
+    }
 }
 
 void SpriteComponent::cleanup() { g_ctx->getRenderManager().unregisterComponent(this, 0); }

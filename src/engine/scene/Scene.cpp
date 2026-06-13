@@ -1,6 +1,8 @@
 #include "Scene.h"
 
+#include <memory>
 #include <spdlog/spdlog.h>
+#include <sstream>
 #include "engine/object/GameObject.h"
 
 Scene::Scene(std::string const &_Name)
@@ -30,7 +32,20 @@ const std::vector<std::unique_ptr<GameObject>> &Scene::getGameObjects() const { 
 GameObject *Scene::findGameObjectByName(const std::string &name) const
 {
     for (const auto &obj : objects_) {
-        if (obj->getName() == name) return obj.get();
+        if (obj->name() == name) return obj.get();
+    }
+    return nullptr;
+}
+
+std::unique_ptr<GameObject> Scene::takeGameObject(const std::string &_Name)
+{
+    auto it = std::find_if(objects_.begin(), objects_.end(), [&_Name](const std::unique_ptr<GameObject> &obj) {
+        return obj->name() == _Name;
+    });
+    if (it != objects_.end()) {
+        auto obj = std::move(*it);
+        // objects_.erase(it);
+        return obj;
     }
     return nullptr;
 }
@@ -67,6 +82,7 @@ void Scene::update(float dt)
 
 void Scene::handleInput()
 {
+    if (!isEnableInput()) return;
     for (const auto &obj : objects_) {
         if (obj && !obj->isNeedRemove()) { obj->handleInput(); }
     }
@@ -78,4 +94,13 @@ void Scene::cleanup()
         if (obj) { obj->cleanup(); }
     }
     objects_.clear();
+}
+
+std::string Scene::desc() const
+{
+    std::stringstream ss;
+    ss << "Scene: " << name_ << " has object num: " << objects_.size() << '[' << std::endl;
+    for (const auto &obj : objects_) { ss << obj->desc() << std::endl; }
+    ss << ']';
+    return ss.str();
 }

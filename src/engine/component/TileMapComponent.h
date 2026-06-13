@@ -1,8 +1,10 @@
 #pragma once
 
+#include <cstddef>
 #include <tuple>
 #include <variant>
 #include <vector>
+#include <glm/vec2.hpp>
 #include "engine/render/Sprite.h"
 #include "engine/render/Animation.h"
 #include "Component.h"
@@ -46,6 +48,8 @@ public:
     // 获取指定位置的瓦片信息
     std::optional<TileType_T> getTileInfoAt(glm::ivec2 const &_Pos) const;
     glm::vec2                 tileSize() const { return tileSize__; }
+    size_t                    getIndexAt(glm::vec2 const &_Pos) const;                 // 获取指定位置的瓦片索引
+    size_t                    tileCount() const { return mapSize__.x * mapSize__.y; }  // 获取瓦片总数
 
     void init() override;
     void update(float) override;

@@ -11,12 +11,15 @@
 
 #include "Scene.h"
 #include "engine/component/AnimationComponent.h"
+#include "engine/component/CollisionComponent.h"
+#include "engine/component/PhysicalComponent.h"
 #include "engine/component/SpriteComponent.h"
 #include "engine/component/TileMapComponent.h"
 #include "engine/component/TransformComponent.h"
 #include "engine/object/GameObject.h"
 #include "engine/core/Context.h"
 #include "engine/resource/ResourceManager.h"
+#include "game/objects/DoorComponent.h"
 
 namespace fs = std::filesystem;
 
@@ -114,10 +117,13 @@ bool TileMapLoader::loadMap(const std::string &file_path, Scene &scene)
         m_width      = root["width"].asInt();
         m_tileWidth  = root["tilewidth"].asInt();
         m_tileHeight = root["tileheight"].asInt();
+        auto name    = GetProperty<std::string>(root, "name", "default");
 
         if (!loadTilesets(root["tilesets"])) { return false; }
-        if (!loadTileLayer(root["layers"], scene)) { return false; }
+        if (!loadTileLayer(root["layers"], scene, name)) { return false; }
         if (!loadObjectLayer(root["layers"], scene)) { return false; }
+
+        spdlog::info("load map success scene:{}", scene.desc());
         return true;
     }
     catch (const std::exception &exc) {
@@ -156,7 +162,7 @@ bool TileMapLoader::loadTilesets(Json::Value const &_Tilesets)
     return true;
 }
 
-bool TileMapLoader::loadTileLayer(Json::Value const &_Layers, Scene &_Scene)
+bool TileMapLoader::loadTileLayer(Json::Value const &_Layers, Scene &_Scene, std::string const &_Name)
 {
     std::set<std::string>                  imgSource;
     std::vector<TileMapComponent::Layer_T> layers;
@@ -197,7 +203,7 @@ bool TileMapLoader::loadTileLayer(Json::Value const &_Layers, Scene &_Scene)
     }
 
     // 创建TileMapComponent并添加到场景中
-    auto obj = std::make_unique<GameObject>("..");
+    auto obj = std::make_unique<GameObject>(_Name);
     obj->addComponent<TileMapComponent>(
         glm::ivec2{ m_width, m_height },
         glm::ivec2{ m_tileWidth, m_tileHeight },
@@ -278,13 +284,13 @@ void TileMapLoader::loadObjectSprite(int _Gid, GameObject &_Obj)
 void TileMapLoader::loadObjectProperties(int _Gid, Json::Value const &_Properties, GameObject &_Obj)
 {
     for (auto &item : _Properties) {
-        if (item["name"] == "animations") {
+        if (item["propertytype"] == "AnimationList") {
             auto [ts, _] = getTileSetAndLocalId(_Gid);
             if (ts.empty()) continue;
             auto path      = fs::path(ts["sourcePath"].asString());
             auto textureId = (path / ts["image"].asString()).string();
 
-            auto str        = item["value"].asString();
+            auto str        = item["value"]["animations"].asString();
             auto animations = ParseJsonFromString(str);
             auto membs      = animations.getMemberNames();
             auto aniCom     = _Obj.addComponent<AnimationComponent>();
@@ -292,10 +298,25 @@ void TileMapLoader::loadObjectProperties(int _Gid, Json::Value const &_Propertie
                 aniCom->addAnimation(GenObjectAnimation(memb, textureId, animations[memb].asInt(), ts));
             }
         }
-        else {
-            // todo
+        else if (item["propertytype"] == "Tag") {
+            auto tag = magic_enum::enum_cast<Tag>(item["value"].asString()).value_or(Tag::NONE);
+            _Obj.setTag(tag);
+        }
+        else if (item["propertytype"] == "Door") {
+            auto x = static_cast<float>(item["value"]["x"].asInt());
+            auto y = static_cast<float>(item["value"]["y"].asInt());
+            _Obj.addComponent<DoorComponent>(glm::vec2(x, y), item["value"]["target"].asString());
+        }
+        else if (item["propertytype"] == "Collision") {
+            auto x = static_cast<float>(item["value"]["offset_x"].asInt());
+            auto y = static_cast<float>(item["value"]["offset_y"].asInt());
+            auto w = static_cast<float>(item["value"]["size_w"].asInt());
+            auto h = static_cast<float>(item["value"]["size_h"].asInt());
+            _Obj.addComponent<CollisionComponent>(glm::vec2(w, h), glm::vec2(x, y));
         }
     }
+
+    _Obj.addComponent<PhysicalComponent>();  // default add physical component
 }
 
 void TileMapLoader::loadObjectTransform(Json::Value const &_Js, GameObject &_Obj)

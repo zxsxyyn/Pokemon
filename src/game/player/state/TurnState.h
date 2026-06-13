@@ -13,6 +13,8 @@ public:
         , targetDir__(_Dir)
     {}
 
+    std::string name() const override { return "Turn"; }
+
     void enter() override;
     void exit() override {}
 

@@ -41,7 +41,7 @@
                  "value":-2
                 }],
          "type":"tilelayer",
-         "visible":true,
+         "visible":false,
          "width":34,
          "x":0,
          "y":0
@@ -56,8 +56,8 @@
             884, 883, 884, 883, 884, 883, 884, 0, 0, 4529, 4530, 4531, 4533, 4535, 0, 0, 0, 0, 0, 0, 4529, 4530, 4531, 4532, 4535, 0, 0, 883, 884, 883, 884, 883, 884, 881,
             868, 867, 868, 867, 868, 867, 868, 0, 0, 4545, 4546, 4547, 4549, 4551, 0, 0, 0, 0, 0, 0, 4545, 4546, 4547, 4548, 4551, 0, 0, 867, 868, 867, 868, 867, 868, 867,
             884, 883, 884, 883, 884, 883, 884, 0, 0, 4561, 4562, 4563, 4565, 4567, 0, 0, 0, 0, 0, 0, 4561, 4562, 4563, 4564, 4567, 0, 0, 883, 884, 883, 884, 881, 882, 883,
-            868, 867, 868, 867, 868, 867, 868, 0, 0, 4705, 4706, 4707, 4708, 4709, 0, 0, 0, 0, 0, 0, 4673, 4674, 4675, 4676, 4677, 0, 7105, 867, 868, 867, 868, 867, 868, 867,
-            884, 883, 884, 883, 884, 883, 884, 7105, 0, 4721, 4722, 4723, 4724, 4725, 2436, 0, 0, 0, 0, 2436, 4689, 4690, 4691, 4692, 4693, 7105, 0, 883, 884, 883, 884, 883, 884, 881,
+            868, 867, 868, 867, 868, 867, 868, 0, 0, 4705, 4706, 4707, 0, 4709, 0, 0, 0, 0, 0, 0, 4673, 0, 4675, 4676, 4677, 0, 7105, 867, 868, 867, 868, 867, 868, 867,
+            884, 883, 884, 883, 884, 883, 884, 7105, 0, 4721, 4722, 4723, 0, 4725, 2436, 0, 0, 0, 0, 2436, 4689, 0, 4691, 4692, 4693, 7105, 0, 883, 884, 883, 884, 883, 884, 881,
             868, 867, 868, 867, 868, 867, 868, 0, 7105, 0, 0, 0, 8, 0, 0, 0, 0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 7105, 867, 868, 867, 868, 867, 868, 867,
             884, 883, 884, 883, 884, 883, 884, 7105, 0, 0, 7105, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 7105, 0, 7105, 0, 883, 884, 883, 884, 881, 882, 883,
             868, 867, 868, 867, 868, 867, 868, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 867, 868, 867, 868, 867, 868, 867,
@@ -96,6 +96,97 @@
          "name":"Object",
          "objects":[
                 {
+                 "gid":7169,
+                 "height":64,
+                 "id":7,
+                 "name":"Door1",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"collision",
+                         "propertytype":"Collision",
+                         "type":"class",
+                         "value":
+                            {
+                             "offset_y":32,
+                             "size_h":32,
+                             "size_w":32
+                            }
+                        }, 
+                        {
+                         "name":"door",
+                         "propertytype":"Door",
+                         "type":"class",
+                         "value":
+                            {
+
+                            }
+                        }, 
+                        {
+                         "name":"tag",
+                         "propertytype":"Tag",
+                         "type":"string",
+                         "value":"DOOR"
+                        }],
+                 "rotation":0,
+                 "type":"",
+                 "visible":true,
+                 "width":32,
+                 "x":384,
+                 "y":320
+                }, 
+                {
+                 "gid":7169,
+                 "height":64,
+                 "id":8,
+                 "name":"Door2",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"animations",
+                         "propertytype":"AnimationList",
+                         "type":"class",
+                         "value":
+                            {
+                             "animations":"{\"open\":0,\"close\":12}"
+                            }
+                        }, 
+                        {
+                         "name":"collision",
+                         "propertytype":"Collision",
+                         "type":"class",
+                         "value":
+                            {
+                             "offset_y":32,
+                             "size_h":32,
+                             "size_w":32
+                            }
+                        }, 
+                        {
+                         "name":"door",
+                         "propertytype":"Door",
+                         "type":"class",
+                         "value":
+                            {
+                             "target":"WeiBaiZhenRoom2.tmj",
+                             "x":2,
+                             "y":8
+                            }
+                        }, 
+                        {
+                         "name":"tag",
+                         "propertytype":"Tag",
+                         "type":"string",
+                         "value":"DOOR"
+                        }],
+                 "rotation":0,
+                 "type":"",
+                 "visible":true,
+                 "width":32,
+                 "x":672,
+                 "y":320
+                }, 
+                {
                  "gid":7141,
                  "height":64,
                  "id":5,
@@ -103,9 +194,30 @@
                  "opacity":1,
                  "properties":[
                         {
-                         "name":"animations",
+                         "name":"anilist",
+                         "propertytype":"AnimationList",
+                         "type":"class",
+                         "value":
+                            {
+                             "animations":"{\"walk_up0\":21,\"walk_down0\":0,\"walk_left0\":7,\"walk_right0\":14,\n\"turn_up\":27,\"turn_down\":6,\"turn_left\":13,\"turn_right\":20,\n\"walk_up1\":25,\"walk_down1\":4,\"walk_left1\":11,\"walk_right1\":18\n}"
+                            }
+                        }, 
+                        {
+                         "name":"collision",
+                         "propertytype":"Collision",
+                         "type":"class",
+                         "value":
+                            {
+                             "offset_y":32,
+                             "size_h":32,
+                             "size_w":32
+                            }
+                        }, 
+                        {
+                         "name":"tag",
+                         "propertytype":"Tag",
                          "type":"string",
-                         "value":"{\"walk_up0\":21,\"walk_down0\":0,\"walk_left0\":7,\"walk_right0\":14,\n\"turn_up\":27,\"turn_down\":6,\"turn_left\":13,\"turn_right\":20,\n\"walk_up1\":25,\"walk_down1\":4,\"walk_left1\":11,\"walk_right1\":18\n}"
+                         "value":"PLAYER"
                         }],
                  "rotation":0,
                  "type":"",
@@ -116,7 +228,7 @@
                 }],
          "opacity":1,
          "type":"objectgroup",
-         "visible":true,
+         "visible":false,
          "x":0,
          "y":0
         }, 
@@ -159,14 +271,20 @@
                  "value":1
                 }],
          "type":"tilelayer",
-         "visible":true,
+         "visible":false,
          "width":34,
          "x":0,
          "y":0
         }],
  "nextlayerid":7,
- "nextobjectid":7,
+ "nextobjectid":9,
  "orientation":"orthogonal",
+ "properties":[
+        {
+         "name":"name",
+         "type":"string",
+         "value":"WeiBaiZhen"
+        }],
  "renderorder":"right-down",
  "tiledversion":"1.12.1",
  "tileheight":32,
@@ -182,6 +300,10 @@
         {
          "firstgid":7141,
          "source":"Tilesets\/May Walking.tsj"
+        }, 
+        {
+         "firstgid":7169,
+         "source":"Tilesets\/Door Littleroot.tsj"
         }],
  "tilewidth":32,
  "type":"map",

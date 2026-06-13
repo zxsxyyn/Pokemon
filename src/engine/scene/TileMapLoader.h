@@ -35,13 +35,12 @@ public:
 
 private:
     bool loadTilesets(Json::Value const &_Tilesets);
-    bool loadTileLayer(Json::Value const &_Layers, Scene &_Scene);
+    bool loadTileLayer(Json::Value const &_Layers, Scene &_Scene, std::string const &_Name);
     bool loadObjectLayer(Json::Value const &_Layers, Scene &_Scene);
 
     auto getTileSetAndLocalId(int _Gid) const -> std::tuple<Json::Value, int>;
     auto loadTileInfoBy(int _Id, Json::Value const &_TileJs) -> TileInfo;
     void loadObjectTransform(Json::Value const &_Js, GameObject &_Obj);
     void loadObjectSprite(int _Gid, GameObject &_Obj);
-    void loadObjectAnimations(std::vector<std::string> const &_Paths, GameObject &_Obj);
     void loadObjectProperties(int _Gid, Json::Value const &_Properties, GameObject &_Obj);
 };

@@ -16,6 +16,8 @@ class WalkState : public State
 public:
     using State::State;
 
+    std::string name() const override { return "Walk"; }
+
     void enter() override;
     void exit() override;
 

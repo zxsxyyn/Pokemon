@@ -34,9 +34,19 @@ public:
     void      setVelocity(glm::vec2 const &_V);
     bool      stepOver() const;
 
+    // 前进一步
+    void walkFront();
+    void walkStop();
+
+    void setVisible(bool _Flag);
+
     template <typename T>
     T *getOtherComponent()
     {
         return owner_->getComponent<T>();
     }
+
+private:
+    void __processCollision();
+    void __enterDoor(GameObject *_door);
 };

@@ -1,6 +1,5 @@
 #include "src/engine/core/Context.h"
 #include "src/engine/core/GameApp.h"
-#include <iostream>
 #include <memory>
 #define SDL_MAIN_HANDLED
 #include <SDL3/SDL.h>
@@ -12,8 +11,7 @@
 
 #include "src/engine/scene/TileMapLoader.h"
 #include "src/engine/scene/Scene.h"
-#include "src/engine/render/Camera.h"
-#include "src/engine/component/PhysicalComponent.h"
+#include "src/engine/scene/SceneManager.h"
 #include "src/game/player/PlayerComponent.h"
 #include <magic_enum/magic_enum.hpp>
 
@@ -42,7 +40,7 @@ int main(int argc, char *argv[])
     TileMapLoader ld;
     auto          scene = std::make_unique<Scene>("GameScene");
     auto          sc    = scene.get();
-    app.setCurrentScene(std::move(scene));
+    g_ctx->getSceneManager().requestPushScene(std::move(scene));
 
     bool ret = ld.loadMap("D:\\coding\\pokemon_demo\\tilemap\\WeiBaiZhen.tmj", *sc);
 

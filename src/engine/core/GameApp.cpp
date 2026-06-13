@@ -11,6 +11,7 @@
 #include "engine/render/Renderer.h"
 #include "engine/render/RenderManager.h"
 #include "engine/scene/Scene.h"
+#include "engine/scene/SceneManager.h"
 
 #include "GameApp.h"
 #include "Context.h"
@@ -29,8 +30,6 @@ GameApp::~GameApp()
     spdlog::info("Game Normal Quit...");
 }
 
-void GameApp::setCurrentScene(std::unique_ptr<Scene> _Sc) { currentScene__ = std::move(_Sc); }
-
 bool GameApp::init()
 {
     config__       = std::make_unique<Config>();
@@ -44,6 +43,7 @@ bool GameApp::init()
     renderer__       = std::make_unique<Renderer>(sdlRenderer__, resourceManager__.get());
     camera__         = std::make_unique<Camera>();
     physicalEngine__ = std::make_unique<PhysicalEngine>();
+    sceneManager__   = std::make_unique<SceneManager>();
 
     g_ctx = new Context(
         renderer__.get(),
@@ -51,7 +51,8 @@ bool GameApp::init()
         resourceManager__.get(),
         inputManager__.get(),
         camera__.get(),
-        physicalEngine__.get());
+        physicalEngine__.get(),
+        sceneManager__.get());
     return true;
 }
 
@@ -103,13 +104,13 @@ void GameApp::run()
         inputManager__->update();
         if (inputManager__->isShouldQuit()) break;
 
-        currentScene__->handleInput();
+        sceneManager__->handleInput();
         camera__->update();
         gameClock__->update();
         float dt = static_cast<float>(gameClock__->getDeltaTime() * 1000);
 
         physicalEngine__->update(dt);
-        if (currentScene__) { currentScene__->update(dt); }
+        sceneManager__->update(dt);
         renderManager__->render();
     }
 
@@ -119,7 +120,7 @@ void GameApp::run()
 void GameApp::cleanup()
 {
     isRunning__ = false;
-    if (currentScene__) { currentScene__->cleanup(); }
+    sceneManager__->cleanup();
 
     resourceManager__.reset();
     gameClock__.reset();

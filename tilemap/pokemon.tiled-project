@@ -13,6 +13,106 @@
         {
             "color": "#ffa0a0a4",
             "drawFill": true,
+            "id": 8,
+            "members": [
+                {
+                    "name": "animations",
+                    "type": "string",
+                    "value": ""
+                }
+            ],
+            "name": "AnimationList",
+            "type": "class",
+            "useAs": [
+                "property",
+                "map",
+                "layer",
+                "object",
+                "tile",
+                "tileset",
+                "wangcolor",
+                "wangset",
+                "project"
+            ]
+        },
+        {
+            "color": "#ffa0a0a4",
+            "drawFill": true,
+            "id": 7,
+            "members": [
+                {
+                    "name": "offset_x",
+                    "type": "int",
+                    "value": 0
+                },
+                {
+                    "name": "offset_y",
+                    "type": "int",
+                    "value": 0
+                },
+                {
+                    "name": "size_h",
+                    "type": "int",
+                    "value": 0
+                },
+                {
+                    "name": "size_w",
+                    "type": "int",
+                    "value": 0
+                }
+            ],
+            "name": "Collision",
+            "type": "class",
+            "useAs": [
+                "property",
+                "map",
+                "layer",
+                "object",
+                "tile",
+                "tileset",
+                "wangcolor",
+                "wangset",
+                "project"
+            ]
+        },
+        {
+            "color": "#ffa0a0a4",
+            "drawFill": true,
+            "id": 6,
+            "members": [
+                {
+                    "name": "target",
+                    "type": "string",
+                    "value": ""
+                },
+                {
+                    "name": "x",
+                    "type": "int",
+                    "value": 0
+                },
+                {
+                    "name": "y",
+                    "type": "int",
+                    "value": 0
+                }
+            ],
+            "name": "Door",
+            "type": "class",
+            "useAs": [
+                "property",
+                "map",
+                "layer",
+                "object",
+                "tile",
+                "tileset",
+                "wangcolor",
+                "wangset",
+                "project"
+            ]
+        },
+        {
+            "color": "#ffa0a0a4",
+            "drawFill": true,
             "id": 1,
             "members": [
                 {
@@ -60,6 +160,18 @@
                 "wangset",
                 "project"
             ]
+        },
+        {
+            "id": 5,
+            "name": "Tag",
+            "storageType": "string",
+            "type": "enum",
+            "values": [
+                "PLAYER",
+                "NPC",
+                "DOOR"
+            ],
+            "valuesAsFlags": false
         },
         {
             "id": 4,

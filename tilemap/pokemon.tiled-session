@@ -1,8 +1,8 @@
 {
-    "activeFile": "Tilesets/Outside.tsj",
+    "activeFile": "WeiBaiZhen.tmj",
     "expandedProjectPaths": [
-        "Tilesets",
-        "."
+        ".",
+        "Tilesets"
     ],
     "fileStates": {
         "Tilesets/Door Littleroot.tsj": {
@@ -29,20 +29,39 @@
             "scaleInDock": 1,
             "scaleInEditor": 1
         },
+        "Tilesets/WeiBaiZhenRoom2.tmj": {
+            "scale": 2,
+            "selectedLayer": 0,
+            "viewCenter": {
+                "x": 214.5,
+                "y": 184.75
+            }
+        },
+        "Tilesets/weibaizhen_room2.tmj": {
+            "scale": 2,
+            "selectedLayer": 0,
+            "viewCenter": {
+                "x": 238,
+                "y": 181.75
+            }
+        },
         "WeiBaiZhen.tmj": {
+            "expandedObjectLayers": [
+                6
+            ],
             "scale": 1.038189338235294,
             "selectedLayer": 2,
             "viewCenter": {
-                "x": 544.2167234739499,
-                "y": 415.6274622637334
+                "x": 687.7358240007084,
+                "y": 352.0552432384578
             }
         }
     },
     "frame.defaultDuration": 300,
-    "last.imagePath": "D:/coding/pokemon_demo/tilemap/Emerald Essentials/Characters/Door Animations",
-    "map.height": 26,
+    "last.imagePath": "D:/coding/pokemon_demo/tilemap/Emerald Essentials/Tilesets",
+    "map.height": 10,
     "map.lastUsedFormat": "json",
-    "map.width": 34,
+    "map.width": 13,
     "openFiles": [
         "WeiBaiZhen.tmj",
         "Tilesets/Outside.tsj",
@@ -51,13 +70,14 @@
         "Tilesets/Door Littleroot.tsj"
     ],
     "project": "pokemon.tiled-project",
-    "property.type": "TileType",
+    "property.type": "AnimationList",
     "recentFiles": [
-        "WeiBaiZhen.tmj",
+        "Tilesets/weibaizhen_room2.tmj",
         "Tilesets/Door Littleroot.tsj",
         "Tilesets/May Walking.tsj",
         "Tilesets/Flowers 1.tsj",
         "Tilesets/Outside.tsj",
+        "WeiBaiZhen.tmj",
         "Tilesets/May Walking2.tsj",
         "Tilesets/Outside.tsx"
     ],

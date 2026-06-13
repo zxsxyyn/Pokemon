@@ -12,6 +12,7 @@ class Scene;
 class Config;
 class InputManager;
 class PhysicalEngine;
+class SceneManager;
 
 class GameApp
 {
@@ -22,7 +23,6 @@ public:
     GameApp(GameApp &&) = delete;
 
     bool init();
-    void setCurrentScene(std::unique_ptr<Scene> _Scene);
     void run();
     void cleanup();
 
@@ -42,6 +42,6 @@ private:
     std::unique_ptr<Renderer>        renderer__;
     std::unique_ptr<RenderManager>   renderManager__;
     std::unique_ptr<Camera>          camera__;
-    std::unique_ptr<Scene>           currentScene__;
     std::unique_ptr<PhysicalEngine>  physicalEngine__;
+    std::unique_ptr<SceneManager>    sceneManager__;
 };

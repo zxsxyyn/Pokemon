@@ -18,22 +18,42 @@
         {
          "animation":[
                 {
-                 "duration":400,
+                 "duration":300,
                  "tileid":0
                 }, 
                 {
-                 "duration":400,
+                 "duration":300,
                  "tileid":4
                 }, 
                 {
-                 "duration":400,
+                 "duration":300,
                  "tileid":8
                 }, 
                 {
-                 "duration":400,
+                 "duration":300,
                  "tileid":12
                 }],
          "id":0
+        }, 
+        {
+         "animation":[
+                {
+                 "duration":300,
+                 "tileid":12
+                }, 
+                {
+                 "duration":300,
+                 "tileid":8
+                }, 
+                {
+                 "duration":300,
+                 "tileid":4
+                }, 
+                {
+                 "duration":300,
+                 "tileid":0
+                }],
+         "id":12
         }],
  "tilewidth":32,
  "type":"tileset",

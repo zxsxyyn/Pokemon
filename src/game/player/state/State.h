@@ -16,8 +16,9 @@ public:
     {}
     virtual ~State() = default;
 
-    virtual void enter() = 0;
-    virtual void exit()  = 0;
+    virtual std::string name() const = 0;
+    virtual void        enter()      = 0;
+    virtual void        exit()       = 0;
 
     virtual std::unique_ptr<State> handleInput()     = 0;
     virtual std::unique_ptr<State> update(float _Dt) = 0;
