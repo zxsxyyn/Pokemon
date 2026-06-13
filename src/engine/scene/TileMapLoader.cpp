@@ -1,17 +1,13 @@
 #include "TileMapLoader.h"
 
-#include <SDL3/SDL_rect.h>
 #include <exception>
-#include <filesystem>
 #include <fstream>
-#include <json/reader.h>
-#include <json/value.h>
 #include <memory>
-#include <spdlog/spdlog.h>
 #include <string>
 #include <string_view>
-#include <vector>
 #include <set>
+#include <magic_enum/magic_enum.hpp>
+#include <spdlog/spdlog.h>
 
 #include "Scene.h"
 #include "engine/component/AnimationComponent.h"
@@ -71,7 +67,6 @@ static Json::Value ParseJsonFromString(std::string const &_Str)
     Json::Value             root;
     std::string             errs;
 
-    // 3. 执行解析
     std::unique_ptr<Json::CharReader> reader(builder.newCharReader());
     bool                              success = reader->parse(_Str.c_str(), _Str.c_str() + _Str.size(), &root, &errs);
 
@@ -238,18 +233,16 @@ TileInfo TileMapLoader::loadTileInfoBy(int _Id, Json::Value const &_TileJs)
 
     for (const auto &data : tiles) {
         if (data["id"] != _Id) continue;
-        // ret.type = static_cast<TileType>(GetProperty<int>(data, "tile_type", static_cast<int>(TileType::NONE)));
         if (data.isMember("properties")) {
             std::string type_str = data["properties"][0]["value"].asString();
-            if (type_str == "Solid") ret.type = TileType::SOLID;
-            // 可以根据需要添加更多类型
+            ret.type             = magic_enum::enum_cast<TileType>(type_str).value_or(TileType::NONE);
         }
         if (data.isMember("animation")) {
             Animation ani(textureId);
             auto     &aniJs = data["animation"];
             for (auto &frame : aniJs) {
                 ani.addFrame(
-                    AnimationFrame{ getSrcRectBy(frame["tileid"].asInt(), _TileJs),
+                    AnimationFrame{ GetSourceRectById(frame["tileid"].asInt(), _TileJs),
                                     static_cast<float>(frame["duration"].asInt()) });
             }
             ret.sprite.emplace<Animation>(ani);
@@ -258,29 +251,16 @@ TileInfo TileMapLoader::loadTileInfoBy(int _Id, Json::Value const &_TileJs)
         break;
     }
 
-    Sprite sp(textureId, getSrcRectBy(_Id, _TileJs));
+    Sprite sp(textureId, GetSourceRectById(_Id, _TileJs));
     ret.sprite.emplace<Sprite>(std::move(sp));
     return ret;
-}
-
-SDL_FRect TileMapLoader::getSrcRectBy(int _Id, Json::Value const &_TileJs)
-{
-    int columns = _TileJs["columns"].asInt();
-    int x       = (_Id % columns) * m_tileWidth;
-    int y       = (_Id / columns) * m_tileHeight;
-
-    return SDL_FRect{ static_cast<float>(x),
-                      static_cast<float>(y),
-                      static_cast<float>(m_tileWidth),
-                      static_cast<float>(m_tileWidth) };
 }
 
 std::tuple<Json::Value, int> TileMapLoader::getTileSetAndLocalId(int _Gid) const
 {
     auto it = m_tilesets.upper_bound(_Gid);
     if (it == m_tilesets.begin()) { return { Json::Value{}, 0 }; }
-    --it;
-    return { it->second, _Gid - it->first };
+    return { std::prev(it)->second, _Gid - std::prev(it)->first };
 }
 
 void TileMapLoader::loadObjectSprite(int _Gid, GameObject &_Obj)
@@ -311,7 +291,6 @@ void TileMapLoader::loadObjectProperties(int _Gid, Json::Value const &_Propertie
             for (auto &memb : membs) {
                 aniCom->addAnimation(GenObjectAnimation(memb, textureId, animations[memb].asInt(), ts));
             }
-            auto ret = _Obj.getComponent<AnimationComponent>();
         }
         else {
             // todo

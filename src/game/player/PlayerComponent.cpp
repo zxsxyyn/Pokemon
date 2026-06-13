@@ -1,6 +1,7 @@
 #include "PlayerComponent.h"
 #include <spdlog/spdlog.h>
 #include "component/MoveComponent.h"
+#include "engine/component/CollisionComponent.h"
 #include "engine/component/TransformComponent.h"
 #include "engine/core/Context.h"
 #include "engine/render/Camera.h"
@@ -17,7 +18,8 @@ PlayerComponent::~PlayerComponent() = default;
 
 void PlayerComponent::init()
 {
-    owner_->addComponent<MoveComponent>();
+    owner_->addComponent<PhysicalComponent>();
+    owner_->addComponent<CollisionComponent>(glm::vec2{ 32.f, 32.f }, glm::vec2{ 0.f, 32.f }, false);
     auto trans = owner_->getComponent<TransformComponent>();
     state__    = std::make_unique<IdleState>(this);
     state__->enter();
@@ -49,6 +51,8 @@ void PlayerComponent::update(float _Dt)
 
 void PlayerComponent::setVelocity(glm::vec2 const &_V)
 {
-    auto mv = owner_->getComponent<MoveComponent>();
+    auto mv = owner_->getComponent<PhysicalComponent>();
     mv->setVelocity(_V);
 }
+
+bool PlayerComponent::stepOver() const { return owner_->getComponent<PhysicalComponent>()->stepOver(); }

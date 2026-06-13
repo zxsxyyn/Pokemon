@@ -1,8 +1,8 @@
 {
-    "activeFile": "Tilesets/May Walking.tsj",
+    "activeFile": "Tilesets/Outside.tsj",
     "expandedProjectPaths": [
-        ".",
-        "Tilesets"
+        "Tilesets",
+        "."
     ],
     "fileStates": {
         "Tilesets/Door Littleroot.tsj": {
@@ -33,8 +33,8 @@
             "scale": 1.038189338235294,
             "selectedLayer": 2,
             "viewCenter": {
-                "x": 559.6281705103802,
-                "y": 383.8413527510956
+                "x": 544.2167234739499,
+                "y": 415.6274622637334
             }
         }
     },
@@ -51,13 +51,13 @@
         "Tilesets/Door Littleroot.tsj"
     ],
     "project": "pokemon.tiled-project",
-    "property.type": "object",
+    "property.type": "TileType",
     "recentFiles": [
         "WeiBaiZhen.tmj",
-        "Tilesets/Outside.tsj",
-        "Tilesets/Flowers 1.tsj",
         "Tilesets/Door Littleroot.tsj",
         "Tilesets/May Walking.tsj",
+        "Tilesets/Flowers 1.tsj",
+        "Tilesets/Outside.tsj",
         "Tilesets/May Walking2.tsj",
         "Tilesets/Outside.tsx"
     ],

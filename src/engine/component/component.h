@@ -12,7 +12,8 @@ public:
     Component()          = default;
     virtual ~Component() = default;
 
-    void setOwner(GameObject *_Owner) { owner_ = _Owner; }
+    void        setOwner(GameObject *_Owner) { owner_ = _Owner; }
+    GameObject *getOwner() { return owner_; }
 
     // 组件初始化
     virtual void init() {};

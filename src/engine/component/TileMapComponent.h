@@ -6,6 +6,7 @@
 #include "engine/render/Sprite.h"
 #include "engine/render/Animation.h"
 #include "Component.h"
+#include "glm/detail/type_vec.hpp"
 
 class Camera;
 
@@ -28,7 +29,7 @@ private:
     friend class TileMapComponent;
 
 public:
-    bool hasSolid() const { return types__ & static_cast<uint8_t>(types__); }
+    bool hasSolid() const { return types__ & static_cast<uint8_t>(TileType::SOLID); }
 };
 
 class TileMapComponent : public Component
@@ -43,7 +44,8 @@ public:
     {}
 
     // 获取指定位置的瓦片信息
-    TileType_T getTileInfoAt(int x, int y) const;
+    std::optional<TileType_T> getTileInfoAt(glm::ivec2 const &_Pos) const;
+    glm::vec2                 tileSize() const { return tileSize__; }
 
     void init() override;
     void update(float) override;

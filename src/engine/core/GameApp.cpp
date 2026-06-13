@@ -5,6 +5,7 @@
 #include <SDL3/SDL_events.h>
 #include <SDL3/SDL_init.h>
 
+#include "PhysicalEngine.h"
 #include "engine/resource/ResourceManager.h"
 #include "engine/render/Camera.h"
 #include "engine/render/Renderer.h"
@@ -24,6 +25,7 @@ GameApp::GameApp() = default;
 GameApp::~GameApp()
 {
     cleanup();
+    delete g_ctx;
     spdlog::info("Game Normal Quit...");
 }
 
@@ -38,16 +40,18 @@ bool GameApp::init()
     if (!initResourceManager()) return false;
     if (!initGameClock()) return false;
 
-    renderManager__ = std::make_unique<RenderManager>();
-    renderer__      = std::make_unique<Renderer>(sdlRenderer__, resourceManager__.get());
-    camera__        = std::make_unique<Camera>();
+    renderManager__  = std::make_unique<RenderManager>();
+    renderer__       = std::make_unique<Renderer>(sdlRenderer__, resourceManager__.get());
+    camera__         = std::make_unique<Camera>();
+    physicalEngine__ = std::make_unique<PhysicalEngine>();
 
     g_ctx = new Context(
         renderer__.get(),
         renderManager__.get(),
         resourceManager__.get(),
         inputManager__.get(),
-        camera__.get());
+        camera__.get(),
+        physicalEngine__.get());
     return true;
 }
 
@@ -102,7 +106,10 @@ void GameApp::run()
         currentScene__->handleInput();
         camera__->update();
         gameClock__->update();
-        if (currentScene__) { currentScene__->update(static_cast<float>(gameClock__->getDeltaTime() * 1000)); }
+        float dt = static_cast<float>(gameClock__->getDeltaTime() * 1000);
+
+        physicalEngine__->update(dt);
+        if (currentScene__) { currentScene__->update(dt); }
         renderManager__->render();
     }
 

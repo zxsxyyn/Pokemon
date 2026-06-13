@@ -4,13 +4,14 @@
 #include "State.h"
 
 class MoveComponent;
+class PhysicalComponent;
 
 class WalkState : public State
 {
-    MoveComponent *moveComponent__ = nullptr;
-    const float    speed__         = 32.0f / 600.0f;
-    bool           processInput__  = true;
-    int            footstepIndex__ = 0;  // 0 为左脚，1为右脚
+    PhysicalComponent *moveComponent__ = nullptr;
+    const float        speed__         = 32.0f / 600.0f;
+    bool               processInput__  = true;
+    int                footstepIndex__ = 0;  // 0 为左脚，1为右脚
 
 public:
     using State::State;

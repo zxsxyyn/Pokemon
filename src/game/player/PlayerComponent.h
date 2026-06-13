@@ -32,6 +32,7 @@ public:
     void      setDirection(Direction _direction) { direction__ = _direction; }
     Direction direction() const { return direction__; }
     void      setVelocity(glm::vec2 const &_V);
+    bool      stepOver() const;
 
     template <typename T>
     T *getOtherComponent()

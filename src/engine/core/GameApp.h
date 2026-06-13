@@ -11,6 +11,7 @@ class Camera;
 class Scene;
 class Config;
 class InputManager;
+class PhysicalEngine;
 
 class GameApp
 {
@@ -42,4 +43,5 @@ private:
     std::unique_ptr<RenderManager>   renderManager__;
     std::unique_ptr<Camera>          camera__;
     std::unique_ptr<Scene>           currentScene__;
+    std::unique_ptr<PhysicalEngine>  physicalEngine__;
 };

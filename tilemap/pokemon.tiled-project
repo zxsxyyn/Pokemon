@@ -62,6 +62,17 @@
             ]
         },
         {
+            "id": 4,
+            "name": "TileType",
+            "storageType": "string",
+            "type": "enum",
+            "values": [
+                "NORMAL",
+                "SOLID"
+            ],
+            "valuesAsFlags": false
+        },
+        {
             "color": "#ffa0a0a4",
             "drawFill": true,
             "id": 3,

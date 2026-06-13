@@ -1,22 +1,26 @@
 #include "TileMapComponent.h"
 #include <cmath>
 #include <cstdint>
+#include <optional>
 #include <tuple>
 #include <variant>
 
 #include "engine/core/Context.h"
+#include "engine/core/PhysicalEngine.h"
 #include "engine/render/Renderer.h"
 #include "engine/render/RenderManager.h"
 #include "engine/render/Camera.h"
 
-TileType_T TileMapComponent::getTileInfoAt(int _x, int _y) const
+std::optional<TileType_T> TileMapComponent::getTileInfoAt(glm::ivec2 const &_Pos) const
 {
     // 超出边界
-    if (_x < 0 || _x >= mapSize__.x || _y < 0 || _y >= mapSize__.y) { return TileType_T{}; }
+    int x = _Pos.x / tileSize__.x;
+    int y = _Pos.y / tileSize__.y;
+    if (x < 0 || x >= mapSize__.x || y < 0 || y >= mapSize__.y) { return std::nullopt; }
 
     TileType_T ret;
     for (const auto &layer : tileLayers__) {
-        ret.types__ |= static_cast<uint8_t>(layer.first[_y * mapSize__.x + _x].type);
+        ret.types__ |= static_cast<uint8_t>(layer.first[y * mapSize__.x + x].type);
     }
     return ret;
 }
@@ -24,6 +28,7 @@ TileType_T TileMapComponent::getTileInfoAt(int _x, int _y) const
 void TileMapComponent::init()
 {
     // 向渲染管理器注册自己所在的渲染批次
+    g_ctx->getPhysicalEngine().registerTileMap(this);
     auto &render_manager = g_ctx->getRenderManager();
     for (const auto &layer : tileLayers__) { render_manager.registerComponent(this, layer.second); }
 }

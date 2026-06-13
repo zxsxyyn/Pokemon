@@ -1,11 +1,10 @@
 #pragma once
 
 #include <filesystem>
-#include <json/value.h>
 #include <string>
-#include <json/json.h>
 #include <tuple>
 #include <vector>
+#include <json/json.h>
 
 #include "engine/component/TileMapComponent.h"
 #include "engine/object/GameObject.h"
@@ -39,11 +38,10 @@ private:
     bool loadTileLayer(Json::Value const &_Layers, Scene &_Scene);
     bool loadObjectLayer(Json::Value const &_Layers, Scene &_Scene);
 
-    std::tuple<Json::Value, int> getTileSetAndLocalId(int _Gid) const;
-    SDL_FRect                    getSrcRectBy(int _Id, Json::Value const &_TileJs);
-    TileInfo                     loadTileInfoBy(int _Id, Json::Value const &_TileJs);
-    void                         loadObjectTransform(Json::Value const &_Js, GameObject &_Obj);
-    void                         loadObjectSprite(int _Gid, GameObject &_Obj);
-    void                         loadObjectAnimations(std::vector<std::string> const &_Paths, GameObject &_Obj);
-    void                         loadObjectProperties(int _Gid, Json::Value const &_Properties, GameObject &_Obj);
+    auto getTileSetAndLocalId(int _Gid) const -> std::tuple<Json::Value, int>;
+    auto loadTileInfoBy(int _Id, Json::Value const &_TileJs) -> TileInfo;
+    void loadObjectTransform(Json::Value const &_Js, GameObject &_Obj);
+    void loadObjectSprite(int _Gid, GameObject &_Obj);
+    void loadObjectAnimations(std::vector<std::string> const &_Paths, GameObject &_Obj);
+    void loadObjectProperties(int _Gid, Json::Value const &_Properties, GameObject &_Obj);
 };

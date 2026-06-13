@@ -1,6 +1,7 @@
 #include "WalkState.h"
 
 #include <spdlog/spdlog.h>
+#include "engine/component/PhysicalComponent.h"
 #include "engine/core/Context.h"
 #include "engine/core/InputManager.h"
 #include "engine/render/Camera.h"
@@ -13,7 +14,7 @@
 
 void WalkState::enter()
 {
-    moveComponent__ = player__->getOtherComponent<MoveComponent>();
+    moveComponent__ = player__->getOtherComponent<PhysicalComponent>();
     switch (player__->direction()) {
     case Direction::LEFT:
         _playAnimation("walk_left" + std::to_string(footstepIndex__));
@@ -42,8 +43,7 @@ std::unique_ptr<State> WalkState::handleInput()
 {
     if (!moveComponent__->stepOver()) return nullptr;
     auto trans = player__->getOtherComponent<TransformComponent>();
-    spdlog::info("player pos: {} {}", trans->position().x, trans->position().y);
-    spdlog::info(g_ctx->getCamera().desc());
+    // spdlog::info(g_ctx->getCamera().desc());
     moveComponent__->setVelocity({ 0.f, 0.f });
 
     Direction direction = player__->direction();

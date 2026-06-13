@@ -30,5 +30,4 @@ void MoveComponent::update(float _Dt)
     }
 
     stepOver__ = displacement__ == 0.f;
-    // spdlog::info("displacement: {}", displacement__);
 }
