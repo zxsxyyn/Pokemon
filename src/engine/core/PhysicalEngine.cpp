@@ -125,29 +125,6 @@ void PhysicalEngine::__attachToTile(TransformComponent *_Component)
     }
 }
 
-void PhysicalEngine::__checkCollisionWithComponents()
-{
-    for (auto it = physicalComponents__.begin(); it != physicalComponents__.end(); ++it) {
-        auto pc = *it;
-        if (!pc) continue;
-        auto obj = pc->getOwner();
-        if (!obj) continue;
-        auto cc = obj->getComponent<CollisionComponent>();
-        if (!cc || !cc->isEnable()) continue;
-
-        for (auto it2 = it + 1; it2 != physicalComponents__.end(); ++it2) {
-            auto pc2 = *it2;
-            if (!pc2) continue;
-            auto obj2 = pc2->getOwner();
-            if (!obj2) continue;
-            auto cc2 = obj2->getComponent<CollisionComponent>();
-            if (!cc2 || !cc2->isEnable()) continue;
-
-            // todo : check collision
-        }
-    }
-}
-
 void PhysicalEngine::__calcObjectsPostion()
 {
     // 先获取每个object的位置 并在tileMapObjects__中记录
@@ -161,7 +138,7 @@ void PhysicalEngine::__calcObjectsPostion()
 
         auto collision = cc->getCollisionBox();
         auto index1    = tileMapComponent__->getIndexAt(collision.leftTop());
-        auto index2    = tileMapComponent__->getIndexAt(collision.rightTop());
+        auto index2    = tileMapComponent__->getIndexAt(collision.rightTop() - glm::vec2{ 1.0f, 0.f });
         if (index1 != -1) { tileMapObjects__[index1].push_back(obj); }
         if (index2 != -1 && index2 != index1) { tileMapObjects__[index2].push_back(obj); }
     }
