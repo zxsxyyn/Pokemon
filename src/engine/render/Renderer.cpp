@@ -56,8 +56,8 @@ void Renderer::drawSpiritInView(
     SDL_FRect dst_rect;
     dst_rect.w = src_rect.w * scale.x;
     dst_rect.h = src_rect.h * scale.y;
-    dst_rect.x = world_position.x - camera.getPosition().x;
-    dst_rect.y = world_position.y - camera.getPosition().y;
+    dst_rect.x = std::floor(world_position.x - camera.getPosition().x);
+    dst_rect.y = std::floor(world_position.y - camera.getPosition().y);
 
     // 判断是否在视口内
     if (!isSpiritInView(camera, dst_rect)) {

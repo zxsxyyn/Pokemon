@@ -41,7 +41,7 @@
                  "value":-2
                 }],
          "type":"tilelayer",
-         "visible":false,
+         "visible":true,
          "width":34,
          "x":0,
          "y":0
@@ -102,6 +102,15 @@
                  "name":"Door1",
                  "opacity":1,
                  "properties":[
+                        {
+                         "name":"anilist",
+                         "propertytype":"AnimationList",
+                         "type":"class",
+                         "value":
+                            {
+                             "animations":"{\"open\":0,\"close\":12}"
+                            }
+                        }, 
                         {
                          "name":"collision",
                          "propertytype":"Collision",
@@ -228,7 +237,7 @@
                 }],
          "opacity":1,
          "type":"objectgroup",
-         "visible":false,
+         "visible":true,
          "x":0,
          "y":0
         }, 
