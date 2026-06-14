@@ -13,7 +13,9 @@
 #include "engine/component/TransformComponent.h"
 #include "engine/render/Camera.h"
 
-void DoorComponent::init()
+void DoorComponent::init() {}
+
+void DoorComponent::__onEnter(GameObject *_Obj)
 {
     /*
      *  1关闭Input
@@ -22,11 +24,15 @@ void DoorComponent::init()
      *  4播放门关闭动画
      *  6切换场景
      */
-    auto pc = owner_->getComponent<PhysicalComponent>();
-    auto ac = owner_->getComponent<AnimationComponent>();
-    seq__.when([pc]() { return pc->hasCollision(); })
-        .then([this, pc]() { __onEnter(pc->collidedObjects().front()); })
-        .when([ac]() { return ac->isAnimationFinished(); })
+    auto sc = g_ctx->getSceneManager().currentScene();
+    sc->setEnableInput(false);
+    auto cc = owner_->getComponent<CollisionComponent>();
+    cc->setEnable(false);
+    auto ac = owner_->getComponent<AnimationComponent>();  // 播放开门动画
+    ac->playAnimation("open");
+
+    seq__.clear();
+    seq__.when([ac]() { return ac->isAnimationFinished(); })
         .then([this]() {
             auto player = obj__->getComponent<PlayerComponent>();
             player->walkFront();
@@ -59,24 +65,49 @@ void DoorComponent::init()
     seq__.start();
 }
 
-void DoorComponent::__onEnter(GameObject *_Obj)
+void DoorComponent::__onExit(GameObject *_Obj)
 {
-    obj__ = _Obj;
-
-    // 进门过程中，禁止玩家操作
+    /*
+     *  1.关闭Input和碰撞判定
+     *  2.obj出门向前一步
+     *  3.播放关门动画
+     *  4.开启Input和碰撞判定
+     */
     auto sc = g_ctx->getSceneManager().currentScene();
     sc->setEnableInput(false);
-
-    // 关闭碰撞
     auto cc = owner_->getComponent<CollisionComponent>();
     cc->setEnable(false);
+    auto ppc = owner_->getComponent<PlayerComponent>();
+    ppc->walkFront();
 
-    auto ac = owner_->getComponent<AnimationComponent>();  // 播放开门动画
-    ac->playAnimation("open");
+    seq__.clear();
+    seq__.when([this]() { return obj__->getComponent<PlayerComponent>()->stepOver(); })
+        .then([this]() {
+            auto ac = owner_->getComponent<AnimationComponent>();
+            ac->playAnimation("close");
+        })
+        .when([this]() {
+            auto ac = owner_->getComponent<AnimationComponent>();
+            return ac->isAnimationFinished();
+        })
+        .then([sc, cc]() {
+            sc->setEnableInput(true);
+            cc->setEnable(true);
+        });
+    seq__.start();
 }
 
 void DoorComponent::update(float _Dt)
 {
-    seq__.update(_Dt);
-    return;
+    if (seq__.isRunning()) { return seq__.update(_Dt); }
+
+    auto pc = owner_->getComponent<PhysicalComponent>();
+    if (!pc->hasCollision()) { return; }
+
+    obj__    = pc->collidedObjects().front();
+    auto pc2 = obj__->getComponent<PlayerComponent>();
+    if (pc2->direction() == Direction::UP) { __onEnter(obj__); }
+    else {
+        __onExit(obj__);
+    }
 }

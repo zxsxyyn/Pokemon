@@ -23,6 +23,7 @@ public:
 
 private:
     void __onEnter(GameObject *_Obj);
+    void __onExit(GameObject *_Obj);
 
     Sequence seq__;  // 进门的整个过程
 };

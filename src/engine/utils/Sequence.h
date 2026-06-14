@@ -18,6 +18,7 @@ public:
     void start();
     void update(float _Dt);
     void clear();
+    bool isRunning() const { return isRunning__; }
 
     Sequence &when(Condition _Condition);
     Sequence &then(Task _Task);
