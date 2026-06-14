@@ -61,4 +61,10 @@ Sequence &Sequence::wait(float _Delay)
     return *this;
 }
 
-void Sequence::clear() {}
+void Sequence::clear()
+{
+    taskQue__.clear();
+    isRunning__ = false;
+    current__   = 0;
+    elapsed__   = 0.f;
+}
