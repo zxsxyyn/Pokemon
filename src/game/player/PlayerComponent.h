@@ -4,14 +4,7 @@
 #include <glm/vec2.hpp>
 #include "engine/component/component.h"
 #include "engine/object/GameObject.h"
-
-enum class Direction
-{
-    UP,
-    DOWN,
-    LEFT,
-    RIGHT
-};
+#include "game/common/define.h"
 
 class State;
 
@@ -48,5 +41,4 @@ public:
 
 private:
     void __processCollision();
-    void __enterDoor(GameObject *_door);
 };

@@ -1,21 +1,18 @@
 #include "DoorComponent.h"
-#include <memory>
+
+#include <spdlog/spdlog.h>
+#include "TeleportComponent.h"
 #include "engine/core/Context.h"
 #include "engine/scene/Scene.h"
 #include "engine/scene/SceneManager.h"
 #include "engine/object/GameObject.h"
 #include "engine/component/AnimationComponent.h"
-#include "engine/component/PhysicalComponent.h"
 #include "engine/component/CollisionComponent.h"
 #include "game/player/PlayerComponent.h"
 #include "game/player/state/State.h"
 #include "engine/scene/TileMapLoader.h"
-#include "engine/component/TransformComponent.h"
-#include "engine/render/Camera.h"
 
-void DoorComponent::init() {}
-
-void DoorComponent::__onEnter(GameObject *_Obj)
+void DoorComponent::_onEnter(GameObject *_Obj)
 {
     /*
      *  1关闭Input
@@ -24,6 +21,7 @@ void DoorComponent::__onEnter(GameObject *_Obj)
      *  4播放门关闭动画
      *  6切换场景
      */
+    obj__   = _Obj;
     auto sc = g_ctx->getSceneManager().currentScene();
     sc->setEnableInput(false);
     auto cc = owner_->getComponent<CollisionComponent>();
@@ -37,6 +35,7 @@ void DoorComponent::__onEnter(GameObject *_Obj)
             auto player = obj__->getComponent<PlayerComponent>();
             player->walkFront();
         })
+        .wait(0.1f)  // 下一帧再继续
         .when([this]() {
             auto player = obj__->getComponent<PlayerComponent>();
             return player->stepOver();
@@ -48,24 +47,11 @@ void DoorComponent::__onEnter(GameObject *_Obj)
             ac->playAnimation("close");
         })
         .when([ac]() { return ac->isAnimationFinished(); })
-        .then([this]() {
-            auto          newScene = std::make_unique<Scene>(toScene__);
-            TileMapLoader loader;
-            loader.loadMap(toScene__, *newScene);
-            auto &sm     = g_ctx->getSceneManager();
-            auto  player = sm.currentScene()->takeGameObject(obj__->name());
-            auto  plc    = player->getComponent<PlayerComponent>();
-            auto  tc     = player->getComponent<TransformComponent>();
-            plc->setVisible(true);
-            tc->setPosition(toPos__ * 32.0f);
-            newScene->addGameObject(std::move(player));
-            sm.requestReplaceScene(std::move(newScene));
-            g_ctx->getCamera().unsetLimitBounds();  // 解除限制
-        });
+        .then([this]() { _teleport(true); });
     seq__.start();
 }
 
-void DoorComponent::__onExit(GameObject *_Obj)
+void DoorComponent::_onExit(GameObject *_Obj)
 {
     /*
      *  1.关闭Input和碰撞判定
@@ -73,16 +59,21 @@ void DoorComponent::__onExit(GameObject *_Obj)
      *  3.播放关门动画
      *  4.开启Input和碰撞判定
      */
+    obj__   = _Obj;
     auto sc = g_ctx->getSceneManager().currentScene();
     sc->setEnableInput(false);
     auto cc = owner_->getComponent<CollisionComponent>();
     cc->setEnable(false);
-    auto ppc = owner_->getComponent<PlayerComponent>();
+    auto ppc = obj__->getComponent<PlayerComponent>();
     ppc->walkFront();
+    spdlog::info("exit door step: {}", ppc->stepOver());
 
     seq__.clear();
-    seq__.when([this]() { return obj__->getComponent<PlayerComponent>()->stepOver(); })
-        .then([this]() {
+    seq__
+        .wait(0.1f)  // 下一帧再继续
+        .when([this]() { return obj__->getComponent<PlayerComponent>()->stepOver(); })
+        .then([this, ppc]() {
+            ppc->walkStop();
             auto ac = owner_->getComponent<AnimationComponent>();
             ac->playAnimation("close");
         })
@@ -91,6 +82,7 @@ void DoorComponent::__onExit(GameObject *_Obj)
             return ac->isAnimationFinished();
         })
         .then([sc, cc]() {
+            spdlog::info("door close");
             sc->setEnableInput(true);
             cc->setEnable(true);
         });
@@ -101,13 +93,5 @@ void DoorComponent::update(float _Dt)
 {
     if (seq__.isRunning()) { return seq__.update(_Dt); }
 
-    auto pc = owner_->getComponent<PhysicalComponent>();
-    if (!pc->hasCollision()) { return; }
-
-    obj__    = pc->collidedObjects().front();
-    auto pc2 = obj__->getComponent<PlayerComponent>();
-    if (pc2->direction() == Direction::UP) { __onEnter(obj__); }
-    else {
-        __onExit(obj__);
-    }
+    TeleportComponent::update(_Dt);
 }

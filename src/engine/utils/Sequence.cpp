@@ -24,7 +24,7 @@ void Sequence::update(float _Dt)
         elapsed__ += _Dt;
         if (elapsed__ >= delay) {
             elapsed__ = 0.f;
-            bool ret  = task->isValid() ? task->excute() : false;
+            bool ret  = task->isValid() ? task->excute() : true;
             if (ret) {
                 current__++;
                 update(0.f);  // 继续执行下一个任务,不留到下一帧
@@ -32,7 +32,7 @@ void Sequence::update(float _Dt)
         }
     }
     else {
-        bool ret = task->isValid() ? task->excute() : false;
+        bool ret = task->isValid() ? task->excute() : true;
         if (ret) {
             current__++;
             update(0.f);  // 继续执行下一个任务,不留到下一帧

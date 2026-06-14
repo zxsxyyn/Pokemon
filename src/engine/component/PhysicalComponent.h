@@ -34,4 +34,5 @@ public:
     void update(float) override {}
     void cleanup() override;
     bool stepOver() const;  // 是否位于瓦片单元格上
+    void setStepOver(bool _stepOver) { stepOver__ = _stepOver; }
 };

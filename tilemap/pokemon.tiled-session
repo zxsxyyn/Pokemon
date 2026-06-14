@@ -34,10 +34,13 @@
             "scaleInEditor": 1
         },
         "Tilesets/WeiBaiZhenRoom2.tmj": {
+            "expandedObjectLayers": [
+                2
+            ],
             "scale": 2,
             "selectedLayer": 1,
             "viewCenter": {
-                "x": 48,
+                "x": 80,
                 "y": 336.25
             }
         },
@@ -56,8 +59,8 @@
             "scale": 2,
             "selectedLayer": 2,
             "viewCenter": {
-                "x": 544,
-                "y": 415.75
+                "x": 688,
+                "y": 352.25
             }
         }
     },
@@ -76,7 +79,7 @@
         "Tilesets/WeiBaiZhenRoom2.tmj"
     ],
     "project": "pokemon.tiled-project",
-    "property.type": "Collision",
+    "property.type": "Direction",
     "recentFiles": [
         "WeiBaiZhen.tmj",
         "Tilesets/Outside.tsj",

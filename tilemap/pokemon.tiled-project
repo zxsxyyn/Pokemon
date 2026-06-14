@@ -76,10 +76,29 @@
             ]
         },
         {
+            "id": 10,
+            "name": "Direction",
+            "storageType": "string",
+            "type": "enum",
+            "values": [
+                "UP",
+                "DOWN",
+                "LEFT",
+                "RIGHT"
+            ],
+            "valuesAsFlags": false
+        },
+        {
             "color": "#ffa0a0a4",
             "drawFill": true,
             "id": 6,
             "members": [
+                {
+                    "name": "dir",
+                    "propertyType": "Direction",
+                    "type": "string",
+                    "value": "UP"
+                },
                 {
                     "name": "target",
                     "type": "string",
@@ -97,6 +116,47 @@
                 }
             ],
             "name": "Door",
+            "type": "class",
+            "useAs": [
+                "property",
+                "map",
+                "layer",
+                "object",
+                "tile",
+                "tileset",
+                "wangcolor",
+                "wangset",
+                "project"
+            ]
+        },
+        {
+            "color": "#ffa0a0a4",
+            "drawFill": true,
+            "id": 9,
+            "members": [
+                {
+                    "name": "dir",
+                    "propertyType": "Direction",
+                    "type": "string",
+                    "value": "UP"
+                },
+                {
+                    "name": "target",
+                    "type": "string",
+                    "value": ""
+                },
+                {
+                    "name": "x",
+                    "type": "int",
+                    "value": 0
+                },
+                {
+                    "name": "y",
+                    "type": "int",
+                    "value": 0
+                }
+            ],
+            "name": "Exit",
             "type": "class",
             "useAs": [
                 "property",
@@ -191,6 +251,26 @@
             "members": [
             ],
             "name": "类2",
+            "type": "class",
+            "useAs": [
+                "property",
+                "map",
+                "layer",
+                "object",
+                "tile",
+                "tileset",
+                "wangcolor",
+                "wangset",
+                "project"
+            ]
+        },
+        {
+            "color": "#ffa0a0a4",
+            "drawFill": true,
+            "id": 11,
+            "members": [
+            ],
+            "name": "类7",
             "type": "class",
             "useAs": [
                 "property",

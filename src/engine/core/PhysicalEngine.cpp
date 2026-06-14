@@ -27,6 +27,10 @@ void PhysicalEngine::update(float _Dt)
 {
     // 先获取每个object的位置
     for (auto &v : tileMapObjects__) { v.clear(); }
+    for (auto &pc : physicalComponents__) {
+        pc->clearCollisions();
+        pc->setCollision(false);
+    }
     __calcObjectsPostion();
 
     for (auto &component : physicalComponents__) { __checkCollisionWithTileMap(_Dt, component); }
@@ -49,7 +53,7 @@ void PhysicalEngine::__checkCollisionWithTileMap(float _Dt, PhysicalComponent *_
     auto dis = v * _Dt;
     auto len = glm::length(dis);
 
-    if (len == 0.0f) { return; }
+    // if (len == 0.0f) { return; }
 
     auto totalDis  = _Component->totalDistance__;
     bool needAjust = false;
@@ -62,7 +66,7 @@ void PhysicalEngine::__checkCollisionWithTileMap(float _Dt, PhysicalComponent *_
         totalDis = 0.0f;
     }
 
-    if (cc->isEnable() && _Component->stepOver__ && len > 0) {
+    if (cc->isEnable() && _Component->stepOver__) {
         // 进行碰撞检测
         glm::vec2 cp = collision.position;
         if (v.x > 0) { cp = collision.rightTop(); }
@@ -83,9 +87,9 @@ void PhysicalEngine::__checkCollisionWithTileMap(float _Dt, PhysicalComponent *_
                     auto noCollision = no->getComponent<CollisionComponent>();
                     auto noPs        = no->getComponent<PhysicalComponent>();
                     if (noCollision && noCollision->isEnable()) {
-                        _Component->setCollision(true);
+                        // _Component->setCollision(true);
                         _Component->setVelocity({ 0.f, 0.f });
-                        _Component->addCollision(no);
+                        // _Component->addCollision(no);
                         noPs->setCollision(true);
                         noPs->addCollision(obj);
                         spdlog::info("collision detected: {} {}", obj->name(), no->name());
@@ -101,6 +105,7 @@ void PhysicalEngine::__checkCollisionWithTileMap(float _Dt, PhysicalComponent *_
         }
     }
 
+    if (len == 0.0f) { return; }
     // 无碰撞 直接移动
     _Component->totalDistance__ = totalDis;
     transform->translate(glm::normalize(dis) * len);

@@ -8,6 +8,7 @@
 #include <set>
 #include <magic_enum/magic_enum.hpp>
 #include <spdlog/spdlog.h>
+#include "game/common/define.h"
 
 #include "Scene.h"
 #include "engine/component/AnimationComponent.h"
@@ -19,7 +20,8 @@
 #include "engine/object/GameObject.h"
 #include "engine/core/Context.h"
 #include "engine/resource/ResourceManager.h"
-#include "game/objects/DoorComponent.h"
+#include "game/objects/teleport/DoorComponent.h"
+#include "game/objects/teleport/ExitComponent.h"
 
 namespace fs = std::filesystem;
 
@@ -215,6 +217,7 @@ bool TileMapLoader::loadTileLayer(Json::Value const &_Layers, Scene &_Scene, std
 
 bool TileMapLoader::loadObjectLayer(Json::Value const &_Layers, Scene &_Scene)
 {
+    static bool flag = true;
     for (auto &layer : _Layers) {
         if (!layer.isMember("objects")) continue;
         auto &objects = layer["objects"];
@@ -225,6 +228,16 @@ bool TileMapLoader::loadObjectLayer(Json::Value const &_Layers, Scene &_Scene)
             loadObjectSprite(gid, *gameObj);
             gameObj->addComponent<PhysicalComponent>();  // default add physical component
             loadObjectProperties(gid, obj["properties"], *gameObj);
+            if (gameObj->tag() == Tag::PLAYER) {
+                if (flag) {
+                    _Scene.addGameObject(std::move(gameObj));
+                    flag = false;
+                }
+                else {
+                    gameObj->cleanup();
+                }
+                continue;
+            }
             _Scene.addGameObject(std::move(gameObj));
         }
     }
@@ -304,9 +317,11 @@ void TileMapLoader::loadObjectProperties(int _Gid, Json::Value const &_Propertie
             _Obj.setTag(tag);
         }
         else if (item["propertytype"] == "Door") {
-            auto x = static_cast<float>(item["value"]["x"].asInt());
-            auto y = static_cast<float>(item["value"]["y"].asInt());
-            _Obj.addComponent<DoorComponent>(glm::vec2(x, y), item["value"]["target"].asString());
+            auto x   = static_cast<float>(item["value"]["x"].asInt());
+            auto y   = static_cast<float>(item["value"]["y"].asInt());
+            auto dir = magic_enum::enum_cast<Direction>(item["value"]["dir"].asString()).value_or(Direction::UP);
+
+            _Obj.addComponent<DoorComponent>(glm::vec2(x, y), item["value"]["target"].asString(), dir);
         }
         else if (item["propertytype"] == "Collision") {
             auto x = static_cast<float>(item["value"]["offset_x"].asInt());
@@ -314,6 +329,12 @@ void TileMapLoader::loadObjectProperties(int _Gid, Json::Value const &_Propertie
             auto w = static_cast<float>(item["value"]["size_w"].asInt());
             auto h = static_cast<float>(item["value"]["size_h"].asInt());
             _Obj.addComponent<CollisionComponent>(glm::vec2(w, h), glm::vec2(x, y));
+        }
+        else if (item["propertytype"] == "Exit") {
+            auto x   = static_cast<float>(item["value"]["x"].asInt());
+            auto y   = static_cast<float>(item["value"]["y"].asInt());
+            auto dir = magic_enum::enum_cast<Direction>(item["value"]["dir"].asString()).value_or(Direction::DOWN);
+            _Obj.addComponent<ExitComponent>(glm::vec2(x, y), item["value"]["target"].asString(), dir);
         }
     }
 }

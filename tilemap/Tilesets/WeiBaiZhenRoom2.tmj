@@ -50,6 +50,17 @@
                              "size_h":32,
                              "size_w":32
                             }
+                        }, 
+                        {
+                         "name":"exit",
+                         "propertytype":"Exit",
+                         "type":"class",
+                         "value":
+                            {
+                             "target":"D:\\coding\\pokemon_demo\\tilemap\\WeiBaiZhen.tmj",
+                             "x":21,
+                             "y":8
+                            }
                         }],
                  "rotation":0,
                  "type":"",
@@ -73,6 +84,18 @@
                             {
                              "size_h":32,
                              "size_w":32
+                            }
+                        }, 
+                        {
+                         "name":"exit",
+                         "propertytype":"Exit",
+                         "type":"class",
+                         "value":
+                            {
+                             "dir":"DOWN",
+                             "target":"D:\\coding\\pokemon_demo\\tilemap\\WeiBaiZhen.tmj",
+                             "x":21,
+                             "y":8
                             }
                         }],
                  "rotation":0,

@@ -15,6 +15,7 @@
 void WalkState::enter()
 {
     moveComponent__ = player__->getOtherComponent<PhysicalComponent>();
+    // moveComponent__->setStepOver(false);
     switch (player__->direction()) {
     case Direction::LEFT:
         _playAnimation("walk_left" + std::to_string(footstepIndex__));
