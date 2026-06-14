@@ -24,6 +24,7 @@ public:
 
     void addAnimation(Animation const &_Ani);
     void playAnimation(std::string const &_Name, CallBack _OnFinished = nullptr);
+    void setAnimationFrame(std::string const &_Name, int _Frame);  // 手动设置当前精灵图帧
 
     std::string currentAnimation() const { return current__ ? current__->name() : std::string{}; }
     bool        isPlaying() const { return isPlaying__; };

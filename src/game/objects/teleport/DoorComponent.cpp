@@ -60,6 +60,8 @@ void DoorComponent::_onExit(GameObject *_Obj)
      *  4.开启Input和碰撞判定
      */
     obj__   = _Obj;
+    auto ac = owner_->getComponent<AnimationComponent>();
+    ac->setAnimationFrame("close", 3);
     auto sc = g_ctx->getSceneManager().currentScene();
     sc->setEnableInput(false);
     auto cc = owner_->getComponent<CollisionComponent>();
