@@ -177,9 +177,9 @@
                          "type":"class",
                          "value":
                             {
-                             "target":"WeiBaiZhenRoom2.tmj",
+                             "target":"D:\\coding\\pokemon_demo\\tilemap\\Tilesets\\WeiBaiZhenRoom2.tmj",
                              "x":2,
-                             "y":8
+                             "y":7
                             }
                         }, 
                         {

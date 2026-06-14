@@ -1,6 +1,6 @@
 #include "DoorComponent.h"
+#include <memory>
 #include "engine/core/Context.h"
-#include "engine/render/Animation.h"
 #include "engine/scene/Scene.h"
 #include "engine/scene/SceneManager.h"
 #include "engine/object/GameObject.h"
@@ -9,6 +9,54 @@
 #include "engine/component/CollisionComponent.h"
 #include "game/player/PlayerComponent.h"
 #include "game/player/state/State.h"
+#include "engine/scene/TileMapLoader.h"
+#include "engine/component/TransformComponent.h"
+
+void DoorComponent::init()
+{
+    /*
+     *  1关闭Input
+     *  2播放开门动画
+     *  3播放player进门动画
+     *  4播放门关闭动画
+     *  6切换场景
+     */
+    auto pc = owner_->getComponent<PhysicalComponent>();
+    auto ac = owner_->getComponent<AnimationComponent>();
+    seq__.when([pc]() { return pc->hasCollision(); })
+        .then([this, pc]() { __onEnter(pc->collidedObjects().front()); })
+        .when([ac]() { return ac->isAnimationFinished(); })
+        .then([this]() {
+            auto player = obj__->getComponent<PlayerComponent>();
+            player->walkFront();
+        })
+        .when([this]() {
+            auto player = obj__->getComponent<PlayerComponent>();
+            return player->stepOver();
+        })
+        .then([this, ac]() {
+            auto player = obj__->getComponent<PlayerComponent>();
+            player->walkStop();
+            player->setVisible(false);
+            ac->playAnimation("close");
+        })
+        .when([ac]() { return ac->isAnimationFinished(); })
+        .then([this]() {
+            auto          newScene = std::make_unique<Scene>(toScene__);
+            TileMapLoader loader;
+            loader.loadMap(toScene__, *newScene);
+            auto &sm     = g_ctx->getSceneManager();
+            auto  player = sm.currentScene()->takeGameObject(obj__->name());
+            auto  plc    = player->getComponent<PlayerComponent>();
+            auto  tc     = player->getComponent<TransformComponent>();
+            plc->setVisible(true);
+            tc->setPosition(toPos__ * 32.0f);
+            newScene->addGameObject(std::move(player));
+
+            sm.requestReplaceScene(std::move(newScene));
+        });
+    seq__.start();
+}
 
 void DoorComponent::__onEnter(GameObject *_Obj)
 {
@@ -22,46 +70,12 @@ void DoorComponent::__onEnter(GameObject *_Obj)
     auto cc = owner_->getComponent<CollisionComponent>();
     cc->setEnable(false);
 
-    state__ = State::Opening;
     auto ac = owner_->getComponent<AnimationComponent>();  // 播放开门动画
     ac->playAnimation("open");
 }
 
 void DoorComponent::update(float _Dt)
 {
-    switch (state__) {
-    case State::Idle:
-    {
-        auto pc = owner_->getComponent<PhysicalComponent>();
-        if (pc->hasCollision()) { __onEnter(pc->collidedObjects().front()); }
-    } break;
-    case State::Opening:
-    {
-        auto ac = owner_->getComponent<AnimationComponent>();
-        if (ac->isAnimationFinished()) {
-            state__     = State::Enter;
-            auto player = obj__->getComponent<PlayerComponent>();
-            player->walkFront();  // 向前走一步
-        };
-    } break;
-    case State::Enter:
-    {
-        auto player = obj__->getComponent<PlayerComponent>();
-        if (player->stepOver()) {
-            player->walkStop();
-            player->setVisible(false);
-            state__ = State::Closing;
-            auto ac = owner_->getComponent<AnimationComponent>();
-            ac->playAnimation("close");
-        }
-    } break;
-    case State::Closing:
-    {
-        auto ac = owner_->getComponent<AnimationComponent>();
-        if (ac->isAnimationFinished()) {
-            // todo
-        }
-    } break;
-    default: break;
-    }
+    seq__.update(_Dt);
+    return;
 }

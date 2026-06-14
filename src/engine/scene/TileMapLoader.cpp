@@ -223,6 +223,7 @@ bool TileMapLoader::loadObjectLayer(Json::Value const &_Layers, Scene &_Scene)
             int  gid     = obj["gid"].asInt();
             loadObjectTransform(obj, *gameObj);
             loadObjectSprite(gid, *gameObj);
+            gameObj->addComponent<PhysicalComponent>();  // default add physical component
             loadObjectProperties(gid, obj["properties"], *gameObj);
             _Scene.addGameObject(std::move(gameObj));
         }
@@ -315,8 +316,6 @@ void TileMapLoader::loadObjectProperties(int _Gid, Json::Value const &_Propertie
             _Obj.addComponent<CollisionComponent>(glm::vec2(w, h), glm::vec2(x, y));
         }
     }
-
-    _Obj.addComponent<PhysicalComponent>();  // default add physical component
 }
 
 void TileMapLoader::loadObjectTransform(Json::Value const &_Js, GameObject &_Obj)

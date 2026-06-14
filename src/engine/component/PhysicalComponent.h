@@ -32,5 +32,6 @@ public:
 
     void init() override;
     void update(float) override {}
+    void cleanup() override;
     bool stepOver() const { return stepOver__; }
 };
