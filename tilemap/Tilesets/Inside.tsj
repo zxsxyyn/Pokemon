@@ -10,6 +10,16 @@
  "tileheight":32,
  "tiles":[
         {
+         "id":1,
+         "properties":[
+                {
+                 "name":"type",
+                 "propertytype":"TileType",
+                 "type":"string",
+                 "value":"SOLID"
+                }]
+        }, 
+        {
          "id":2096,
          "properties":[
                 {

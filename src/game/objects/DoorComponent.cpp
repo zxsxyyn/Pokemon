@@ -11,6 +11,7 @@
 #include "game/player/state/State.h"
 #include "engine/scene/TileMapLoader.h"
 #include "engine/component/TransformComponent.h"
+#include "engine/render/Camera.h"
 
 void DoorComponent::init()
 {
@@ -52,8 +53,8 @@ void DoorComponent::init()
             plc->setVisible(true);
             tc->setPosition(toPos__ * 32.0f);
             newScene->addGameObject(std::move(player));
-
             sm.requestReplaceScene(std::move(newScene));
+            g_ctx->getCamera().unsetLimitBounds();  // 解除限制
         });
     seq__.start();
 }

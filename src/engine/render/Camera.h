@@ -17,6 +17,7 @@ public:
     glm::vec2 getPosition() const { return m_view_port.position; }
 
     void                setLimitBounds(const Rect &limit_bounds);
+    void                unsetLimitBounds() { m_limit_bounds = std::nullopt; }
     std::optional<Rect> getLimitBounds() const;
 
     glm::vec2 wordToScreen(const glm::vec2 &world_pos) const;

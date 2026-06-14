@@ -15,6 +15,7 @@
 std::optional<TileType_T> TileMapComponent::getTileInfoAt(glm::ivec2 const &_Pos) const
 {
     // 超出边界
+    if (_Pos.x < 0 || _Pos.y < 0) { return std::nullopt; }  // 负数需要额外处理
     int x = _Pos.x / tileSize__.x;
     int y = _Pos.y / tileSize__.y;
     if (x < 0 || x >= mapSize__.x || y < 0 || y >= mapSize__.y) { return std::nullopt; }
@@ -90,7 +91,9 @@ std::tuple<int, int, int, int, glm::vec2> TileMapComponent::__getRenderRange(Cam
 {
     auto viewPort = _camera.getViewPort();
     auto left     = static_cast<int>(viewPort.position.x) / tileSize__.x;
-    auto top      = static_cast<int>(viewPort.position.y) / tileSize__.y;
+    if (left < 0) { left = 0; }
+    auto top = static_cast<int>(viewPort.position.y) / tileSize__.y;
+    if (top < 0) { top = 0; }
 
     return { left,
              left + static_cast<int>(std::ceil(viewPort.size.x / tileSize__.x)) + 5,

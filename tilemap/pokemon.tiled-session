@@ -54,7 +54,7 @@
                 6
             ],
             "scale": 2,
-            "selectedLayer": 0,
+            "selectedLayer": 2,
             "viewCenter": {
                 "x": 688,
                 "y": 352.25
@@ -76,7 +76,7 @@
         "Tilesets/WeiBaiZhenRoom2.tmj"
     ],
     "project": "pokemon.tiled-project",
-    "property.type": "int",
+    "property.type": "TileType",
     "recentFiles": [
         "WeiBaiZhen.tmj",
         "Tilesets/Outside.tsj",

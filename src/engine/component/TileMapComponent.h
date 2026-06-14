@@ -8,7 +8,6 @@
 #include "engine/render/Sprite.h"
 #include "engine/render/Animation.h"
 #include "Component.h"
-#include "glm/detail/type_vec.hpp"
 
 class Camera;
 
