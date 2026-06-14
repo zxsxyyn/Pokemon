@@ -32,3 +32,5 @@ void SpriteComponent::render()
 }
 
 void SpriteComponent::cleanup() { g_ctx->getRenderManager().unregisterComponent(this, 0); }
+
+glm::vec2 SpriteComponent::position() const { return trans__ ? trans__->position() : glm::vec2(0, 0); }
