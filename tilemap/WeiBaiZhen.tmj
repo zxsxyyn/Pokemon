@@ -183,6 +183,12 @@
                             }
                         }, 
                         {
+                         "name":"t2",
+                         "propertytype":"Tag",
+                         "type":"string",
+                         "value":"STATIC"
+                        }, 
+                        {
                          "name":"tag",
                          "propertytype":"Tag",
                          "type":"string",

@@ -1,5 +1,6 @@
 #include "AnimationComponent.h"
 
+#include <optional>
 #include <string>
 #include <spdlog/spdlog.h>
 #include <utility>
@@ -53,10 +54,14 @@ bool AnimationComponent::isAnimationFinished() const
     return animationTimer__ >= current__->totalDuration();
 }
 
-void AnimationComponent::setAnimationFrame(std::string const &_Name, int _Frame)
+void AnimationComponent::setAnimationFrame(AnimationFrame const &_Frame)
 {
-    if (auto it = animations__.find(_Name); it != animations__.end()) {
-        auto &ret = it->second.getFrameBy(_Frame);
-        ownerSprite__->setSourceRect(ret.srcRect);
-    }
+    if (!ownerSprite__) return;
+    ownerSprite__->setSourceRect(_Frame.srcRect);
+}
+
+std::optional<Animation> AnimationComponent::getAnimation(std::string const &_Name) const
+{
+    if (auto it = animations__.find(_Name); it != animations__.end()) return it->second;
+    return std::nullopt;
 }

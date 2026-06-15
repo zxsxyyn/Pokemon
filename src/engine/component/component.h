@@ -1,5 +1,6 @@
 #pragma once
 
+#include <memory>
 class Context;
 class GameObject;
 
@@ -9,6 +10,7 @@ protected:
     GameObject *owner_ = nullptr;  // 组件所属的游戏对象
 
 public:
+    using Ptr            = std::unique_ptr<Component>;
     Component()          = default;
     virtual ~Component() = default;
 

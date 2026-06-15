@@ -1,5 +1,6 @@
 #pragma once
 
+#include <cstddef>
 #include <vector>
 #include <string>
 #include "SDL3/SDL_rect.h"
@@ -26,6 +27,10 @@ public:
     void addFrame(const AnimationFrame &_Frame);
 
     const AnimationFrame &getFrameBy(float _Time) const;
+    const AnimationFrame &getFrameBy(int _Index) const { return frames__[_Index]; }
+    const AnimationFrame &firstFrame() const { return frames__[0]; }
+    const AnimationFrame &lastFrame() const { return frames__[frames__.size() - 1]; }
+    size_t                frameCount() const { return frames__.size(); }
 
     bool isLoop() const { return loop__; }
 

@@ -1,20 +1,22 @@
 #pragma once
 
+#include <cstdint>
 #include <memory>
 #include <typeindex>
 #include <unordered_map>
 #include <string>
 #include <utility>
+#include "engine/component/Component.h"
 
-class Component;
 class Context;
 
-enum class Tag
+enum class Tag : uint8_t
 {
-    NONE,
-    PLAYER,
-    NPC,
-    DOOR
+    NONE   = 0,
+    PLAYER = 1,
+    NPC    = 2,
+    DOOR   = 4,
+    STATIC = 8,
 };
 
 class GameObject final
@@ -27,8 +29,8 @@ public:
     void               setNeedRemove(bool need_remove) { needRemove__ = need_remove; }
     bool               isNeedRemove() const { return needRemove__; }
     std::string const &name() const { return name__; }
-    Tag                tag() const { return tag__; }
-    void               setTag(Tag tag) { tag__ = tag; }
+    bool               hasTag(Tag _Tag) const { return tag__ & static_cast<uint8_t>(_Tag); }
+    void               addTag(Tag _Tag) { tag__ |= static_cast<uint8_t>(_Tag); }
 
     template <typename T, typename... Args>
     T *addComponent(Args &&...args)
@@ -70,8 +72,8 @@ public:
     std::string desc() const;
 
 private:
-    std::string                                                     name__;
-    Tag                                                             tag__        = Tag::NONE;
-    bool                                                            needRemove__ = false;
-    std::unordered_map<std::type_index, std::unique_ptr<Component>> components__;
+    std::string                                         name__;
+    uint8_t                                             tag__        = static_cast<uint8_t>(Tag::NONE);
+    bool                                                needRemove__ = false;
+    std::unordered_map<std::type_index, Component::Ptr> components__;
 };

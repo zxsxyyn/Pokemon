@@ -34,7 +34,6 @@ void PhysicalEngine::update(float _Dt)
     __calcObjectsPostion();
 
     for (auto &component : physicalComponents__) { __checkCollisionWithTileMap(_Dt, component); }
-    // todo : add collision with other physical components
 }
 
 void PhysicalEngine::__checkCollisionWithTileMap(float _Dt, PhysicalComponent *_Component)
@@ -66,7 +65,7 @@ void PhysicalEngine::__checkCollisionWithTileMap(float _Dt, PhysicalComponent *_
         totalDis = 0.0f;
     }
 
-    if (cc->isEnable() && _Component->stepOver__) {
+    if (!obj->hasTag(Tag::STATIC) && cc->isEnable() && _Component->stepOver__) {
         // 进行碰撞检测
         glm::vec2 cp = collision.position;
         if (v.x > 0) { cp = collision.rightTop(); }

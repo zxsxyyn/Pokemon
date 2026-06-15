@@ -228,7 +228,7 @@ bool TileMapLoader::loadObjectLayer(Json::Value const &_Layers, Scene &_Scene)
             loadObjectSprite(gid, *gameObj);
             gameObj->addComponent<PhysicalComponent>();  // default add physical component
             loadObjectProperties(gid, obj["properties"], *gameObj);
-            if (gameObj->tag() == Tag::PLAYER) {
+            if (gameObj->hasTag(Tag::PLAYER)) {
                 if (flag) {
                     _Scene.addGameObject(std::move(gameObj));
                     flag = false;
@@ -314,7 +314,7 @@ void TileMapLoader::loadObjectProperties(int _Gid, Json::Value const &_Propertie
         }
         else if (item["propertytype"] == "Tag") {
             auto tag = magic_enum::enum_cast<Tag>(item["value"].asString()).value_or(Tag::NONE);
-            _Obj.setTag(tag);
+            _Obj.addTag(tag);
         }
         else if (item["propertytype"] == "Door") {
             auto x   = static_cast<float>(item["value"]["x"].asInt());

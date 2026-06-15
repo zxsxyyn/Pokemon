@@ -1,8 +1,8 @@
 {
-    "activeFile": "Tilesets/WeiBaiZhenRoom2.tmj",
+    "activeFile": "WeiBaiZhen.tmj",
     "expandedProjectPaths": [
-        ".",
-        "Tilesets"
+        "Tilesets",
+        "."
     ],
     "fileStates": {
         "Tilesets/Door Littleroot.tsj": {
@@ -40,8 +40,8 @@
             "scale": 2,
             "selectedLayer": 1,
             "viewCenter": {
-                "x": 80,
-                "y": 336.25
+                "x": 176.25,
+                "y": 159.75
             }
         },
         "Tilesets/weibaizhen_room2.tmj": {
@@ -56,11 +56,11 @@
             "expandedObjectLayers": [
                 6
             ],
-            "scale": 2,
+            "scale": 1,
             "selectedLayer": 2,
             "viewCenter": {
-                "x": 688,
-                "y": 352.25
+                "x": 544,
+                "y": 415.5
             }
         }
     },
@@ -79,15 +79,15 @@
         "Tilesets/WeiBaiZhenRoom2.tmj"
     ],
     "project": "pokemon.tiled-project",
-    "property.type": "Direction",
+    "property.type": "Tag",
     "recentFiles": [
-        "WeiBaiZhen.tmj",
-        "Tilesets/Outside.tsj",
-        "Tilesets/Flowers 1.tsj",
-        "Tilesets/May Walking.tsj",
-        "Tilesets/Door Littleroot.tsj",
-        "Tilesets/Inside.tsj",
         "Tilesets/WeiBaiZhenRoom2.tmj",
+        "Tilesets/Inside.tsj",
+        "Tilesets/Door Littleroot.tsj",
+        "Tilesets/May Walking.tsj",
+        "Tilesets/Flowers 1.tsj",
+        "Tilesets/Outside.tsj",
+        "WeiBaiZhen.tmj",
         "Tilesets/weibaizhen_room2.tmj",
         "Tilesets/May Walking2.tsj",
         "Tilesets/Outside.tsx"

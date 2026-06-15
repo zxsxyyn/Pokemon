@@ -59,9 +59,10 @@ void DoorComponent::_onExit(GameObject *_Obj)
      *  3.播放关门动画
      *  4.开启Input和碰撞判定
      */
-    obj__   = _Obj;
-    auto ac = owner_->getComponent<AnimationComponent>();
-    ac->setAnimationFrame("close", 3);
+    obj__    = _Obj;
+    auto ac  = owner_->getComponent<AnimationComponent>();
+    auto ani = ac->getAnimation("close");
+    if (ani.has_value()) { ac->setAnimationFrame(ani.value().lastFrame()); }
     auto sc = g_ctx->getSceneManager().currentScene();
     sc->setEnableInput(false);
     auto cc = owner_->getComponent<CollisionComponent>();

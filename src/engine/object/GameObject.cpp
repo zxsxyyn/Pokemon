@@ -1,6 +1,8 @@
 #include "GameObject.h"
+#include <cstdint>
 #include <sstream>
 #include <magic_enum/magic_enum.hpp>
+#include <magic_enum/magic_enum_utility.hpp>
 #include "engine/component/component.h"
 
 GameObject::GameObject(const std::string &object_name)
@@ -29,6 +31,9 @@ void GameObject::cleanup()
 std::string GameObject::desc() const
 {
     std::stringstream ss;
-    ss << "GameObject: " << name__ << " with tag: " << magic_enum::enum_name<Tag>(tag__);
+    ss << "GameObject: " << name__ << " with tag: ";
+    magic_enum::enum_for_each<Tag>([&](Tag tag) {
+        if (tag__ & static_cast<uint8_t>(tag)) { ss << magic_enum::enum_name(tag) << " "; }
+    });
     return ss.str();
 }
