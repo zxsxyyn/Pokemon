@@ -3,7 +3,6 @@
 #include <sstream>
 #include <magic_enum/magic_enum.hpp>
 #include <magic_enum/magic_enum_utility.hpp>
-#include "engine/component/component.h"
 
 GameObject::GameObject(const std::string &object_name)
     : name__(object_name)

@@ -23,6 +23,7 @@ public:
     void update(float _Dt) override;
 
     void      setDirection(Direction _direction) { direction__ = _direction; }
+    void      turnBack();
     Direction direction() const { return direction__; }
     void      setVelocity(glm::vec2 const &_V);
     bool      stepOver() const;
@@ -38,7 +39,4 @@ public:
     {
         return owner_->getComponent<T>();
     }
-
-private:
-    void __processCollision();
 };

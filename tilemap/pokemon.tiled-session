@@ -1,8 +1,8 @@
 {
-    "activeFile": "WeiBaiZhen.tmj",
+    "activeFile": "Tilesets/WeiBaiZhenRoom2.tmj",
     "expandedProjectPaths": [
-        "Tilesets",
-        "."
+        ".",
+        "Tilesets"
     ],
     "fileStates": {
         "Tilesets/Door Littleroot.tsj": {
@@ -40,8 +40,19 @@
             "scale": 2,
             "selectedLayer": 1,
             "viewCenter": {
-                "x": 176.25,
-                "y": 159.75
+                "x": 80,
+                "y": 111.75
+            }
+        },
+        "Tilesets/WeiBaiZhenRoom2_f2.tmj": {
+            "expandedObjectLayers": [
+                2
+            ],
+            "scale": 2,
+            "selectedLayer": 0,
+            "viewCenter": {
+                "x": 48,
+                "y": 79.75
             }
         },
         "Tilesets/weibaizhen_room2.tmj": {
@@ -57,7 +68,7 @@
                 6
             ],
             "scale": 1,
-            "selectedLayer": 2,
+            "selectedLayer": 0,
             "viewCenter": {
                 "x": 544,
                 "y": 415.5
@@ -66,9 +77,9 @@
     },
     "frame.defaultDuration": 300,
     "last.imagePath": "D:/coding/pokemon_demo/tilemap/Emerald Essentials/Tilesets",
-    "map.height": 10,
+    "map.height": 8,
     "map.lastUsedFormat": "json",
-    "map.width": 13,
+    "map.width": 10,
     "openFiles": [
         "WeiBaiZhen.tmj",
         "Tilesets/Outside.tsj",
@@ -76,18 +87,20 @@
         "Tilesets/May Walking.tsj",
         "Tilesets/Door Littleroot.tsj",
         "Tilesets/Inside.tsj",
-        "Tilesets/WeiBaiZhenRoom2.tmj"
+        "Tilesets/WeiBaiZhenRoom2.tmj",
+        "Tilesets/WeiBaiZhenRoom2_f2.tmj"
     ],
     "project": "pokemon.tiled-project",
-    "property.type": "Tag",
+    "property.type": "Collision",
     "recentFiles": [
-        "Tilesets/WeiBaiZhenRoom2.tmj",
-        "Tilesets/Inside.tsj",
-        "Tilesets/Door Littleroot.tsj",
-        "Tilesets/May Walking.tsj",
-        "Tilesets/Flowers 1.tsj",
-        "Tilesets/Outside.tsj",
         "WeiBaiZhen.tmj",
+        "Tilesets/Outside.tsj",
+        "Tilesets/Flowers 1.tsj",
+        "Tilesets/May Walking.tsj",
+        "Tilesets/Door Littleroot.tsj",
+        "Tilesets/Inside.tsj",
+        "Tilesets/WeiBaiZhenRoom2_f2.tmj",
+        "Tilesets/WeiBaiZhenRoom2.tmj",
         "Tilesets/weibaizhen_room2.tmj",
         "Tilesets/May Walking2.tsj",
         "Tilesets/Outside.tsx"

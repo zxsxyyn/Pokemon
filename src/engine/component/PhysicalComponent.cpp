@@ -2,7 +2,6 @@
 #include "engine/core/Context.h"
 #include "engine/core/PhysicalEngine.h"
 #include "engine/object/GameObject.h"
-#include "engine/component/TransformComponent.h"
 
 void PhysicalComponent::init() { g_ctx->getPhysicalEngine().registerComponent(this); }
 

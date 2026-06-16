@@ -22,6 +22,7 @@
 #include "engine/resource/ResourceManager.h"
 #include "game/objects/teleport/DoorComponent.h"
 #include "game/objects/teleport/ExitComponent.h"
+#include "game/objects/teleport/StairwayComponent.h"
 
 namespace fs = std::filesystem;
 
@@ -335,6 +336,12 @@ void TileMapLoader::loadObjectProperties(int _Gid, Json::Value const &_Propertie
             auto y   = static_cast<float>(item["value"]["y"].asInt());
             auto dir = magic_enum::enum_cast<Direction>(item["value"]["dir"].asString()).value_or(Direction::DOWN);
             _Obj.addComponent<ExitComponent>(glm::vec2(x, y), item["value"]["target"].asString(), dir);
+        }
+        else if (item["propertytype"] == "Stairway") {
+            auto x   = static_cast<float>(item["value"]["x"].asInt());
+            auto y   = static_cast<float>(item["value"]["y"].asInt());
+            auto dir = magic_enum::enum_cast<Direction>(item["value"]["dir"].asString()).value_or(Direction::DOWN);
+            _Obj.addComponent<StairwayComponent>(glm::vec2(x, y), item["value"]["target"].asString(), dir);
         }
     }
 }

@@ -15,9 +15,9 @@ void TeleportComponent::update(float _Dt)
 
     obj__    = pc->collidedObjects().front();
     auto pc2 = obj__->getComponent<PlayerComponent>();
-    if (pc2->direction() == dir__) { _onEnter(obj__); }
+    if (pc2->direction() == dir__) { _goIn(obj__); }
     else {
-        _onExit(obj__);
+        _goOut(obj__);
     }
 }
 

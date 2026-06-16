@@ -6,6 +6,7 @@
 #include <unordered_map>
 #include <string>
 #include <utility>
+#include <functional>
 #include "engine/component/Component.h"
 
 class Context;
@@ -63,6 +64,16 @@ public:
     {
         auto it = components__.find(std::type_index(typeid(T)));
         if (it != components__.end()) components__.erase(it);
+    }
+
+    /*
+     * 提供一个通用的访问器，用于访问所有类型为T的组件，并且保证组件非空
+     */
+    template <typename T>
+    void visit(std::function<void(T *)> func)
+    {
+        auto it = components__.find(std::type_index(typeid(T)));
+        if (it != components__.end() && it->second) func(static_cast<T *>(it->second.get()));
     }
 
     void update(float dt);

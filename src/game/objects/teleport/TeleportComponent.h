@@ -23,9 +23,23 @@ public:
     virtual void update(float _Dt) override;
 
 protected:
-    virtual void _onEnter(GameObject *_Obj) = 0;
-    virtual void _onExit(GameObject *_Obj)  = 0;
-    void         _teleport(bool _EnableInput);
+    /**
+     * @brief 进门操作
+     * @param _Obj 当前进入门的玩家或NPC
+     */
+    virtual void _goIn(GameObject *_Obj) = 0;
+
+    /**
+     * @brief 出门操作
+     * @param _Obj 当前正在出门的玩家或NPC
+     */
+    virtual void _goOut(GameObject *_Obj) = 0;
+
+    /**
+     * @brief 传送至新的场景
+     * @param _EnableInput 传送后是否允许输入(有过场动画时为false)
+     */
+    void _teleport(bool _EnableInput);
 
     GameObject *obj__ = nullptr;  // 当前正在进入门的玩家或NPC
 };

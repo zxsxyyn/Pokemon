@@ -15,8 +15,8 @@ public:
     void update(float _Dt) override;
 
 private:
-    void _onEnter(GameObject *_Obj) override;
-    void _onExit(GameObject *_Obj) override;
+    void _goIn(GameObject *_Obj) override;
+    void _goOut(GameObject *_Obj) override;
 
     Sequence seq__;  // 进门/出门的整个过程
 };

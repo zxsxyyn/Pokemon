@@ -16,15 +16,12 @@ PlayerComponent::~PlayerComponent() = default;
 
 void PlayerComponent::init()
 {
-    // owner_->addComponent<PhysicalComponent>();
-    // owner_->addComponent<CollisionComponent>(glm::vec2{ 32.f, 32.f }, glm::vec2{ 0.f, 32.f }, false);
     auto trans = owner_->getComponent<TransformComponent>();
     state__    = std::make_unique<IdleState>(this);
     state__->enter();
     g_ctx->getCamera().setViewPort({ { 0.f, 0.f }, { 32.f * 15, 32.f * 10 } });
     g_ctx->getCamera().setFocus(&trans->position(), glm::vec2{ -32.f * 7, -32.f * 4 });
     g_ctx->getCamera().setLimitBounds({ { 0.f, 0.f }, { 32.f * 34, 32.f * 26 } });
-    trans->translate(glm::vec2{ 0.1f, 0.1f });
 }
 
 void PlayerComponent::handleInput()
@@ -49,13 +46,10 @@ void PlayerComponent::update(float _Dt)
 
 void PlayerComponent::setVelocity(glm::vec2 const &_V)
 {
-    auto mv = owner_->getComponent<PhysicalComponent>();
-    mv->setVelocity(_V);
+    owner_->visit<PhysicalComponent>([_V](auto mv) { mv->setVelocity(_V); });
 }
 
 bool PlayerComponent::stepOver() const { return owner_->getComponent<PhysicalComponent>()->stepOver(); }
-
-void PlayerComponent::__processCollision() {}
 
 void PlayerComponent::walkFront()
 {
@@ -69,6 +63,17 @@ void PlayerComponent::walkStop()
     state__->exit();
     state__ = std::make_unique<IdleState>(this);
     state__->enter();
+}
+
+void PlayerComponent::turnBack()
+{
+    switch (direction__) {
+    case Direction::UP: direction__ = Direction::DOWN; break;
+    case Direction::DOWN: direction__ = Direction::UP; break;
+    case Direction::LEFT: direction__ = Direction::RIGHT; break;
+    case Direction::RIGHT: direction__ = Direction::LEFT; break;
+    default: break;
+    }
 }
 
 void PlayerComponent::setVisible(bool _Flag) { owner_->getComponent<SpriteComponent>()->setVisible(_Flag); }

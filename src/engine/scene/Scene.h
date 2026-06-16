@@ -45,5 +45,5 @@ public:
     virtual void handleInput();
     virtual void cleanup();
 
-    std::string desc() const;  // 返回场景的描述信息
+    virtual std::string desc() const;  // 返回场景的描述信息
 };

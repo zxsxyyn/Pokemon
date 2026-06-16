@@ -12,7 +12,7 @@
 #include "game/player/state/State.h"
 #include "engine/scene/TileMapLoader.h"
 
-void DoorComponent::_onEnter(GameObject *_Obj)
+void DoorComponent::_goIn(GameObject *_Obj)
 {
     /*
      *  1关闭Input
@@ -51,7 +51,7 @@ void DoorComponent::_onEnter(GameObject *_Obj)
     seq__.start();
 }
 
-void DoorComponent::_onExit(GameObject *_Obj)
+void DoorComponent::_goOut(GameObject *_Obj)
 {
     /*
      *  1.关闭Input和碰撞判定

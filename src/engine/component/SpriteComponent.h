@@ -1,6 +1,5 @@
 #pragma once
 
-#include <SDL3/SDL_rect.h>
 #include <optional>
 #include "Component.h"
 #include "engine/render/Sprite.h"

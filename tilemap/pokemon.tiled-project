@@ -41,6 +41,11 @@
             "id": 7,
             "members": [
                 {
+                    "name": "isTrigger",
+                    "type": "bool",
+                    "value": false
+                },
+                {
                     "name": "offset_x",
                     "type": "int",
                     "value": 0
@@ -234,6 +239,47 @@
                 }
             ],
             "name": "People",
+            "type": "class",
+            "useAs": [
+                "property",
+                "map",
+                "layer",
+                "object",
+                "tile",
+                "tileset",
+                "wangcolor",
+                "wangset",
+                "project"
+            ]
+        },
+        {
+            "color": "#ffa0a0a4",
+            "drawFill": true,
+            "id": 13,
+            "members": [
+                {
+                    "name": "dir",
+                    "propertyType": "Direction",
+                    "type": "string",
+                    "value": "UP"
+                },
+                {
+                    "name": "target",
+                    "type": "string",
+                    "value": ""
+                },
+                {
+                    "name": "x",
+                    "type": "int",
+                    "value": 0
+                },
+                {
+                    "name": "y",
+                    "type": "int",
+                    "value": 0
+                }
+            ],
+            "name": "Stairway",
             "type": "class",
             "useAs": [
                 "property",
