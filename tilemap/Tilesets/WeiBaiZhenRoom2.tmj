@@ -108,10 +108,10 @@
                  "y":320
                 }, 
                 {
-                 "gid":2114,
+                 "gid":1,
                  "height":32,
-                 "id":3,
-                 "name":"stair",
+                 "id":6,
+                 "name":"stair_up",
                  "opacity":1,
                  "properties":[
                         {
@@ -156,7 +156,7 @@
          "y":0
         }],
  "nextlayerid":3,
- "nextobjectid":5,
+ "nextobjectid":7,
  "orientation":"orthogonal",
  "renderorder":"right-down",
  "tiledversion":"1.12.1",

@@ -33,9 +33,9 @@
          "name":"object",
          "objects":[
                 {
-                 "gid":2117,
+                 "gid":1,
                  "height":32,
-                 "id":1,
+                 "id":4,
                  "name":"stair_down",
                  "opacity":1,
                  "properties":[
@@ -89,8 +89,8 @@
          "x":0,
          "y":0
         }],
- "nextlayerid":3,
- "nextobjectid":3,
+ "nextlayerid":5,
+ "nextobjectid":6,
  "orientation":"orthogonal",
  "renderorder":"right-down",
  "tiledversion":"1.12.1",

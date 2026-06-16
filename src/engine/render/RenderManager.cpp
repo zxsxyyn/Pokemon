@@ -21,7 +21,7 @@ void RenderManager::render()
     std::sort(objectBatch.begin(), objectBatch.end(), [](const Component *a, const Component *b) {
         auto sp1 = dynamic_cast<const SpriteComponent *>(a);
         auto sp2 = dynamic_cast<const SpriteComponent *>(b);
-        return sp1 && sp2 && sp1->position().y > sp2->position().y;
+        return sp1 && sp2 && sp1->position().y < sp2->position().y;
     });
 
     render.clearScreen();
