@@ -5,10 +5,6 @@
 
 class DoorComponent : public TeleportComponent
 {
-    glm::vec2   toPos__;          // 目标场景中的坐标
-    std::string toScene__;        // 目标场景名称
-    GameObject *obj__ = nullptr;  // 当前正在进入门的玩家或NPC
-
 public:
     using TeleportComponent::TeleportComponent;
 

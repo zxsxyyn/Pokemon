@@ -5,11 +5,11 @@
 void State::_playAnimation(std::string const &_Name)
 {
     auto ani = player__->getOtherComponent<AnimationComponent>();
-    ani->playAnimation(_Name);
+    if (ani) { ani->playAnimation(_Name); }
 }
 
 bool State::_isAnimationFinished()
 {
     auto ani = player__->getOtherComponent<AnimationComponent>();
-    return ani->isAnimationFinished();
+    return ani ? ani->isAnimationFinished() : true;
 }

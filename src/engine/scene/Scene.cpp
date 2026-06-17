@@ -44,7 +44,7 @@ std::unique_ptr<GameObject> Scene::takeGameObject(const std::string &_Name)
     });
     if (it != objects_.end()) {
         auto obj = std::move(*it);
-        // objects_.erase(it);
+        objects_.erase(it);
         return obj;
     }
     return nullptr;

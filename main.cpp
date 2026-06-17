@@ -15,27 +15,10 @@
 #include "src/game/player/PlayerComponent.h"
 #include <magic_enum/magic_enum.hpp>
 
-enum class TestEnum
-{
-    RED,
-    GREEN,
-    BLUE
-};
-
-void unitTest()
-{
-    auto e = TestEnum::RED;
-    spdlog::info("enum value: {}", magic_enum::enum_name(e));
-}
-
-void unitTest_LoadMap() {}
-
 int main(int argc, char *argv[])
 {
-    unitTest();
     GameApp app;
-    if (!app.init()) { return false; }
-    // g_ctx->getCamera().setViewPort({ { 9.f * 32, 5.f * 32 }, { 15 * 32.f, 10 * 32.f } });
+    if (!app.init()) { return 1; }
 
     TileMapLoader ld;
     auto          scene = std::make_unique<Scene>("GameScene");
@@ -44,9 +27,7 @@ int main(int argc, char *argv[])
 
     bool ret = ld.loadMap("D:\\coding\\pokemon_demo\\tilemap\\WeiBaiZhen.tmj", *sc);
 
-    // addplayer
     auto yao = sc->findGameObjectByName("Yao");
-    // yao->addComponent<PhysicalComponent>();
     yao->addComponent<PlayerComponent>();
 
     if (ret) { spdlog::info("load map success"); }

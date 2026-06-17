@@ -113,8 +113,6 @@ void GameApp::run()
         sceneManager__->update(dt);
         renderManager__->render();
     }
-
-    cleanup();
 }
 
 void GameApp::cleanup()
