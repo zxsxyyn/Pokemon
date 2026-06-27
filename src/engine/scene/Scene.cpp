@@ -4,6 +4,8 @@
 #include <spdlog/spdlog.h>
 #include <sstream>
 #include "engine/object/GameObject.h"
+#include "engine/core/Context.h"
+#include "engine/core/TileOccupancyGrid.h"
 
 Scene::Scene(std::string const &_Name)
     : name_(_Name)
@@ -11,7 +13,14 @@ Scene::Scene(std::string const &_Name)
 
 Scene::~Scene() = default;
 
-void Scene::addGameObject(std::unique_ptr<GameObject> obj) { objects_.push_back(std::move(obj)); }
+void Scene::addGameObject(std::unique_ptr<GameObject> obj)
+{
+    // 注册到瓦片占用表
+    auto &grid = g_ctx->getTileOccupancyGrid();
+    grid.registerObject(obj.get());
+
+    objects_.push_back(std::move(obj));
+}
 
 void Scene::removeGameObject(GameObject *obj)
 {

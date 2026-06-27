@@ -7,10 +7,10 @@
 #include <variant>
 
 #include "engine/core/Context.h"
-#include "engine/core/PhysicalEngine.h"
 #include "engine/render/Renderer.h"
 #include "engine/render/RenderManager.h"
 #include "engine/render/Camera.h"
+#include "engine/core/TileOccupancyGrid.h"
 
 std::optional<TileType_T> TileMapComponent::getTileInfoAt(glm::ivec2 const &_Pos) const
 {
@@ -30,9 +30,17 @@ std::optional<TileType_T> TileMapComponent::getTileInfoAt(glm::ivec2 const &_Pos
 void TileMapComponent::init()
 {
     // 向渲染管理器注册自己所在的渲染批次
-    g_ctx->getPhysicalEngine().registerTileMap(this);
     auto &render_manager = g_ctx->getRenderManager();
     for (const auto &layer : tileLayers__) { render_manager.registerComponent(this, layer.second); }
+    auto &grid = g_ctx->getTileOccupancyGrid();
+    grid.reset(mapSize__.x, mapSize__.y);
+    for (const auto &layer : tileLayers__) {
+        for (int i = 0; i < mapSize__.x * mapSize__.y; ++i) {
+            if (layer.first[i].type == TileType::SOLID) {
+                grid.setSolid(glm::ivec2(i % mapSize__.x, i / mapSize__.x), true);
+            }
+        }
+    }
 }
 
 void TileMapComponent::update(float _Dt) { animationTime__ += _Dt; }

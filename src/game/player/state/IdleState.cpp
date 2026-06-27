@@ -6,7 +6,7 @@
 #include "TurnState.h"
 #include "WalkState.h"
 
-void IdleState::enter() { player__->setVelocity({ 0.f, 0.f }); }
+void IdleState::enter() {}
 
 std::unique_ptr<State> IdleState::handleInput()
 {

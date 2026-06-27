@@ -42,17 +42,6 @@
                  "opacity":1,
                  "properties":[
                         {
-                         "name":"cc",
-                         "propertytype":"Collision",
-                         "type":"class",
-                         "value":
-                            {
-                             "isTrigger":false,
-                             "size_h":32,
-                             "size_w":32
-                            }
-                        }, 
-                        {
                          "name":"exit",
                          "propertytype":"Exit",
                          "type":"class",
@@ -61,8 +50,20 @@
                              "dir":"DOWN",
                              "target":"D:\\coding\\pokemon_demo\\tilemap\\WeiBaiZhen.tmj",
                              "x":21,
-                             "y":8
+                             "y":9
                             }
+                        }, 
+                        {
+                         "name":"tag2",
+                         "propertytype":"Tag",
+                         "type":"string",
+                         "value":"TRIGGER"
+                        }, 
+                        {
+                         "name":"tag3",
+                         "propertytype":"Tag",
+                         "type":"string",
+                         "value":"STATIC"
                         }],
                  "rotation":0,
                  "type":"",
@@ -79,16 +80,6 @@
                  "opacity":1,
                  "properties":[
                         {
-                         "name":"cc",
-                         "propertytype":"Collision",
-                         "type":"class",
-                         "value":
-                            {
-                             "size_h":32,
-                             "size_w":32
-                            }
-                        }, 
-                        {
                          "name":"exit",
                          "propertytype":"Exit",
                          "type":"class",
@@ -97,8 +88,20 @@
                              "dir":"DOWN",
                              "target":"D:\\coding\\pokemon_demo\\tilemap\\WeiBaiZhen.tmj",
                              "x":21,
-                             "y":8
+                             "y":9
                             }
+                        }, 
+                        {
+                         "name":"tag2",
+                         "propertytype":"Tag",
+                         "type":"string",
+                         "value":"TRIGGER"
+                        }, 
+                        {
+                         "name":"tag3",
+                         "propertytype":"Tag",
+                         "type":"string",
+                         "value":"STATIC"
                         }],
                  "rotation":0,
                  "type":"",
@@ -115,16 +118,6 @@
                  "opacity":1,
                  "properties":[
                         {
-                         "name":"cc",
-                         "propertytype":"Collision",
-                         "type":"class",
-                         "value":
-                            {
-                             "size_h":32,
-                             "size_w":32
-                            }
-                        }, 
-                        {
                          "name":"stepwap_up",
                          "propertytype":"Stairway",
                          "type":"class",
@@ -133,11 +126,23 @@
                              "dir":"UP",
                              "target":"D:\\coding\\pokemon_demo\\tilemap\\Tilesets\\WeiBaiZhenRoom2_f2.tmj",
                              "x":1,
-                             "y":0
+                             "y":1
                             }
                         }, 
                         {
                          "name":"t1",
+                         "propertytype":"Tag",
+                         "type":"string",
+                         "value":"STATIC"
+                        }, 
+                        {
+                         "name":"tag2",
+                         "propertytype":"Tag",
+                         "type":"string",
+                         "value":"TRIGGER"
+                        }, 
+                        {
+                         "name":"tag3",
                          "propertytype":"Tag",
                          "type":"string",
                          "value":"STATIC"

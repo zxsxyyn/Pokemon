@@ -40,19 +40,6 @@
                  "opacity":1,
                  "properties":[
                         {
-                         "name":"cc",
-                         "propertytype":"Collision",
-                         "type":"class",
-                         "value":
-                            {
-                             "isTrigger":false,
-                             "offset_x":0,
-                             "offset_y":0,
-                             "size_h":32,
-                             "size_w":32
-                            }
-                        }, 
-                        {
                          "name":"stair",
                          "propertytype":"Stairway",
                          "type":"class",
@@ -61,7 +48,7 @@
                              "dir":"UP",
                              "target":"D:\\coding\\pokemon_demo\\tilemap\\Tilesets\\WeiBaiZhenRoom2.tmj",
                              "x":2,
-                             "y":1
+                             "y":2
                             }
                         }, 
                         {
@@ -75,6 +62,18 @@
                          "propertytype":"Tag",
                          "type":"string",
                          "value":"DOOR"
+                        }, 
+                        {
+                         "name":"tag2",
+                         "propertytype":"Tag",
+                         "type":"string",
+                         "value":"TRIGGER"
+                        }, 
+                        {
+                         "name":"tag3",
+                         "propertytype":"Tag",
+                         "type":"string",
+                         "value":"STATIC"
                         }],
                  "rotation":0,
                  "type":"",

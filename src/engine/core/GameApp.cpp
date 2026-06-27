@@ -1,11 +1,9 @@
 #include <memory>
-#include <utility>
 #include <spdlog/spdlog.h>
 #include <SDL3/SDL.h>
 #include <SDL3/SDL_events.h>
 #include <SDL3/SDL_init.h>
 
-#include "PhysicalEngine.h"
 #include "engine/resource/ResourceManager.h"
 #include "engine/render/Camera.h"
 #include "engine/render/Renderer.h"
@@ -18,6 +16,7 @@
 #include "Config.h"
 #include "GameClock.h"
 #include "InputManager.h"
+#include "TileOccupancyGrid.h"
 
 Context *g_ctx = nullptr;  // 定义全局上下文指针
 
@@ -39,11 +38,11 @@ bool GameApp::init()
     if (!initResourceManager()) return false;
     if (!initGameClock()) return false;
 
-    renderManager__  = std::make_unique<RenderManager>();
-    renderer__       = std::make_unique<Renderer>(sdlRenderer__, resourceManager__.get());
-    camera__         = std::make_unique<Camera>();
-    physicalEngine__ = std::make_unique<PhysicalEngine>();
-    sceneManager__   = std::make_unique<SceneManager>();
+    renderManager__     = std::make_unique<RenderManager>();
+    renderer__          = std::make_unique<Renderer>(sdlRenderer__, resourceManager__.get());
+    camera__            = std::make_unique<Camera>();
+    sceneManager__      = std::make_unique<SceneManager>();
+    tileOccupancyGrid__ = std::make_unique<TileOccupancyGrid>(0, 0);
 
     g_ctx = new Context(
         renderer__.get(),
@@ -51,8 +50,8 @@ bool GameApp::init()
         resourceManager__.get(),
         inputManager__.get(),
         camera__.get(),
-        physicalEngine__.get(),
-        sceneManager__.get());
+        sceneManager__.get(),
+        tileOccupancyGrid__.get());
     return true;
 }
 
@@ -109,7 +108,6 @@ void GameApp::run()
         gameClock__->update();
         float dt = static_cast<float>(gameClock__->getDeltaTime() * 1000);
 
-        physicalEngine__->update(dt);
         sceneManager__->update(dt);
         renderManager__->render();
     }

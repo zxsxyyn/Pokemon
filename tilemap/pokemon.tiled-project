@@ -255,6 +255,36 @@
         {
             "color": "#ffa0a0a4",
             "drawFill": true,
+            "id": 14,
+            "members": [
+                {
+                    "name": "x",
+                    "type": "int",
+                    "value": 0
+                },
+                {
+                    "name": "y",
+                    "type": "int",
+                    "value": 0
+                }
+            ],
+            "name": "SpriteOffset",
+            "type": "class",
+            "useAs": [
+                "property",
+                "map",
+                "layer",
+                "object",
+                "tile",
+                "tileset",
+                "wangcolor",
+                "wangset",
+                "project"
+            ]
+        },
+        {
+            "color": "#ffa0a0a4",
+            "drawFill": true,
             "id": 13,
             "members": [
                 {
@@ -302,7 +332,8 @@
                 "PLAYER",
                 "NPC",
                 "DOOR",
-                "STATIC"
+                "STATIC",
+                "TRIGGER"
             ],
             "valuesAsFlags": false
         },

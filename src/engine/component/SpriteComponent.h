@@ -8,16 +8,21 @@ class TransformComponent;
 
 class SpriteComponent : public Component
 {
-    TransformComponent *trans__ = nullptr;
+    TransformComponent *trans__  = nullptr;
+    glm::vec2           offset__ = glm::vec2(0, 0);  // 渲染时相对于transform的位置偏移
     Sprite              sprite__;
     bool                isVisible__ = true;
 
 public:
-    SpriteComponent(std::string const &_Texture, std::optional<SDL_FRect> _SrcRect = std::nullopt);
+    SpriteComponent(
+        std::string const       &_Texture,
+        std::optional<SDL_FRect> _SrcRect = std::nullopt,
+        glm::vec2                _Offset  = glm::vec2(0, 0));
     SpriteComponent(SpriteComponent &&) = delete;
     ~SpriteComponent();
 
     void      setSourceRect(SDL_FRect const &_SrcRect) { sprite__.src_rect = _SrcRect; }
+    void      setOffset(glm::vec2 const &_Offset) { offset__ = _Offset; }
     void      setVisible(bool _Flag) { isVisible__ = _Flag; }
     bool      isVisible() const { return isVisible__; }
     glm::vec2 position() const;

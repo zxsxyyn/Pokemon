@@ -112,17 +112,6 @@
                             }
                         }, 
                         {
-                         "name":"collision",
-                         "propertytype":"Collision",
-                         "type":"class",
-                         "value":
-                            {
-                             "offset_y":32,
-                             "size_h":32,
-                             "size_w":32
-                            }
-                        }, 
-                        {
                          "name":"door",
                          "propertytype":"Door",
                          "type":"class",
@@ -132,10 +121,31 @@
                             }
                         }, 
                         {
+                         "name":"offset",
+                         "propertytype":"SpriteOffset",
+                         "type":"class",
+                         "value":
+                            {
+                             "y":-32
+                            }
+                        }, 
+                        {
                          "name":"tag",
                          "propertytype":"Tag",
                          "type":"string",
                          "value":"DOOR"
+                        }, 
+                        {
+                         "name":"tag2",
+                         "propertytype":"Tag",
+                         "type":"string",
+                         "value":"TRIGGER"
+                        }, 
+                        {
+                         "name":"tag3",
+                         "propertytype":"Tag",
+                         "type":"string",
+                         "value":"STATIC"
                         }],
                  "rotation":0,
                  "type":"",
@@ -161,17 +171,6 @@
                             }
                         }, 
                         {
-                         "name":"collision",
-                         "propertytype":"Collision",
-                         "type":"class",
-                         "value":
-                            {
-                             "offset_y":32,
-                             "size_h":32,
-                             "size_w":32
-                            }
-                        }, 
-                        {
                          "name":"door",
                          "propertytype":"Door",
                          "type":"class",
@@ -179,20 +178,35 @@
                             {
                              "target":"D:\\coding\\pokemon_demo\\tilemap\\Tilesets\\WeiBaiZhenRoom2.tmj",
                              "x":2,
-                             "y":7
+                             "y":8
                             }
                         }, 
                         {
-                         "name":"t2",
-                         "propertytype":"Tag",
-                         "type":"string",
-                         "value":"STATIC"
+                         "name":"offset",
+                         "propertytype":"SpriteOffset",
+                         "type":"class",
+                         "value":
+                            {
+                             "y":-32
+                            }
                         }, 
                         {
                          "name":"tag",
                          "propertytype":"Tag",
                          "type":"string",
                          "value":"DOOR"
+                        }, 
+                        {
+                         "name":"tag2",
+                         "propertytype":"Tag",
+                         "type":"string",
+                         "value":"TRIGGER"
+                        }, 
+                        {
+                         "name":"tag3",
+                         "propertytype":"Tag",
+                         "type":"string",
+                         "value":"STATIC"
                         }],
                  "rotation":0,
                  "type":"",
@@ -218,14 +232,12 @@
                             }
                         }, 
                         {
-                         "name":"collision",
-                         "propertytype":"Collision",
+                         "name":"offset",
+                         "propertytype":"SpriteOffset",
                          "type":"class",
                          "value":
                             {
-                             "offset_y":32,
-                             "size_h":32,
-                             "size_w":32
+                             "y":-32
                             }
                         }, 
                         {

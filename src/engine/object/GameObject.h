@@ -13,11 +13,12 @@ class Context;
 
 enum class Tag : uint8_t
 {
-    NONE   = 0,
-    PLAYER = 1,
-    NPC    = 2,
-    DOOR   = 4,
-    STATIC = 8,
+    NONE    = 0,
+    PLAYER  = 1,
+    NPC     = 2,
+    DOOR    = 4,
+    STATIC  = 8,
+    TRIGGER = 16
 };
 
 class GameObject final

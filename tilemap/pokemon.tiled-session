@@ -1,5 +1,5 @@
 {
-    "activeFile": "Tilesets/WeiBaiZhenRoom2.tmj",
+    "activeFile": "WeiBaiZhen.tmj",
     "expandedProjectPaths": [
         ".",
         "Tilesets"
@@ -49,7 +49,7 @@
                 2
             ],
             "scale": 2,
-            "selectedLayer": 0,
+            "selectedLayer": 1,
             "viewCenter": {
                 "x": 48,
                 "y": 79.75
@@ -68,10 +68,10 @@
                 6
             ],
             "scale": 1,
-            "selectedLayer": 0,
+            "selectedLayer": 2,
             "viewCenter": {
-                "x": 544,
-                "y": 415.5
+                "x": 400,
+                "y": 351.5
             }
         }
     },
@@ -91,16 +91,16 @@
         "Tilesets/WeiBaiZhenRoom2_f2.tmj"
     ],
     "project": "pokemon.tiled-project",
-    "property.type": "Collision",
+    "property.type": "Tag",
     "recentFiles": [
-        "WeiBaiZhen.tmj",
-        "Tilesets/Outside.tsj",
-        "Tilesets/Flowers 1.tsj",
-        "Tilesets/May Walking.tsj",
-        "Tilesets/Door Littleroot.tsj",
-        "Tilesets/Inside.tsj",
         "Tilesets/WeiBaiZhenRoom2_f2.tmj",
         "Tilesets/WeiBaiZhenRoom2.tmj",
+        "Tilesets/Inside.tsj",
+        "Tilesets/Door Littleroot.tsj",
+        "Tilesets/May Walking.tsj",
+        "Tilesets/Flowers 1.tsj",
+        "Tilesets/Outside.tsj",
+        "WeiBaiZhen.tmj",
         "Tilesets/weibaizhen_room2.tmj",
         "Tilesets/May Walking2.tsj",
         "Tilesets/Outside.tsx"

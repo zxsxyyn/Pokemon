@@ -7,8 +7,9 @@
 #include "engine/render/Renderer.h"
 #include "engine/object/GameObject.h"
 
-SpriteComponent::SpriteComponent(std::string const &_Texture, std::optional<SDL_FRect> _SrcRect)
+SpriteComponent::SpriteComponent(std::string const &_Texture, std::optional<SDL_FRect> _SrcRect, glm::vec2 _Offset)
     : sprite__(_Texture, _SrcRect)
+    , offset__(_Offset)
 {}
 
 SpriteComponent::~SpriteComponent() { cleanup(); }
@@ -27,7 +28,7 @@ void SpriteComponent::render()
 {
     if (!trans__) { trans__ = owner_->getComponent<TransformComponent>(); }
     if (trans__ && isVisible__) {
-        g_ctx->getRenderer().drawSpiritInView(sprite__, g_ctx->getCamera(), trans__->position());
+        g_ctx->getRenderer().drawSpiritInView(sprite__, g_ctx->getCamera(), trans__->position() + offset__);
     }
 }
 

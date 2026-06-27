@@ -4,16 +4,19 @@
 #include "engine/scene/SceneManager.h"
 #include "engine/scene/TileMapLoader.h"
 #include "engine/component/TransformComponent.h"
-#include "engine/component/PhysicalComponent.h"
+#include "engine/component/TriggerComponent.h"
 #include "engine/render/Camera.h"
+#include "engine/core/TileOccupancyGrid.h"
 #include "game/player/PlayerComponent.h"
 
 void TeleportComponent::update(float _Dt)
 {
-    auto pc = owner_->getComponent<PhysicalComponent>();
-    if (!pc->hasCollision()) { return; }
+    auto tg = owner_->getComponent<TriggerComponent>();  // 触发器
+    if (!tg || !tg->isTriggered()) { return; }
 
-    obj__    = pc->collidedObjects().front();
+    obj__ = tg->getTriggerObject();
+    if (obj__ == nullptr) { return; }
+
     auto pc2 = obj__->getComponent<PlayerComponent>();
     if (pc2->direction() == dir__) { _goIn(obj__); }
     else {
@@ -32,8 +35,14 @@ void TeleportComponent::_teleport(bool _EnableInput)
     auto  tc     = player->getComponent<TransformComponent>();
     plc->setVisible(true);
     tc->setPosition(toPos__ * 32.0f);
-    newScene->addGameObject(std::move(player));
     newScene->setEnableInput(_EnableInput);
+    auto &grid = g_ctx->getTileOccupancyGrid();
+    auto  t    = grid.at(tc->position());
+    if (t != nullptr && t->isTrigger) {
+        auto tg = t->object->getComponent<TriggerComponent>();
+        if (!tg->isTriggered()) { tg->setTriggered(true, plc->getOwner()); }
+    }
+    newScene->addGameObject(std::move(player));
     sm.requestReplaceScene(std::move(newScene));
     g_ctx->getCamera().unsetLimitBounds();  // 解除限制
 }

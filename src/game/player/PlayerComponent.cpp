@@ -1,11 +1,11 @@
 #include "PlayerComponent.h"
 #include <spdlog/spdlog.h>
 #include "engine/component/SpriteComponent.h"
+#include "engine/component/TriggerComponent.h"
+#include "engine/core/TileOccupancyGrid.h"
 #include "engine/core/Context.h"
 #include "engine/render/Camera.h"
 #include "engine/object/GameObject.h"
-#include "engine/component/PhysicalComponent.h"
-#include "engine/component/CollisionComponent.h"
 #include "engine/component/TransformComponent.h"
 #include "state/IdleState.h"
 #include "state/WalkState.h"
@@ -36,6 +36,7 @@ void PlayerComponent::handleInput()
 
 void PlayerComponent::update(float _Dt)
 {
+    if (trigger__) { __processTrigger(); }
     auto next = state__->update(_Dt);
     if (next != nullptr) {
         state__->exit();
@@ -44,18 +45,12 @@ void PlayerComponent::update(float _Dt)
     }
 }
 
-void PlayerComponent::setVelocity(glm::vec2 const &_V)
-{
-    owner_->visit<PhysicalComponent>([_V](auto mv) { mv->setVelocity(_V); });
-}
-
-bool PlayerComponent::stepOver() const { return owner_->getComponent<PhysicalComponent>()->stepOver(); }
-
 void PlayerComponent::walkFront()
 {
     state__->exit();
-    state__ = std::make_unique<WalkState>(this);
-    state__->enter();
+    auto newState = std::make_unique<WalkState>(this);
+    newState->enterForce();
+    state__ = std::move(newState);
 }
 
 void PlayerComponent::walkStop()
@@ -77,3 +72,23 @@ void PlayerComponent::turnBack()
 }
 
 void PlayerComponent::setVisible(bool _Flag) { owner_->getComponent<SpriteComponent>()->setVisible(_Flag); }
+
+std::string PlayerComponent::state() const { return state__->name(); }
+
+void PlayerComponent::checkTrigger()
+{
+    auto &grid = g_ctx->getTileOccupancyGrid();
+    auto  t    = grid.at(owner_->getComponent<TransformComponent>()->position());
+    if (t != nullptr && t->isTrigger) {
+        auto tg = t->object->getComponent<TriggerComponent>();
+        if (!tg->isTriggered()) { trigger__ = t->object; }
+    }
+}
+
+void PlayerComponent::__processTrigger()
+{
+    // 激活对方的触发器, 触发任务由对方处理
+    auto tg = trigger__->getComponent<TriggerComponent>();
+    tg->setTriggered(true, owner_);
+    trigger__ = nullptr;
+}

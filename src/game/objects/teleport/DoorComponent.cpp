@@ -2,12 +2,12 @@
 
 #include <spdlog/spdlog.h>
 #include "TeleportComponent.h"
+#include "engine/component/TriggerComponent.h"
 #include "engine/core/Context.h"
 #include "engine/scene/Scene.h"
 #include "engine/scene/SceneManager.h"
 #include "engine/object/GameObject.h"
 #include "engine/component/AnimationComponent.h"
-#include "engine/component/CollisionComponent.h"
 #include "game/player/PlayerComponent.h"
 #include "game/player/state/State.h"
 #include "engine/scene/TileMapLoader.h"
@@ -24,8 +24,6 @@ void DoorComponent::_goIn(GameObject *_Obj)
     obj__   = _Obj;
     auto sc = g_ctx->getSceneManager().currentScene();
     sc->setEnableInput(false);
-    auto cc = owner_->getComponent<CollisionComponent>();
-    cc->setEnable(false);
     auto ac = owner_->getComponent<AnimationComponent>();  // 播放开门动画
     ac->playAnimation("open");
 
@@ -35,14 +33,12 @@ void DoorComponent::_goIn(GameObject *_Obj)
             auto player = obj__->getComponent<PlayerComponent>();
             player->walkFront();
         })
-        .wait(0.1f)  // 下一帧再继续
         .when([this]() {
             auto player = obj__->getComponent<PlayerComponent>();
-            return player->stepOver();
+            return player->state() == "Idle";
         })
         .then([this, ac]() {
             auto player = obj__->getComponent<PlayerComponent>();
-            player->walkStop();
             player->setVisible(false);
             ac->playAnimation("close");
         })
@@ -65,18 +61,12 @@ void DoorComponent::_goOut(GameObject *_Obj)
     if (ani.has_value()) { ac->setAnimationFrame(ani.value().lastFrame()); }
     auto sc = g_ctx->getSceneManager().currentScene();
     sc->setEnableInput(false);
-    auto cc = owner_->getComponent<CollisionComponent>();
-    cc->setEnable(false);
     auto ppc = obj__->getComponent<PlayerComponent>();
     ppc->walkFront();
-    spdlog::info("exit door step: {}", ppc->stepOver());
 
     seq__.clear();
-    seq__
-        .wait(0.1f)  // 下一帧再继续
-        .when([this]() { return obj__->getComponent<PlayerComponent>()->stepOver(); })
+    seq__.when([this]() { return obj__->getComponent<PlayerComponent>()->state() == "Idle"; })
         .then([this, ppc]() {
-            ppc->walkStop();
             auto ac = owner_->getComponent<AnimationComponent>();
             ac->playAnimation("close");
         })
@@ -84,10 +74,10 @@ void DoorComponent::_goOut(GameObject *_Obj)
             auto ac = owner_->getComponent<AnimationComponent>();
             return ac->isAnimationFinished();
         })
-        .then([sc, cc]() {
-            spdlog::info("door close");
+        .then([sc, this]() {
             sc->setEnableInput(true);
-            cc->setEnable(true);
+            auto tg = owner_->getComponent<TriggerComponent>();
+            tg->setTriggered(false);  // 还原触发器状态
         });
     seq__.start();
 }

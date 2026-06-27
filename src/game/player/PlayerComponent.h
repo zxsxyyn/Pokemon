@@ -13,6 +13,7 @@ class PlayerComponent : public Component
     bool                   moving      = false;
     Direction              direction__ = Direction::DOWN;
     std::unique_ptr<State> state__;
+    GameObject            *trigger__ = nullptr;  // 待处理的触发器对象
 
 public:
     PlayerComponent();
@@ -22,11 +23,13 @@ public:
     void handleInput() override;
     void update(float _Dt) override;
 
-    void      setDirection(Direction _direction) { direction__ = _direction; }
-    void      turnBack();
-    Direction direction() const { return direction__; }
-    void      setVelocity(glm::vec2 const &_V);
-    bool      stepOver() const;
+    void        setDirection(Direction _direction) { direction__ = _direction; }
+    void        turnBack();
+    Direction   direction() const { return direction__; }
+    std::string state() const;  // 当前状态
+
+    void setTrigger(GameObject *_trigger) { trigger__ = _trigger; }
+    void checkTrigger();
 
     // 前进一步
     void walkFront();
@@ -39,4 +42,7 @@ public:
     {
         return owner_->getComponent<T>();
     }
+
+private:
+    void __processTrigger();
 };
