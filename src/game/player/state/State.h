@@ -17,11 +17,11 @@ public:
     virtual ~State() = default;
 
     virtual std::string name() const = 0;
-    virtual void        enter()      = 0;
-    virtual void        exit()       = 0;
+    virtual void        enter() {}
+    virtual void        exit() {}
 
-    virtual std::unique_ptr<State> handleInput()     = 0;
-    virtual std::unique_ptr<State> update(float _Dt) = 0;
+    virtual std::unique_ptr<State> handleInput() { return nullptr; }
+    virtual std::unique_ptr<State> update(float) { return nullptr; }
 
 protected:
     void _playAnimation(std::string const &_Name);

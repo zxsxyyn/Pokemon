@@ -8,6 +8,7 @@ class InputManager;
 class PhysicalEngine;
 class SceneManager;
 class TileOccupancyGrid;
+class DialogBox;
 
 class Context
 {
@@ -19,7 +20,8 @@ public:
         InputManager      *_Input,
         Camera            *camera,
         SceneManager      *_sceneManager,
-        TileOccupancyGrid *tile_occupancy_grid)
+        TileOccupancyGrid *tile_occupancy_grid,
+        DialogBox         *dialog_box)
         : renderer__(renderer)
         , renderManager__(render_manager)
         , resourceManager__(resource_manager)
@@ -27,6 +29,7 @@ public:
         , camera__(camera)
         , sceneManager__(_sceneManager)
         , tileOccupancyGrid__(tile_occupancy_grid)
+        , dialogBox__(dialog_box)
     {}
 
     RenderManager     &getRenderManager() const { return *renderManager__; }
@@ -36,6 +39,7 @@ public:
     InputManager      &getInput() const { return *inputManger__; }
     SceneManager      &getSceneManager() const { return *sceneManager__; }
     TileOccupancyGrid &getTileOccupancyGrid() const { return *tileOccupancyGrid__; }
+    DialogBox         &getDialogBox() const { return *dialogBox__; }
 
 private:
     Renderer          *renderer__;
@@ -45,6 +49,7 @@ private:
     Camera            *camera__;
     SceneManager      *sceneManager__;
     TileOccupancyGrid *tileOccupancyGrid__;
+    DialogBox         *dialogBox__;
 };
 
 extern Context *g_ctx;  // 全局上下文指针，供组件访问全局资源和服务

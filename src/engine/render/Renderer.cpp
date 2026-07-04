@@ -4,6 +4,7 @@
 #include "engine/resource/ResourceManager.h"
 #include <SDL3/SDL_rect.h>
 #include <SDL3/SDL_render.h>
+#include <SDL3_ttf/SDL_ttf.h>
 #include <spdlog/spdlog.h>
 
 Renderer::Renderer(SDL_Renderer *renderer, ResourceManager *resource_manager)
@@ -120,4 +121,20 @@ bool Renderer::isSpiritInView(const Camera &camera, const SDL_FRect &sprite_rect
     glm::vec2 view_port_size = camera.getViewPort().size;
     return sprite_rect.x + sprite_rect.w >= 0 && sprite_rect.x <= view_port_size.x && sprite_rect.y + sprite_rect.h >= 0
            && sprite_rect.y <= view_port_size.y;
+}
+
+void Renderer::drawText(const std::string &_T, std::string const &_F, int _S, SDL_Color _C, glm::vec2 _P)
+{
+    auto f  = m_resourceManager->getFont(_F, _S);
+    auto sf = TTF_RenderText_Solid(f, _T.c_str(), 0, _C);
+    if (sf) {
+        auto t = SDL_CreateTextureFromSurface(renderer__, sf);
+        SDL_DestroySurface(sf);
+        float texW, texH;
+        SDL_GetTextureSize(t, &texW, &texH);
+
+        SDL_FRect dstRect = { _P.x, _P.y, texW, texH };
+        SDL_RenderTexture(renderer__, t, nullptr, &dstRect);
+        SDL_DestroyTexture(t);
+    }
 }

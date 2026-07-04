@@ -35,3 +35,10 @@ void SpriteComponent::render()
 void SpriteComponent::cleanup() { g_ctx->getRenderManager().unregisterComponent(this, 0); }
 
 glm::vec2 SpriteComponent::position() const { return trans__ ? trans__->position() : glm::vec2(0, 0); }
+
+bool SpriteComponent::operator<(const Renderable &other) const
+{
+    const SpriteComponent *otherSprite = dynamic_cast<const SpriteComponent *>(&other);
+    if (otherSprite) { return this->position().y < otherSprite->position().y; }
+    return false;
+}

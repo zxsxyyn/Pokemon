@@ -17,6 +17,7 @@
 #include "GameClock.h"
 #include "InputManager.h"
 #include "TileOccupancyGrid.h"
+#include "DialogBox.h"
 
 Context *g_ctx = nullptr;  // 定义全局上下文指针
 
@@ -43,6 +44,7 @@ bool GameApp::init()
     camera__            = std::make_unique<Camera>();
     sceneManager__      = std::make_unique<SceneManager>();
     tileOccupancyGrid__ = std::make_unique<TileOccupancyGrid>(0, 0);
+    dialogBox__         = std::make_unique<DialogBox>(*config__, *resourceManager__, *renderManager__);
 
     g_ctx = new Context(
         renderer__.get(),
@@ -51,7 +53,8 @@ bool GameApp::init()
         inputManager__.get(),
         camera__.get(),
         sceneManager__.get(),
-        tileOccupancyGrid__.get());
+        tileOccupancyGrid__.get(),
+        dialogBox__.get());
     return true;
 }
 
@@ -103,12 +106,15 @@ void GameApp::run()
         inputManager__->update();
         if (inputManager__->isShouldQuit()) break;
 
+        dialogBox__->handleInput();
         sceneManager__->handleInput();
         camera__->update();
         gameClock__->update();
         float dt = static_cast<float>(gameClock__->getDeltaTime() * 1000);
 
+        dialogBox__->update(dt);
         sceneManager__->update(dt);
+
         renderManager__->render();
     }
 }

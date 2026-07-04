@@ -24,10 +24,7 @@ public:
     virtual void handleInput() {};
 
     // 组件更新
-    virtual void update(float) = 0;
-
-    // 组件渲染
-    virtual void render() {};
+    virtual void update(float) {};
 
     // 清理资源
     virtual void cleanup() {};

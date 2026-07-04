@@ -7,6 +7,7 @@
 #include <glm/vec2.hpp>
 #include "engine/render/Sprite.h"
 #include "engine/render/Animation.h"
+#include "engine/render/Renderable.h"
 #include "Component.h"
 
 class Camera;
@@ -33,7 +34,7 @@ public:
     bool hasSolid() const { return types__ & static_cast<uint8_t>(TileType::SOLID); }
 };
 
-class TileMapComponent : public Component
+class TileMapComponent : public Component, public Renderable
 {
 public:
     using Layer_T = std::pair<std::vector<TileInfo>, int>;  // 瓦片信息和渲染层级

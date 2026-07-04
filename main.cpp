@@ -1,5 +1,6 @@
 #include "src/engine/core/Context.h"
 #include "src/engine/core/GameApp.h"
+#include <SDL3/SDL_error.h>
 #include <memory>
 #define SDL_MAIN_HANDLED
 #include <SDL3/SDL.h>

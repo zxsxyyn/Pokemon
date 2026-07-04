@@ -1,7 +1,9 @@
 #pragma once
 
+#include <string>
 #include <optional>
 #include <SDL3/SDL_stdinc.h>
+#include <SDL3/SDL_pixels.h>
 #include <glm/vec2.hpp>
 
 struct SDL_Renderer;
@@ -48,10 +50,14 @@ public:
     void drawUISprite(
         const Sprite &Sprite, const glm::vec2 &screen_position, const std::optional<glm::vec2> &size = std::nullopt);
 
+    void drawText(const std::string &_Text, std::string const &_Font, int _FontSize, SDL_Color _Color, glm::vec2 _Pos);
+
     void          present();
     void          clearScreen();
     void          setDrawColor(Uint8 r, Uint8 g, Uint8 b, Uint8 a = 255);
     SDL_Renderer *getSDLRenderer();
+
+    SDL_Renderer *getSDLRenderer() const { return renderer__; }
 
 private:
     bool      isSpiritInView(const Camera &camera, const SDL_FRect &sprite_rect);

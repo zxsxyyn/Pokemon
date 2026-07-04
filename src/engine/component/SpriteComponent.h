@@ -3,10 +3,11 @@
 #include <optional>
 #include "Component.h"
 #include "engine/render/Sprite.h"
+#include "engine/render/Renderable.h"
 
 class TransformComponent;
 
-class SpriteComponent : public Component
+class SpriteComponent : public Component, public Renderable
 {
     TransformComponent *trans__  = nullptr;
     glm::vec2           offset__ = glm::vec2(0, 0);  // 渲染时相对于transform的位置偏移
@@ -31,4 +32,7 @@ public:
     void render() override;
     void update(float) override {}
     void cleanup() override;
+
+    // 渲染排序比较函数，按照y坐标排序
+    bool operator<(const Renderable &other) const override;
 };
