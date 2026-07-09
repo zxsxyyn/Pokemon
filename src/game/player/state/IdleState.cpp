@@ -1,13 +1,16 @@
 #include "IdleState.h"
 
+#include "engine/component/InteractableComponent.h"
 #include "engine/core/Context.h"
 #include "engine/core/InputManager.h"
-#include "engine/core/DialogBox.h"
 
 #include "TurnState.h"
 #include "WalkState.h"
 #include "InteractState.h"
 #include "engine/object/GameObject.h"
+#include "engine/component/TransformComponent.h"
+#include "engine/core/TileOccupancyGrid.h"
+#include "game/common/define.h"
 
 void IdleState::enter() {}
 
@@ -41,8 +44,12 @@ std::unique_ptr<State> IdleState::handleInput()
         }
     }
     else if (input.isActionPressed("J")) {
-        // todo: check front is interactable, if so, enter InteractState
-        return std::make_unique<InteractState>(player__);
+        auto trans = player__->getOwner()->getComponent<TransformComponent>();
+        auto front = trans->position() + directionToVec2(player__->direction()) * TILE_SIZE;
+        auto t     = g_ctx->getTileOccupancyGrid().at(front);
+        if (t && t->object && t->object->hasTag(Tag::INTERACTABLE)) {
+            return std::make_unique<InteractState>(player__, t->object->getComponent<InteractableComponent>());
+        }
     }
     return nullptr;
 }

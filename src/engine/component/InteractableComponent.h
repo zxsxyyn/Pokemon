@@ -14,7 +14,7 @@ public:
     {}
 
     // 触发交互
-    void onInteract();
+    void onInteract(GameObject *_Player);
 
     // 获取交互命令表
     CmdList &scripts() { return onInteractCmds__; }

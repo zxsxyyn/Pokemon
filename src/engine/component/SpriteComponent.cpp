@@ -18,7 +18,7 @@ void SpriteComponent::init()
 {
     // 向渲染管理器注册自己的渲染批次，游戏对象精灵图默认在0号批次
     auto &renderMgr = g_ctx->getRenderManager();
-    renderMgr.registerComponent(this, 0);
+    renderMgr.registerComponent(this, 0, true);
 
     // 获取精灵位置组件
     trans__ = owner_->getComponent<TransformComponent>();

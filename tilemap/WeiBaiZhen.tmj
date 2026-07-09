@@ -252,6 +252,122 @@
                  "width":32,
                  "x":544,
                  "y":352
+                }, 
+                {
+                 "gid":2436,
+                 "height":32,
+                 "id":9,
+                 "name":"billboard_001",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"interact",
+                         "propertytype":"Interactable",
+                         "type":"class",
+                         "value":
+                            {
+                             "onInteract":"[\n\t{\n\t\t\"type\": \"TEXT\",\n\t\t\"lines\":[\"\u5c0f\u7530\u5377\u535a\u58eb\u7684\u5bb6\"]\n\t},\n\t{\n\t\t\"type\": \"EXIT\"\n\t}\n]"
+                            }
+                        }, 
+                        {
+                         "name":"tag1",
+                         "propertytype":"Tag",
+                         "type":"string",
+                         "value":"INTERACTABLE"
+                        }],
+                 "rotation":0,
+                 "type":"",
+                 "visible":true,
+                 "width":32,
+                 "x":448,
+                 "y":320
+                }, 
+                {
+                 "gid":2436,
+                 "height":32,
+                 "id":10,
+                 "name":"billboard_002",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"interact",
+                         "propertytype":"Interactable",
+                         "type":"class",
+                         "value":
+                            {
+                             "onInteract":"[\n\t{\n\t\t\"type\": \"TEXT\",\n\t\t\"lines\":[\"\u5c0f\u7476\u7684\u5bb6\"]\n\t},\n\t{\n\t\t\"type\": \"EXIT\"\n\t}\n]"
+                            }
+                        }, 
+                        {
+                         "name":"tag1",
+                         "propertytype":"Tag",
+                         "type":"string",
+                         "value":"INTERACTABLE"
+                        }],
+                 "rotation":0,
+                 "type":"",
+                 "visible":true,
+                 "width":32,
+                 "x":608,
+                 "y":320
+                }, 
+                {
+                 "gid":2436,
+                 "height":32,
+                 "id":11,
+                 "name":"billboard_003",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"interact",
+                         "propertytype":"Interactable",
+                         "type":"class",
+                         "value":
+                            {
+                             "onInteract":"[\n\t{\n\t\t\"type\": \"TEXT\",\n\t\t\"lines\":[\"\u672a\u767d\u9547,\",\"\u4e00\u4e2a\u5145\u6ee1\u7f24\u7eb7\u8272\u5f69\u7684\u5c0f\u9547\"]\n\t},\n\t{\n\t\t\"type\": \"EXIT\"\n\t}\n]"
+                            }
+                        }, 
+                        {
+                         "name":"tag1",
+                         "propertytype":"Tag",
+                         "type":"string",
+                         "value":"INTERACTABLE"
+                        }],
+                 "rotation":0,
+                 "type":"",
+                 "visible":true,
+                 "width":32,
+                 "x":704,
+                 "y":480
+                }, 
+                {
+                 "gid":2436,
+                 "height":32,
+                 "id":12,
+                 "name":"billboard_004",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"interact",
+                         "propertytype":"Interactable",
+                         "type":"class",
+                         "value":
+                            {
+                             "onInteract":"[\n\t{\n\t\t\"type\": \"TEXT\",\n\t\t\"lines\":[\"\u5c0f\u7530\u5377\u535a\u58eb\u7684\u7cbe\u7075\u7814\u7a76\u6240\"]\n\t},\n\t{\n\t\t\"type\": \"EXIT\"\n\t}\n]"
+                            }
+                        }, 
+                        {
+                         "name":"tag1",
+                         "propertytype":"Tag",
+                         "type":"string",
+                         "value":"INTERACTABLE"
+                        }],
+                 "rotation":0,
+                 "type":"",
+                 "visible":true,
+                 "width":32,
+                 "x":416,
+                 "y":608
                 }],
          "opacity":1,
          "type":"objectgroup",
@@ -304,7 +420,7 @@
          "y":0
         }],
  "nextlayerid":7,
- "nextobjectid":9,
+ "nextobjectid":13,
  "orientation":"orthogonal",
  "properties":[
         {

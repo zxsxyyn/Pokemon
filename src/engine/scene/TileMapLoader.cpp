@@ -8,10 +8,13 @@
 #include <set>
 #include <magic_enum/magic_enum.hpp>
 #include <spdlog/spdlog.h>
+#include <utility>
 #include "game/common/define.h"
 
 #include "Scene.h"
+#include "engine/cmd/Cmd.h"
 #include "engine/component/AnimationComponent.h"
+#include "engine/component/InteractableComponent.h"
 #include "engine/component/SpriteComponent.h"
 #include "engine/component/TileMapComponent.h"
 #include "engine/component/TransformComponent.h"
@@ -342,6 +345,16 @@ void TileMapLoader::loadObjectProperties(int _Gid, Json::Value const &_Propertie
             if (tc) { tc->translate(glm::vec2(-x, -y)); }
             auto sp = _Obj.getComponent<SpriteComponent>();
             if (sp) { sp->setOffset(glm::vec2(x, y)); }
+        }
+        else if (item["propertytype"] == "Interactable") {
+            auto    cmdlist = item["value"]["onInteract"].asString();
+            auto    cmds    = ParseJsonFromString(cmdlist);
+            CmdList list;
+            for (auto &cmd : cmds) {
+                list.push_back(
+                    Cmd{ magic_enum::enum_cast<CmdType>(cmd["type"].asString()).value_or(CmdType::NONE), cmd });
+            }
+            _Obj.addComponent<InteractableComponent>(std::move(list));
         }
     }
 }

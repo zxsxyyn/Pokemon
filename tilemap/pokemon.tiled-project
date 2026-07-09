@@ -204,6 +204,31 @@
         {
             "color": "#ffa0a0a4",
             "drawFill": true,
+            "id": 15,
+            "members": [
+                {
+                    "name": "onInteract",
+                    "type": "string",
+                    "value": ""
+                }
+            ],
+            "name": "Interactable",
+            "type": "class",
+            "useAs": [
+                "property",
+                "map",
+                "layer",
+                "object",
+                "tile",
+                "tileset",
+                "wangcolor",
+                "wangset",
+                "project"
+            ]
+        },
+        {
+            "color": "#ffa0a0a4",
+            "drawFill": true,
             "id": 1,
             "members": [
                 {
@@ -333,7 +358,8 @@
                 "NPC",
                 "DOOR",
                 "STATIC",
-                "TRIGGER"
+                "TRIGGER",
+                "INTERACTABLE"
             ],
             "valuesAsFlags": false
         },

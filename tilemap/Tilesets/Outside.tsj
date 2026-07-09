@@ -190,6 +190,16 @@
                 }]
         }, 
         {
+         "id":2435,
+         "properties":[
+                {
+                 "name":"type",
+                 "propertytype":"TileType",
+                 "type":"string",
+                 "value":"SOLID"
+                }]
+        }, 
+        {
          "id":4544,
          "properties":[
                 {

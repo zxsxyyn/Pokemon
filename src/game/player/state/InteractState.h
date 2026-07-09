@@ -2,10 +2,17 @@
 
 #include "State.h"
 
+class InteractableComponent;
+
 class InteractState : public State
 {
+    InteractableComponent *interactable__;
+
 public:
-    using State::State;
+    InteractState(PlayerComponent *_Player, InteractableComponent *_Interactable)
+        : State(_Player)
+        , interactable__(_Interactable)
+    {}
 
     std::string name() const override { return "Interact"; }
 

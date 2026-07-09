@@ -12,9 +12,9 @@ class Camera;
 class Scene;
 class Config;
 class InputManager;
-class PhysicalEngine;
 class SceneManager;
 class DialogBox;
+class InteractionEngine;
 
 class GameApp
 {
@@ -47,4 +47,5 @@ private:
     std::unique_ptr<SceneManager>      sceneManager__;
     std::unique_ptr<TileOccupancyGrid> tileOccupancyGrid__;
     std::unique_ptr<DialogBox>         dialogBox__;
+    std::unique_ptr<InteractionEngine> interactionEngine__;
 };

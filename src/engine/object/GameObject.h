@@ -13,12 +13,13 @@ class Context;
 
 enum class Tag : uint8_t
 {
-    NONE    = 0,
-    PLAYER  = 1,
-    NPC     = 2,
-    DOOR    = 4,
-    STATIC  = 8,
-    TRIGGER = 16
+    NONE         = 0,   // 无
+    PLAYER       = 1,   // 玩家
+    NPC          = 2,   // NPC
+    DOOR         = 4,   // 门
+    STATIC       = 8,   // 静态物体
+    TRIGGER      = 16,  // 触发器
+    INTERACTABLE = 32,  // 可交互的物体
 };
 
 class GameObject final
